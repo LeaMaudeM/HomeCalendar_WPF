@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|c:\\users\\2477548\\source\\repos\\homecalendar_gui\\homecalendar_gui\\category.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|solutionrelative:homecalendar_gui\\category.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|c:\\users\\2477548\\source\\repos\\homecalendar_gui\\homecalendar_gui\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|solutionrelative:homecalendar_gui\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|c:\\users\\2477548\\source\\repos\\homecalendar_gui\\homecalendar_gui\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|solutionrelative:homecalendar_gui\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -35,18 +43,41 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Category.xaml",
+              "DocumentMoniker": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\Category.xaml",
+              "RelativeDocumentMoniker": "HomeCalendar_GUI\\Category.xaml",
+              "ToolTip": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\Category.xaml",
+              "RelativeToolTip": "HomeCalendar_GUI\\Category.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-17T14:30:24.866Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\App.xaml",
+              "RelativeDocumentMoniker": "HomeCalendar_GUI\\App.xaml",
+              "ToolTip": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\App.xaml",
+              "RelativeToolTip": "HomeCalendar_GUI\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-17T14:46:28.098Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\MainWindow.xaml",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\MainWindow.xaml",
               "ToolTip": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\MainWindow.xaml",
               "RelativeToolTip": "HomeCalendar_GUI\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-04-17T14:05:41.931Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-17T14:05:41.931Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\2477548\\source\\repos\\HomeCalendar_GUI\\HomeCalendar_GUI\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\MainWindow.xaml.cs",
@@ -54,8 +85,7 @@
               "RelativeToolTip": "HomeCalendar_GUI\\MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-17T14:05:41.543Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-17T14:05:41.543Z"
             }
           ]
         }
