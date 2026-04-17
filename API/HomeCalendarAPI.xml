@@ -1,0 +1,1165 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HomeCalendarAPI</name>
+    </assembly>
+    <members>
+        <member name="T:Calendar.CalendarFiles">
+            <summary>
+            Gets the valid paths to read or write to.
+            <example>
+            <code>
+            <![CDATA[
+            string readFilePath = "C:\Users\leama\Documents\input.txt";
+            string writeFilePath = "C:\Users\leama\Documents\output.txt";
+            
+            string validReadPath = CalendarFiles.VerifyReadFromFileName(readPath, "calendar.txt");
+            string validWritePath = CalendarFiles.VerifyWriteToFileName(writeFilePath, "calendar.txt");
+            
+            Console.WriteLine("Read from: " + validRead);
+            Console.WriteLine("Write to: " + validWrite);
+            ]]>
+            </code>
+            </example>
+            </summary>
+        </member>
+        <member name="M:Calendar.CalendarFiles.VerifyReadFromFileName(System.String)">
+            <summary>
+            Verifies that the passed filepath is a valid one to save to.
+            <remarks> In case of an invalid filepath, use the default file name argument instead.</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            public void ReadFromFile(String filepath = null) {
+                filepath = CalendarFiles.VerifyReadFromFileName(filepath, "calendar.txt");
+            }
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="FilePath"> The filepath that should be used if no error is encountered.</param>
+            <returns> The valid file path.</returns>
+            <exception cref="T:System.IO.FileNotFoundException"> Thrown if the given file path is not found or does not exist.</exception>
+            <exception cref="T:System.ArgumentNullException"> Thrown if the passed value to the ExpandEnvironmentVariables() method is a <see langword="null"/> reference.</exception>
+            <exception cref="T:System.ArgumentNullException"> Thrown if the given file path is a <see langword="null"/> reference.</exception>
+        </member>
+        <member name="M:Calendar.CalendarFiles.VerifyWriteToFileName(System.String)">
+            <summary>
+            Verifies that the passed filepath is a valid one to use write to.
+            <remarks> In case of an invalid filepath, use the default file name argument instead.</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            public void SaveToFile(String filepath = null) {
+                filepath = CalendarFiles.VerifyWriteToFileName(filepath, "calendar.txt");
+            }
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="FilePath"> The filepath that should be used if no error is encountered.</param>
+            <returns> The valid file path.</returns>
+            <exception cref="T:System.Exception">Thrown when file to write to does not exist</exception>
+            <exception cref="T:System.ArgumentNullException">Thrown when provided filepath is null</exception>
+        </member>
+        <member name="T:Calendar.CalendarItem">
+            <summary>
+            Represents a single <seealso cref="T:Calendar.CalendarItem"/>.
+            It includes its Category ID, its Event ID, the date at which it starts, the category name, an optional field for extra details, the duration of it, and a cumulative busy time for the month.
+            </summary>
+        </member>
+        <member name="P:Calendar.CalendarItem.CategoryID">
+            <value>
+            Gets or sets the Category ID of the Calendar Item.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.EventID">
+            <value>
+            Gets or sets the Event ID of the Calendar Item.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.StartDateTime">
+            <value>
+            Gets or sets the start date and time of the Calendar Item.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.Category">
+            <value>
+            Gets or sets the category name of the Calendar Item.
+            <remarks> A value of <see lang="null"/> will leave the "Category" field blank.</remarks>
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.ShortDescription">
+            <value>
+            Gets or sets the short description of the Calendar Item.
+            <remarks> A value of <see lang="null"/> will leave the "ShortDescription" field blank.</remarks>
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.DurationInMinutes">
+            <value>
+            Gets or sets the duration of the Calendar Item (in minutes).
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItem.BusyTime">
+            <value>
+            Gets or sets the cumulative busy time for the month (in minutes).
+            </value>
+        </member>
+        <member name="T:Calendar.CalendarItemsByMonth">
+            <summary>
+            Represents a complete collection of <seealso cref="T:Calendar.CalendarItem"/> objects grouped by month.
+            </summary>
+        </member>
+        <member name="P:Calendar.CalendarItemsByMonth.Month">
+            <value>
+            Gets or sets the month for the <seealso cref="T:Calendar.CalendarItem"/>s to be grouped by.
+            <remarks> A value of <see lang="null"/> will leave the "Month" field blank.</remarks>
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItemsByMonth.Items">
+            <value>
+            Gets or sets the list of <seealso cref="T:Calendar.CalendarItem"/>s for the specified month.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItemsByMonth.TotalBusyTime">
+            <value>
+            Gets or sets the total busy time for the month (in minutes).
+            </value>
+        </member>
+        <member name="T:Calendar.CalendarItemsByCategory">
+            <summary>
+            Represents a complete collection of <seealso cref="T:Calendar.CalendarItem"/> objects grouped by category.
+            </summary>
+        </member>
+        <member name="P:Calendar.CalendarItemsByCategory.Category">
+            <value>
+            Gets or sets the category for the <seealso cref="T:Calendar.CalendarItem"/>s to be grouped by.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItemsByCategory.Items">
+            <value>
+            Gets or sets the list of <seealso cref="T:Calendar.CalendarItem"/>s for the specified category.
+            </value>
+        </member>
+        <member name="P:Calendar.CalendarItemsByCategory.TotalBusyTime">
+            <value>
+            Gets or sets the total busy time for the month (in minutes).
+            </value>
+        </member>
+        <member name="T:Calendar.Categories">
+             <summary>
+             Manages categories stored in the Calendar database. Provides ways
+             to add, delete, update, retrieve, and list <see cref="T:Calendar.Category"/> objects
+             stored in the SQLite database.
+             <example>
+             <code>
+             <![CDATA[
+             SQLiteConnection conn = Database.dbConnection;
+             Categories categories = new Categories(conn, false);
+            
+             categories.Add("Sports", Category.CategoryType.Event);
+            
+             Console.WriteLine("All categories");
+             foreach (Category category in categories.List())
+             {
+                 Console.WriteLine($"Category {category.Id} {category.Description} ({category.Type})");
+             }
+            
+             Category firstCategory = categories.GetCategoryFromId(1);
+             Console.WriteLine($"Category 1: {firstCategory.Description}");
+            
+             categories.Delete(1);
+             ]]>
+             </code>
+             </example>
+             </summary>
+        </member>
+        <member name="P:Calendar.Categories.FileName">
+            <value>
+            Gets the name of the file being written or read from. The file must store categories.
+            <remarks> The file name may be null.</remarks>
+            </value>
+        </member>
+        <member name="P:Calendar.Categories.DirName">
+            <value>
+            Gets the directory name of the file being written or read from.
+            <remarks> The directory name may be null.</remarks>
+            </value>
+        </member>
+        <member name="M:Calendar.Categories.#ctor(System.Data.SQLite.SQLiteConnection,System.Boolean)">
+            <summary>
+            Creates a new <see cref="T:Calendar.Categories"/> object and loads categories from the database
+            If the passed in newDatabase bool is true the database is filled with default categories,
+            </summary>
+            <param name="conn"> The SQLite connection to the database</param>
+            <param name="newDatabase">
+            If true, the categories are initialized with default categories
+            If false, categories are loaded from the provided database connection
+            </param>
+        </member>
+        <member name="M:Calendar.Categories.GetCategoryFromId(System.Int32)">
+            <summary>
+            Gets the given category from the database based on the ID passed as the argument.
+            <example>
+            <code>
+            <![CDATA[
+            Categories categories = new Categories(Database.dbConnection, false);
+            
+            Category category = catogories.GetCategoryFromId(3);
+            string description = category.Description;
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="i"> The ID to get the category from.</param>
+            <returns> The category found with the given ID.</returns>
+            <exception cref="T:System.Exception"> Thrown if the category cannot be found with the given ID.</exception>
+        </member>
+        <member name="M:Calendar.Categories.ReadFromFile(System.String)">
+             <summary>
+             Reads the content of the given filepath and initializes new <see cref="T:Calendar.Category"/> objects based on the output.
+             <example>
+             <code>
+             <![CDATA[
+             Categories categories = new Categories();
+             categories.ReadFromFile("C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test_categories.cats");
+            
+             List<Category> list = categories.List();
+             Category firstCategory = list[0];
+             ]]>
+             </code>
+             </example>
+             </summary>
+             <param name="filepath"> The filepath to read the categories from. The default value is null.</param>
+             <exception cref="T:System.ArgumentException"> Thrown if the passed file path is not valid.</exception>
+             <exception cref="T:System.IO.PathTooLongException"> Thrown if the given path exceeds the maximum number of characters allowed.</exception>
+             <exception cref="T:System.IO.FileNotFoundException"> Thrown if the file does not exist.</exception>
+             <exception cref="T:System.Exception"> Thrown if filling the lists is not possible.</exception>
+        </member>
+        <member name="M:Calendar.Categories.SaveToFile(System.String)">
+            <summary>
+            Saves the current list of categories to the given filepath.
+            <example>
+            <code>
+            <![CDATA[
+            String outputFile = "C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test_categories.cats";
+            File.Delete(outputFile);
+            categories.SaveToFile(outputFile);
+            File.Delete(outputFile);
+            categories.SaveToFile();
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="filepath"> The filepath to save the categories to. The default value is null.</param>
+            <exception cref="T:System.ArgumentException"> Thrown if the passed file path is not valid.</exception>
+            <exception cref="T:System.IO.PathTooLongException"> Thrown if the given path exceeds the maximum number of characters allowed.</exception>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Calendar.Categories.SetCategoriesToDefaults" -->
+        <member name="M:Calendar.Categories.Add(System.String,Calendar.Category.CategoryType)">
+             <summary>
+             Adds a new category to the database.
+             <example>
+             <code>
+             <![CDATA[
+             Categories categories = new Categories(Database.dbConnection, false);
+            
+             string descr = "New Category";
+             Category.CategoryType type = Category.CategoryType.Event;
+             categories.Add(descr, type);
+            
+             List<Category> categoriesList = categories.List();
+             int sizeOfList = categoriesList.Count;
+             ]]>
+             </code>
+             </example>
+             </summary>
+             <param name="desc"> The description of the new category being added to the list.</param>
+             <param name="type"> The type of the new category.</param>
+             <exception cref="T:System.ArgumentException">Thrown when the description of the cateogry to add in a null or empty string.</exception>
+        </member>
+        <member name="M:Calendar.Categories.Delete(System.Int32)">
+             <summary>
+             Deletes a category based on the given ID
+             Deletes any <see cref="T:Calendar.Events"/> that use the deleted category
+             If the Id is out of bounds no delete occurs, no exception thrown
+             <example>
+             <code>
+             <![CDATA[
+             Categories categories = new Categories(Database.dbConnection, false);
+            
+             int idToDelete = 3;
+             categories.Delete(idToDelete);
+            
+             List<Category> categoriesList = categories.List();
+             int sizeOfList = categoriesList.Count;
+             ]]>
+             </code>
+             </example>
+             </summary>
+             <param name="Id"> The ID to remove from the database for the events and categories tables.</param>
+        </member>
+        <member name="M:Calendar.Categories.UpdateProperties(System.Int32,System.String,Calendar.Category.CategoryType)">
+             <summary>
+             Updates the description and type of a category in the database.
+             If the specified category ID does not exist, no update occurs and no exception is thrown.
+             </summary>
+             <example>
+             <code>
+             <![CDATA[
+             Categories categories = new Categories(Database.dbConnection, false);
+            
+             int id = 5;
+             string newDescription = "Work";
+             Category.CategoryType newType = Category.CategoryType.Event;
+            
+             categories.UpdateProperties(id, newDescription, newType);
+             ]]>
+             </code>
+             </example>
+             <param name="id">The id of the category to update.</param>
+             <param name="newDescription">The description replacing the current category description.</param>
+             <param name="newType">The category type replacing the current type.</param>
+             <exception cref="T:System.ArgumentException">Thrown when the description of the cateogry to add in a null or empty string</exception>
+        </member>
+        <member name="M:Calendar.Categories.List">
+             <summary>
+             Retrieves all categories currently stored in the database.
+             </summary>
+             <remarks>
+             A new list of <see cref="T:Calendar.Category"/> objects is created based on the
+             data stored in the <c>categories</c> table. Modifying the returned list
+             does not modify the database.
+             </remarks>
+             <example>
+             <code>
+             <![CDATA[
+             Categories categories = new Categories(Database.dbConnection, false);
+            
+             List<Category> list = categories.List();
+            
+             foreach (Category category in list)
+             {
+                 Console.WriteLine($"{category.Id} {category.Description}");
+             }
+             ]]>
+             </code>
+             </example>
+             <returns>A list containing all categories in the database.</returns>
+        </member>
+        <member name="T:Calendar.Category">
+            <summary>
+            Represents a single category for a <seealso cref="T:Calendar.HomeCalendar"/> instance.
+            It includes its ID, its type and a description.
+            <remarks> Availability is not a valid category type in this class.</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            Category category = new Category(4, "Friends");
+            Console.WriteLine($"Category {category.Id}: {category.ToString()} ({category.Type})");
+            ]]>
+            </code>
+            Sample output:
+            Category 4: Friends (Event)
+            </example>
+            </summary>
+        </member>
+        <member name="P:Calendar.Category.Id">
+            <value>
+            Gets or sets the ID for the category.
+            </value>
+        </member>
+        <member name="P:Calendar.Category.Description">
+            <value>
+            Gets or sets the description for the category.
+            <remarks> The description cannot be null, and so, is mandatory.</remarks>
+            </value>
+        </member>
+        <member name="P:Calendar.Category.Type">
+            <value>
+            Gets or sets the type of the category from the enum choices.
+            </value>
+        </member>
+        <member name="T:Calendar.Category.CategoryType">
+            <summary>
+            Stores the four possible type that a category can be part of.
+            </summary>
+        </member>
+        <member name="F:Calendar.Category.CategoryType.Event">
+            <summary>
+            An activity that happens for a few hours, never exceeding one full day.
+            Examples may be school, medical appointments or playing video games.
+            </summary>
+        </member>
+        <member name="F:Calendar.Category.CategoryType.AllDayEvent">
+            <summary>
+            An event that happens through at least one full day.
+            Examples could be travel days or vacation.
+            </summary>
+        </member>
+        <member name="F:Calendar.Category.CategoryType.Holiday">
+            <summary>
+            Holidays may be religious or non-religious.
+            Examples could be Christmas, Easter or Saint Patrick's Day.
+            </summary>
+        </member>
+        <member name="F:Calendar.Category.CategoryType.Availability">
+            <summary>
+            A certain amount of hours or days that a user may be available for.
+            </summary>
+        </member>
+        <member name="M:Calendar.Category.#ctor(System.Int32,System.String,Calendar.Category.CategoryType)">
+            <summary>
+            Initializes the category ID, description and type based on the passed parameters.
+            </summary>
+            <param name="id"> The ID of the category.</param>
+            <param name="description"> The description as a string of the category.</param>
+            <param name="type"> The type of the category. The default value for this parameter is an Event.</param>
+        </member>
+        <member name="M:Calendar.Category.#ctor(Calendar.Category)">
+            <summary>
+            Creates a copy of the category passed in as an argument.
+            </summary>
+            <param name="category"> The category to make a copy of.</param>
+        </member>
+        <member name="M:Calendar.Category.ToString">
+            <summary>
+            Returns the description of the category as a string.
+            <example>
+            <code>
+            <![CDATA[
+            Category category = new Category(1, "Sports", CategoryType.AllDayEvent);
+            Console.WriteLine($"Category {category.Id}: {category.ToString()} ({category.Type})");
+            
+            Category category = new Category(3, "Selfcare");
+            Console.WriteLine($"Category {category.Id}: {category.ToString()} ({category.Type})");
+            ]]>
+            </code>
+            Sample outputs:
+            Category 1: Sports (AllDayEvent)
+            Category 3: Selfcare (Event)
+            </example>
+            </summary>
+            <returns> The description of the category as a string.</returns>
+        </member>
+        <member name="M:Calendar.Database.newDatabase(System.String)">
+            <summary>
+            Opens a connection to a new database for the provided path.
+            </summary>
+            <param name="filename">The path of the new database file to create.</param>
+        </member>
+        <member name="M:Calendar.Database.existingDatabase(System.String)">
+            <summary>
+            Opens a connection with a provided existing database.
+            </summary>
+            <param name="filename">The name of the existing database file to load.</param>
+            <exception cref="T:System.ArgumentException">Thrown when the provided database file cannot be found.</exception>
+        </member>
+        <member name="M:Calendar.Database.CloseDatabaseAndReleaseFile">
+            <summary>
+            Closes the existing database connection and waits for the garbage collector to remove the lock from the database file.
+            </summary>
+        </member>
+        <member name="T:Calendar.Event">
+            <summary>
+            Represents a single event for a <seealso cref="T:Calendar.HomeCalendar"/> instance.
+            It includes its start date time, its duration (in minutes), its category and extra details.
+            <example>
+            <code>
+            <![CDATA[
+            string dateString = "2026-12-25 00:00:00";
+            Event newEvent = new Event(1, DateTime.Parse(dateString), 3, 1440, "Christmas Day");
+            ]]>
+            </code>
+            </example>
+            </summary>
+        </member>
+        <member name="P:Calendar.Event.Id">
+            <value>
+            Gets the id of the event.
+            </value>
+        </member>
+        <member name="P:Calendar.Event.StartDateTime">
+            <value>
+            Gets the date at which the event starts.
+            </value>
+        </member>
+        <member name="P:Calendar.Event.DurationInMinutes">
+            <value>
+            Gets or sets the duration of the event.
+            </value>
+        </member>
+        <member name="P:Calendar.Event.Details">
+            <value>
+            Gets or sets the extra details used to describe the event on a deeper level.
+            </value>
+        </member>
+        <member name="P:Calendar.Event.Category">
+            <value>
+            Gets or sets the category to which the event is part of.
+            </value>
+        </member>
+        <member name="M:Calendar.Event.#ctor(System.Int32,System.DateTime,System.Int32,System.Double,System.String)">
+            <summary>
+            Initializes the event ID, start date time, category, duration and details based on the passed parameters.
+            <remarks> No parameter is optional, meaning no <see langword="null"/> reference should be passed as arguments.</remarks>
+            </summary>
+            <param name="id"> The ID of the event.</param>
+            <param name="date"> The date and time at which the event occurs.</param>
+            <param name="category"> The category of the event.</param>
+            <param name="duration"> The duration (in minutes) of the integrity of the event.</param>
+            <param name="details"> A description of the event.</param>
+        </member>
+        <member name="M:Calendar.Event.#ctor(Calendar.Event)">
+            <summary>
+            Creates a copy of the event passed in as an argument.
+            </summary>
+            <param name="obj"> The event to make a copy of.</param>
+        </member>
+        <member name="T:Calendar.Events">
+             <summary>
+             Manages a collection of <seealso cref="T:Calendar.Event"/> objects. Provides functionality to add, delete, update, and get events from a database of events.
+             <example>
+             <code>
+             <![CDATA[
+             SQLiteConnection conn = Database.dbConnection;
+             Events events = new Events(conn);
+            
+             Console.WriteLine("All events:");
+             foreach(Event event in events.List()) {
+                 Console.WriteLine($"Event {event.Id}: {event.StartDateTime}, {event.DurationInMinutes} min, Category {event.Category}");
+             }
+             
+             DateTime date = DateTime.Now;
+             int categoryId = 3;
+             double duration = 120;
+             string details = "Alpine Skiing Competition";
+            
+             events.Add(date, categoryId, duration, details);
+            
+             Console.WriteLine("All events after adding:");
+             foreach(Event event in events.List()) {
+                 Console.WriteLine($"Event {event.Id}: {event.StartDateTime}, {event.Details}");
+             }
+             
+             int firstEventId = events.List()[0].Id;
+             events.Delete(firstEventId);
+             
+             Console.WriteLine("All events after deleting:");
+             foreach(Event event in events.List()) {
+                 Console.WriteLine($"Event {event.Id}: {event.StartDateTime}, {event.Details}");
+             }
+             ]]>
+             </code>
+             </example>
+             </summary>
+        </member>
+        <member name="P:Calendar.Events.connection">
+            <summary>
+            The database connection to use for the events.
+            </summary>
+        </member>
+        <member name="P:Calendar.Events.FileName">
+            <value>
+            Gets the name of the file being written or read from. The file must store events.
+            </value>
+        </member>
+        <member name="P:Calendar.Events.DirName">
+            <value>
+            Gets the directory name of the file being written or read from.
+            </value>
+        </member>
+        <member name="M:Calendar.Events.#ctor(System.Data.SQLite.SQLiteConnection)">
+            <summary>
+            The default constructor for the events class. Sets the event connection to the provided connection.
+            </summary>
+            <param name="conn">The database connection to use for the created Events object</param>
+        </member>
+        <member name="M:Calendar.Events.ReadFromFile(System.String)">
+             <summary>
+             Reads the content of the given filepath and initializes new <see cref="T:Calendar.Event"/> objects based on the output.
+             <example>
+             <code>
+             <![CDATA[
+             Events events = new Events();
+             events.ReadFromFile("C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test_events.evts");
+            
+             List<Event> list = events.List();
+             Event firstEvent = list[0];
+             ]]>
+             </code>
+             </example>
+             </summary>
+             <remarks>
+             This method is only meant to be used for legacy purposes and is only meant to aid with migration from XML to the new Database.
+             </remarks>
+             <param name="filepath"> The filepath to reads the events from. The default value is null.</param>
+             <exception cref="T:System.ArgumentException"> Thrown if the passed file path is not valid.</exception>
+             <exception cref="T:System.IO.PathTooLongException"> Thrown if the given path exceeds the maximum number of characters allowed.</exception>
+             <exception cref="T:System.IO.FileNotFoundException"> Thrown if the file does not exist.</exception>
+             <exception cref="T:System.Exception"> Thrown if an error occurs while reading the XML file.</exception>
+        </member>
+        <member name="M:Calendar.Events.SaveToFile(System.String)">
+            <summary>
+            Saves the current list of events to the given filepath.
+            <remarks> If the filepath is not specified, the content is read and saved to the App Data file.</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            String outputFile = "C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test_events.evts";
+            File.Delete(outputFile);
+            events.SaveToFile(outputFile);
+            File.Delete(outputFile);
+            categories.SaveToFile();
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <remarks>
+            This method is only meant to be used for legacy purposes and is only meant to aid with migration from XAML to the new Database.
+            </remarks>
+            <param name="filepath"> The filepath to save the events to. The default value is null.</param>
+            <exception cref="T:System.ArgumentException"> Thrown if the passed file path is not valid.</exception>
+            <exception cref="T:System.IO.PathTooLongException"> Thrown if the given path exceeds the maximum number of characters allowed.</exception>
+            <exception cref="T:System.Exception"> Thrown if an error occurs while saving the XML file.</exception>
+        </member>
+        <member name="M:Calendar.Events.Add(System.DateTime,System.Int32,System.Double,System.String)">
+            <summary>
+            Adds a new event to the database of events with the given date, category, duration and details.
+            </summary>
+            <example>
+            <code>
+            <![CDATA[
+            SQLiteConnection conn = Database.dbConnection;
+            Events events = new Events(conn);
+            string details = "New Events";
+            int durationInMinutes = 12;
+            DateTime date = new DateTime(2018, 1, 10, 10, 0, 0);
+            List<Category> categoryList = categories.List();
+            int categoryId = categoryList[0].Id;
+            events.Add(date, categoryId, durationInMinutes, details);
+            List<Event> eventsList = events.List();
+            Console.WriteLine(eventsList.Count());
+            ]]>
+            </code>
+            </example>
+            <param name="date"> The date to which the event is occurring.</param>
+            <param name="category"> The category to which the event is being part of.</param>
+            <param name="duration"> The duration in minutes of the new event.</param>
+            <param name="details"> The description of the new event being added to the list.</param>
+            <exception cref="T:System.ArgumentException"> Thrown if the duration is less than zero, the category is less than 0, details is null
+            or, if the category does not exist in the category database.</exception>
+        </member>
+        <member name="M:Calendar.Events.Delete(System.Int32)">
+            <summary>
+            Deletes an event from the database of events with the given ID. 
+            <example>
+            <code>
+            <![CDATA[
+            SQLiteConnection conn = Database.dbConnection;
+            Events events = new Events(conn);
+            List<Event> eventsList = events.List();
+            
+            int IdToDelete = eventsList[0].Id;
+            events.Delete(IdToDelete);
+            
+            List<Event> updatedEventsList = events.List();
+            int sizeOfList = updatedEventsList.Count;
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="Id"> The ID to remove from the list of event.</param>
+            <exception cref="T:System.ArgumentOutOfRangeException"> Thrown if no event with the specified ID exists in the list.</exception>
+        </member>
+        <member name="M:Calendar.Events.UpdateProperties(System.Int32,System.DateTime,System.Int32,System.Double,System.String)">
+            <summary>
+            Updates an existing event from the database of events with the given id while modifying it's date, category, duration and details.
+            </summary>
+            <example>
+            <code>
+            <![CDATA[
+            SQLiteConnection conn = Database.dbConnection;
+            Events events = new Events(conn);
+            List<Event> eventsList = events.List();
+            int idToUpdate = eventsList[0].Id;
+            
+            string details = "Updated Event";
+            int durationInMinutes = 12;
+            DateTime date = new DateTime(2018, 1, 10, 10, 0, 0);
+            List<Category> categoryList = categories.List();
+            int categoryId = categoryList[0].Id;
+            events.UpdateProperties(idToUpdate, date, categoryId, durationInMinutes, details);
+            eventsList = events.List();
+            Console.WriteLine(eventsList[0].Details);
+            ]]>
+            </code>
+            </example>
+            <param name="id"> The id of the event to update in the database</param>
+            <param name="newStartDateTime"> The new date and time for the event</param>
+            <param name="newCategoryType"> The new category id associated with the event</param>
+            <param name="newDurationInMinutes"> The new duration in minutes for the event</param>
+            <param name="newDetails"> The new description of the event</param>
+            <exception cref="T:System.ArgumentException"> Thrown if the duration is less than zero, the category is less than 0, details is null
+            or, if the category does not exist in the category database.</exception>
+        </member>
+        <member name="M:Calendar.Events.GetEventFromId(System.Int32)">
+            <summary>
+            Gets an event from the database of events with the provided Id
+            </summary>
+            /// <example>
+            <code>
+            <![CDATA[
+            SQLiteConnection conn = Database.dbConnection;
+            Events events = new Events(conn);
+            int id = 1;
+            
+            Event event = events.GetEventFromId(id);
+            Console.WriteLine(events.Details);
+            ]]>
+            </code>
+            </example>
+            <param name="i">The Id to get from the database</param>
+            <returns> <see cref="T:Calendar.Event"/> which matches the given Id</returns>
+            <exception cref="T:System.Exception">Thrown if the Id cannot be found within the events database</exception>
+        </member>
+        <member name="M:Calendar.Events.List">
+            <summary>
+            Gets all the events from the database of events and, returns a list containing all events
+            <remarks> Everything that is part of that instance cannot be modified by the user.</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            SQLiteConnection conn = Database.dbConnection;
+            Events events = new Events(conn);
+            
+            List<Event> list = events.List();
+            Event firstEvent = list[0];
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <returns> The list of events as Event objects.</returns>
+        </member>
+        <member name="T:Calendar.HomeCalendar">
+             <summary>
+             Represents a calendar that stores events and categories. Each event is part of one category, which are also stored in that calendar.
+             </summary>
+             <remarks> Manages <seealso cref="T:Calendar.Category"/>(ies) and <seealso cref="T:Calendar.Event"/>s instances.</remarks>
+             <example>
+             <code>
+             <![CDATA[  
+             Console.Write("Enter the start date (MM/dd/yyyy) or leave empty for default (January 1st, 1900): ");
+             DateTime? startDate = DateTime.TryParse(Console.ReadLine(), out DateTime tempStart) ? tempStart : null;
+             
+             Console.Write("Enter the end date (MM/dd/yyyy) or leave empty for default (January 1st, 2500): ");
+             DateTime? endDate = DateTime.TryParse(Console.ReadLine(), out DateTime tempEnd) ? tempEnd : null;
+            
+             Console.Write("Indicate your preference regarding the use of the filter flag (Y/N): ");
+             bool? filterFlag = Console.ReadLine().ToUpper() == "Y" ? true : (filterFlag = Console.ReadLine().ToUpper() == "N" ? false : null);
+             
+             Console.Write("Enter the ID of the category: ");
+             int.TryParse(Console.ReadLine(), out int categoryId);
+             
+             HomeCalendar homeCalendar = new HomeCalendar("C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test.calendar");
+             
+             List<CalendarItem> calendarItems = homeCalendar.GetCalendarItems(startDate, endDate, filterFlag, categoryId);
+             List<CalendarItemsByMonth> monthlyCalendarItems = homeCalendar.GetCalendarItemsByMonth(startDate, endDate, filterFlag, categoryId);
+             List<CalendarItemsByCategory> categorizedCalendarItems = homeCalendar.GetCalendarItemsByCategory(startDate, endDate, filterFlag, categoryId);
+             List<Dictionary<string, object>> calendarDictionaries = homeCalendar.GetCalendarDictionaryByCategoryAndMonth(startDate, endDate, filterFlag, categoryId);
+             ]]>
+             </code>
+             </example>
+        </member>
+        <member name="P:Calendar.HomeCalendar.FileName">
+            <value>
+            Gets the name of the file to read or save the <seealso cref="T:Calendar.HomeCalendar"/> instance from.
+            </value>
+            <remarks> A null value for <see cref="F:Calendar.HomeCalendar._FileName"/> is permitted.</remarks>
+        </member>
+        <member name="P:Calendar.HomeCalendar.DirName">
+            <value>
+            Gets the name of the directory where the file to read or save the <seealso cref="T:Calendar.HomeCalendar"/> instance is.
+            </value>
+            <remarks> A null value for <see cref="F:Calendar.HomeCalendar._DirName"/> is permitted.</remarks>
+        </member>
+        <member name="P:Calendar.HomeCalendar.PathName">
+            <value>
+            Gets the full path of the file where the <seealso cref="T:Calendar.HomeCalendar"/> instance might be saved or read from.
+            </value>
+            <remarks> A null value for <see cref="P:Calendar.HomeCalendar.PathName"/> is permitted.</remarks>
+        </member>
+        <member name="P:Calendar.HomeCalendar.categories">
+            <value>
+            Gets the categories that events in the calendar are part of.
+            </value>
+        </member>
+        <member name="P:Calendar.HomeCalendar.events">
+            <value>
+            Gets the events being part of the calendar.
+            </value>
+        </member>
+        <member name="M:Calendar.HomeCalendar.#ctor(System.String,System.Boolean)">
+            <summary>
+            Creates a new calendar for <seealso cref="T:Calendar.Event"/>s and their <seealso cref="T:Calendar.Category"/>(ies) from a new or existing database file.
+            </summary>
+            <param name="databaseFile">The database file to load all data from.</param>
+            <param name="newDB">If true, creates a new database using the provided database file. If false finds and uses an existing database file with the provided file path.</param>
+            <exception cref="T:System.ArgumentException">Thrown if the database file path provided cannot be found or does not exist if newDB is set to false.</exception>
+        </member>
+        <member name="M:Calendar.HomeCalendar.ReadFromFile(System.String)">
+            <summary>
+            Reads the content of a given file path and fills the <see cref="F:Calendar.HomeCalendar._categories"/> and <see cref="F:Calendar.HomeCalendar._events"/> objects based on it.
+            <example>
+            <code>
+            <![CDATA[
+            HomeCalendar homeCalendar2 = new HomeCalendar();
+            homeCalendar2.ReadFromFile("C:/Users/Lea/OneDrive - John Abbott College/Computer Science  (2024-2027)/Semester IV/Application Development I/Milestones/HomeCalendar/CalendarUnitTests/test.calendar");
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <remarks>
+            This method is only meant to be used for legacy purposes and migrating from the older XML file format to the new database format.
+            </remarks>
+            <param name="calendarFileName"> The name of the file to read the content from. A value of <see langword="null"/> will throw an error. </param>
+            <exception cref="T:System.Exception"> Thrown if the content of the given file is unaccessible.</exception>
+        </member>
+        <member name="M:Calendar.HomeCalendar.SaveToFile(System.String)">
+            <summary>
+            Copies the current database to the given path.
+            <example>
+            <code>
+            <![CDATA[
+            String outputFile = TestConstants.GetSolutionDir() + "\\" + TestConstants.outputTestCalendarFile;
+            homeCalendar.SaveToFile(outputFile);
+            ]]>
+            </code>
+            </example>
+            </summary>
+            <param name="filepath"> The path where the content should be saved to.</param>
+            <exception cref="T:System.ArgumentException"> Thrown if the given parameter(s) are not valid.</exception>
+            <exception cref="T:System.ArgumentNullException"> Thrown if the given parameter(s) is null and the data type does not support it.</exception>
+            <exception cref="T:System.IO.PathTooLongException"> Thrown if the given file path is longer than the system-defined length.</exception>
+            <exception cref="T:System.IO.DirectoryNotFoundException"> Thrown if the specified directory cannot be found.</exception>
+            <exception cref="T:System.IO.IOException"> Thrown if an error occurs while accessing the file.</exception>
+            <exception cref="T:System.UnauthorizedAccessException"> Thrown if an IOException occurs due to insufficient permissions.</exception>
+            <exception cref="T:System.NotSupportedException"> Thrown if the given file path is in an invalid format.</exception>
+        </member>
+        <member name="M:Calendar.HomeCalendar.GetCalendarItems(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Boolean,System.Int32)">
+            <summary>
+            Creates a list of <seealso cref="T:Calendar.CalendarItem"/>s within the specified time frame. It includes the start and end dates.
+            <example>
+            <code>
+            <![CDATA[
+            List<CalendarItem> calendarItems = homeCalendar.GetCalendarItems(startDate, endDate, filterFlag, categoryId);
+            
+            Console.WriteLine("\n********** GET CALENDAR ITEMS REPORT **********\n"); 
+            Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}", 
+                "Start Date", 
+                "Description", 
+                "Duration", 
+                "Busy", 
+                "Category", 
+                "Category ID", 
+                "Event ID")); 
+            Console.WriteLine(new string ('-', 113)); 
+            
+            foreach (CalendarItem calendarItem in calendarItems) { 
+            Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}", 
+                calendarItem.StartDateTime.ToString("yyyy/MMM/dd HH:mm"), 
+                calendarItem.ShortDescription, 
+                calendarItem.DurationInMinutes, 
+                calendarItem.BusyTime, 
+                calendarItem.Category, 
+                calendarItem.CategoryID, 
+                calendarItem.EventID)); }
+                
+            Console.WriteLine("\n********** END OF REPORT **********");
+            ]]>
+            </code>
+            Sample output:
+            <code>
+            ********** GET CALENDAR ITEMS REPORT **********
+            Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+            -----------------------------------------------------------------------------------------------------------------
+            2018/Jan/10 10:00  App Dev Homework                40         40 Fun                                3          1
+            2018/Jan/11 10:15  Sprint retrospective            60        100 Work                               2          8
+            2018/Jan/11 19:30  staff meeting                   15        115 Work                               2          5
+            2019/Jan/11 09:30  training                        60        175 Work                               2          9
+            2020/Jan/01 00:00  New Year's                    1440       1615 Canadian Holidays                  8          6
+            2020/Jan/09 00:00  Honolulu                      1440       3055 Vacation                           9          2
+            2020/Jan/10 00:00  Honolulu                      1440       4495 Vacation                           9          3
+            2020/Jan/12 00:00  Wendy's birthday              1440       5935 Birthdays                         11          7
+            2020/Jan/20 11:00  On call security               180       6115 On call                            7          4
+            ********** END OF REPORT**********
+            </code>
+            </example>
+            </summary>
+            <param name="Start"> The date and time for which to start the list. If the passed value is null, the default value is January 1st, 1900.</param>
+            <param name="End"> The date and time for which to end the list. If the passed value is null, the default value is January 1st, 2500.</param>
+            <param name="FilterFlag"> If true, only items matching the passed <paramref name="CategoryID"/> will be included in the list. Otherwise, all items will be included.</param>
+            <param name="CategoryID"> The category ID the event is part of (Event, AllDayEvent, or Holiday). It is filtered by if <paramref name="FilterFlag"/> is true.</param>
+            <returns> 
+            The list of all <seealso cref="T:Calendar.CalendarItem"/>s, no matter the month or the category, that are within the specified time frame and match the filtering criteria.
+            </returns>
+        </member>
+        <member name="M:Calendar.HomeCalendar.GetCalendarItemsByMonth(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Boolean,System.Int32)">
+             <summary>
+             Creates a list of <seealso cref="T:Calendar.CalendarItem"/>s within the specified time frame and sort them based on the month and the year the event is occurring.
+             <example>
+             <code>
+             <![CDATA[
+             List<CalendarItemsByMonth> monthlyCalendarItems = homeCalendar.GetCalendarItemsByMonth(startDate, endDate, filterFlag, categoryId);
+             
+             Console.WriteLine("\n********** GET CALENDAR ITEMS BY MONTH REPORT **********");
+             
+             foreach (CalendarItemsByMonth monthlyCalendarItem in monthlyCalendarItems)
+             {
+                 Console.WriteLine();
+                 Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}",
+                     "Start Date",
+                     "Description",
+                     "Duration",
+                     "Busy",
+                     "Category",
+                     "Category ID",
+                     "Event ID"));
+                Console.WriteLine(new string('-', 113));
+                
+                foreach (CalendarItem calendarItem in monthlyCalendarItem.Items)
+                {
+                     Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}",
+                         calendarItem.StartDateTime.ToString("yyyy/MMM/dd/HH/mm"),
+                         calendarItem.ShortDescription,
+                         calendarItem.DurationInMinutes,
+                         calendarItem.BusyTime,
+                         calendarItem.Category,
+                         calendarItem.CategoryID,
+                         calendarItem.EventID));
+                }
+             }
+             
+             Console.WriteLine("\n********** END OF REPORT **********");
+             ]]>
+             </code>
+             Sample output:
+             <code>
+             ********** GET CALENDAR ITEMS BY MONTH REPORT **********
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2018/Jan/10 10:00  App Dev Homework                40         40 Fun                                3          1
+             2018/Jan/11 10:15  Sprint retrospective            60        100 Work                               2          8
+             2018/Jan/11 19:30  staff meeting                   15        115 Work                               2          5
+             
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2019/Jan/11 09:30  training                        60        175 Work                               2          9
+            
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2020/Jan/01 00:00  New Year's                    1440       1615 Canadian Holidays                  8          6
+             2020/Jan/09 00:00  Honolulu                      1440       3055 Vacation                           9          2
+             2020/Jan/10 00:00  Honolulu                      1440       4495 Vacation                           9          3
+             2020/Jan/12 00:00  Wendy's birthday              1440       5935 Birthdays                         11          7
+             2020/Jan/20 11:00  On call security               180       6115 On call                            7          4
+             ********** END OF REPORT**********
+             </code>
+             </example>
+             </summary>
+             <param name="Start"> The date and time for which to start the list. If the passed value is null, the default value is January 1st, 1900.</param>
+             <param name="End"> The date and time for which to end the list. If the passed value is null, the default value is January 1st, 2500.</param>
+             <param name="FilterFlag"> If true, only items matching the passed <paramref name="CategoryID"/> will be included in the list. Otherwise, all items will be included.</param>
+             <param name="CategoryID"> The category ID to filter by if <paramref name="FilterFlag"/> is true.</param>
+             <returns> 
+             The list sorted by the month and the year the event is occurring of <seealso cref="T:Calendar.CalendarItemsByMonth"/>s that are within the specified time frame and match the filtering criteria.
+             For each month, it contains the list of year and month, the list of calendar items that take place during that time and the cumulative total busy time.
+             </returns>
+        </member>
+        <member name="M:Calendar.HomeCalendar.GetCalendarItemsByCategory(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Boolean,System.Int32)">
+             <summary>
+             Creates a list of <seealso cref="T:Calendar.CalendarItem"/>s within the specified time frame and sorts them based on their category.
+             <example>
+             <code>
+             <![CDATA[
+             List<CalendarItemsByCategory> categorizedCalendarItems = homeCalendar.GetCalendarItemsByCategory(startDate, endDate, filterFlag, categoryId);
+             
+             Console.WriteLine("\n********** GET CALENDAR ITEMS BY CATEGORY REPORT **********"); 
+             foreach (CalendarItemsByCategory categorizedCalendarItem in categorizedCalendarItems) {
+                 Console.WriteLine();
+                 Console.WriteLine(String.Format("{0,11} {1,-25} {2,-18} {3,-25} {4,8} {5,10} {6,10}", 
+                     "Category ID", 
+                     "Category", 
+                     "Start Date", 
+                     "Description", 
+                     "Duration", 
+                     "Busy", 
+                     "Event ID")); 
+                 Console.WriteLine(new string('-', 113)); 
+                 
+                 foreach (CalendarItem item in categorizedCalendarItem.Items) { 
+                     Console.WriteLine(String.Format("{0,11} {1,-25} {2,-18} {3,-25} {4,8} {5,10} {6,10}",
+                         item.CategoryID,
+                         item.Category,
+                         item.StartDateTime.ToString("yyyy/MMM/dd HH:mm"), 
+                         item.ShortDescription, 
+                         item.DurationInMinutes, 
+                         item.BusyTime,  
+                         item.EventID)); 
+                 } 
+             }
+             
+             Console.WriteLine("\n********** END OF REPORT **********");
+             ]]>
+             </code>
+             Sample output:
+             <code>
+             ********** GET CALENDAR ITEMS BY CATEGORY REPORT **********
+             Category ID Category                  Start Date         Description               Duration       Busy   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                      11 Birthdays                 2020/Jan/12 00:00  Wendy's birthday              1440       5935          7
+            
+             Category ID Category                  Start Date         Description               Duration       Busy   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                       8 Canadian Holidays         2020/Jan/01 00:00  New Year's                    1440       1615          6
+            
+             Category ID Category                  Start Date         Description               Duration        Busy  Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                       3 Fun                       2018/Jan/10 10:00  App Dev Homework                40         40          1
+            
+             Category ID Category                  Start Date         Description               Duration       Busy   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                       7 On call                   2020/Jan/20 11:00  On call security               180       6115          4
+            
+             Category ID Category                  Start Date         Description               Duration       Busy   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                       9 Vacation                  2020/Jan/09 00:00  Honolulu                      1440       3055          2
+                       9 Vacation                  2020/Jan/10 00:00  Honolulu                      1440       4495          3
+            
+             Category ID Category                  Start Date         Description               Duration       Busy   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+                       2 Work                      2018/Jan/11 10:15  Sprint retrospective            60        100          8
+                       2 Work                      2018/Jan/11 19:30  staff meeting                   15        115          5
+                       2 Work                      2019/Jan/11 09:30  training                        60        175          9
+             ********** END OF REPORT**********
+             </code>
+             </example>
+             </summary>
+             <param name="Start"> The date and time for which to start the list. If the passed value is null, the default value is January 1st, 1900.</param>
+             <param name="End"> The date and time for which to end the list. If the passed value is null, the default value is January 1st, 2500.</param>
+             <param name="FilterFlag"> If true, only items matching the passed <paramref name="CategoryID"/> will be included in the list. Otherwise, all items will be included.</param>
+             <param name="CategoryID"> The category ID to filter by if <paramref name="FilterFlag"/> is true.</param>
+             <returns> 
+             The list sorted by the category of the event of <seealso cref="T:Calendar.CalendarItemsByCategory"/>s that are within the specified time frame and match the filtering criteria.
+             </returns>
+        </member>
+        <member name="M:Calendar.HomeCalendar.GetCalendarDictionaryByCategoryAndMonth(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Boolean,System.Int32)">
+             <summary>
+             Creates a list of dictionary objects that contain <seealso cref="T:Calendar.CalendarItem"/> objects, sorted by both the month and the year the event is occurring and their category.
+             It also contains a TOTALS record which summarizes the total busy time for each category.
+             <example>
+             <code>
+             <![CDATA[
+             Console.WriteLine("\n********** GET CALENDAR DICTIONARY BY CATEGORY AND MONTH REPORT **********");
+             foreach (Dictionary<string, object> calendarDictionary in calendarDictionaries) {
+                 if (calendarDictionary.ContainsKey("Month") && calendarDictionary["Month"].ToString() == "TOTALS") {
+                     Console.WriteLine("\n--------- TOTALS ----------\n");
+                     Console.WriteLine(String.Format("{0, -20} {1, 10}",
+                     "Category",
+                     "Total Busy Time"));
+                 Console.WriteLine(new string ('-', 36));
+                 
+                 foreach (KeyValuePair<string, object> content in calendarDictionary) {
+                     if (content.Key != "Month") {
+                         Console.WriteLine(String.Format("{0, -25} {1, 10}",
+                             content.Key,
+                             content.Value));
+                         }
+                     }
+                 }
+                 else {
+                     foreach (KeyValuePair<string, object> content in calendarDictionary) {
+                         if (content.Value is List<CalendarItem> calendarItemsList) {
+                             Console.WriteLine();
+                             Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}",
+                                 "Start Date",
+                                 "Description",
+                                 "Duration",
+                                 "Busy",
+                                 "Category",
+                                 "Category ID",
+                                 "Event ID"));
+                             Console.WriteLine(new string('-', 113));
+                         
+                         foreach (CalendarItem calendarItem in calendarItemsList) {
+                             Console.WriteLine(String.Format("{0,-18} {1,-25} {2,8} {3,10} {4,-25} {5,10} {6,10}",
+                                 calendarItem.StartDateTime.ToString("yyyy/MMM/dd HH:mm"),
+                                 calendarItem.ShortDescription,
+                                 calendarItem.DurationInMinutes,
+                                 calendarItem.BusyTime,
+                                 calendarItem.Category,
+                                 calendarItem.CategoryID,
+                                 calendarItem.EventID));
+                         }
+                     }
+                 }
+             }
+             Console.WriteLine("\n********** END OF REPORT **********");]]>
+             </code>
+             Sample output:
+             <code>
+             ********** GET CALENDAR DICTIONARY BY CATEGORY AND MONTH REPORT **********
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2018/Jan/10 10:00  App Dev Homework                40         40 Fun                                3          1
+            
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2018/Jan/11 10:15  Sprint retrospective            60        100 Work                               2          8
+             2018/Jan/11 19:30  staff meeting                   15        115 Work                               2          5
+             
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2019/Jan/11 09:30  training                        60        175 Work                               2          9
+             
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2020/Jan/12 00:00  Wendy's birthday              1440       5935 Birthdays                         11          7
+            
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2020/Jan/01 00:00  New Year's                    1440       1615 Canadian Holidays                  8          6
+            
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2020/Jan/20 11:00  On call security               180       6115 On call                            7          4
+            
+             Start Date         Description               Duration       Busy Category                  Category ID   Event ID
+             -----------------------------------------------------------------------------------------------------------------
+             2020/Jan/09 00:00  Honolulu                      1440       3055 Vacation                           9          2
+             2020/Jan/10 00:00  Honolulu                      1440       4495 Vacation                           9          3
+            
+             --------- TOTALS ----------
+            
+             Category Total             Busy Time
+             ------------------------------------
+             Work                             135
+             Fun                               40
+             On call                          180
+             Canadian Holidays               1440
+             Vacation                        2880
+             Birthdays                       1440
+             ********** END OF REPORT**********
+             </code>
+             </example>
+             </summary>
+             <param name="Start"> The date and time for which to start the list. If the passed value is null, the default value is January 1st, 1900.</param>
+             <param name="End"> The date and time for which to end the list. If the passed value is null, the default value is January 1st, 2500.</param>
+             <param name="FilterFlag"> If true, only items matching the passed <paramref name="CategoryID"/> will be included in the list. Otherwise, all items will be included.</param>
+             <param name="CategoryID"> The category ID to filter by if <paramref name="FilterFlag"/> is true.</param>
+             <returns> 
+             The list of dictionary objects, made up of one dictionary object per month AND per category, plus one dictionary object for the total busy times for each category.
+             </returns>
+        </member>
+    </members>
+</doc>
