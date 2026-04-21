@@ -20,5 +20,20 @@ namespace HomeCalendar_GUI
         {
             InitializeComponent();
         }
+
+        public void loadNewFileButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        public void settingsButton_Click(Object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
