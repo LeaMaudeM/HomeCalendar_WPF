@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Calendar;
+
+namespace HomeCalendar_GUI
+{
+    internal class Presenter
+    {
+        private HomeCalendar _model;
+        //private View _view;
+
+        //TODO: Takes in the appropriate view and string containing path to file
+        public Presenter()
+        {
+            // TODO: This takes in a string of file to initialzie and load
+            //_model = new HomeCalendar();
+            //_view = view;
+        }
+
+        //Do these need verification? Do we throw errors in here? i dont remember
+
+        public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
+        {
+            _model.events.Add(startTime, categoryID, duration, description);
+        }
+
+        public void AddCategory(string description, Calendar.Category.CategoryType type)
+        {
+            _model.categories.Add(description, type);
+        }
+    }
+}
