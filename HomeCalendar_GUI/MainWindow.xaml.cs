@@ -35,5 +35,12 @@ namespace HomeCalendar_GUI
         {
 
         }
+
+        private void addEventButton_Click(object sender, RoutedEventArgs e)
+        {
+            EventWindow window = new EventWindow();
+            window.Owner = this;
+            window.ShowDialog();
+        }
     }
 }
