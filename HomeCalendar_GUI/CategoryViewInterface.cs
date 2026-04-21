@@ -8,7 +8,7 @@ namespace HomeCalendar_GUI
 {
     interface CategoryViewInterface
     {
-        void loadCategories();
+        void loadCategoryTypes();
         void displayErrorMessage(string message);
         void displaySuccessMessage(string message);
     }
