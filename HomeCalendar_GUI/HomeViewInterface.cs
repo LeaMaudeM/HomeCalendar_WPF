@@ -8,10 +8,10 @@ namespace HomeCalendar_GUI
 {
     interface HomeViewInterface
     {
-        void openEventWindow();
-        void openSettingsWindow();
         void loadNewFile();
         void loadLastFile();
         void updateCurrentFileName(string filename);
+        void displayErrorMessage(string message);
+        void displaySuccessMessage(string message);
     }
 }
