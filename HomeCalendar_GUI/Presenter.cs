@@ -24,12 +24,28 @@ namespace HomeCalendar_GUI
 
         public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
         {
-            _model.events.Add(startTime, categoryID, duration, description);
+            try
+            {
+                _model.events.Add(startTime, categoryID, duration, description);
+                DisplaySuccess("Event added successfully.");
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message);
+            }
         }
 
         public void AddCategory(string description, Calendar.Category.CategoryType type)
         {
-            _model.categories.Add(description, type);
+            try
+            {
+                _model.categories.Add(description, type);
+                DisplaySuccess("Category added successfully.");
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message);
+            }
         }
 
         private void DisplayError(string message)
