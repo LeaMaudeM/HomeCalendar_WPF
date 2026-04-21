@@ -31,5 +31,20 @@ namespace HomeCalendar_GUI
         {
             _model.categories.Add(description, type);
         }
+
+        private void DisplayError(string message)
+        {
+            // view.DisplayError(message);
+        }
+
+        private void DisplaySuccess(string message)
+        {
+            // view.DisplaySuccess(message);
+        }
+
+        private void LoadCategories()
+        {
+            //TODO: Send data / list of cateogires to dropdown, connect dropdown to data INSIDE view
+        }
     }
 }
