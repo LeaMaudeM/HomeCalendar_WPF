@@ -23,5 +23,10 @@ namespace HomeCalendar_GUI
         {
             InitializeComponent();
         }
+
+        private void cmbox_CategoryType_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            cmbox_CategoryType.IsDropDownOpen = true;
+        }
     }
 }
