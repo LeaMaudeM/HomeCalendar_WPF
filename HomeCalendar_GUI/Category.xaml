@@ -18,8 +18,8 @@
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <Label  Margin="5">Description</Label>
-            <TextBox  Margin="10" Grid.Row="1">
-                temp text
+            <TextBox x:Name="txtbox_Description"  Margin="10" Grid.Row="1">
+                Enter category description
             </TextBox>
             <ComboBox IsEditable="True" IsReadOnly="True" Text="Hello world" Margin="20" Grid.Row="2">
                 <ComboBoxItem Content="Red"/>
