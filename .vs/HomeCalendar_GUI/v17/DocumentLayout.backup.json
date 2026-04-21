@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|c:\\users\\dylan\\source\\repos\\homecalendar_wpf\\homecalendar_gui\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|solutionrelative:homecalendar_gui\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|c:\\users\\dylan\\source\\repos\\homecalendar_wpf\\homecalendar_gui\\event.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3F21DCBD-6000-4B4C-92A9-7A247CE96E6F}|HomeCalendar_GUI\\HomeCalendar_GUI.csproj|solutionrelative:homecalendar_gui\\event.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -26,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,7 +46,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\App.xaml",
+              "RelativeDocumentMoniker": "HomeCalendar_GUI\\App.xaml",
+              "ToolTip": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\App.xaml",
+              "RelativeToolTip": "HomeCalendar_GUI\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-17T15:06:20.352Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Event.xaml.cs",
               "DocumentMoniker": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\Event.xaml.cs",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\Event.xaml.cs",
@@ -54,19 +70,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Event.xaml",
               "DocumentMoniker": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\Event.xaml",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\Event.xaml",
-              "ToolTip": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\Event.xaml*",
-              "RelativeToolTip": "HomeCalendar_GUI\\Event.xaml*",
+              "ToolTip": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\Event.xaml",
+              "RelativeToolTip": "HomeCalendar_GUI\\Event.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-04-17T14:34:02.844Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\MainWindow.xaml",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\MainWindow.xaml",
@@ -77,7 +93,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\dylan\\source\\repos\\HomeCalendar_WPF\\HomeCalendar_GUI\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "HomeCalendar_GUI\\MainWindow.xaml.cs",

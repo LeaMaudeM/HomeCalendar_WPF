@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HomeCalendar_GUI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7eed950e5556d8ca498b1e7834f447107840f9f4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84015afb36f61565b3abce95fc67be6df9d3ff4c")]
 [assembly: System.Reflection.AssemblyProductAttribute("HomeCalendar_GUI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HomeCalendar_GUI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
