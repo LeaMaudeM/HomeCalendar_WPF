@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -22,13 +24,13 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class CategoryWindow : Window
     {
-        public ObservableCollection<string> tempItems { get; set; }
+        private Presenter _presenter;
 
         public CategoryWindow()
         {
-            tempItems = new ObservableCollection<string>();
             InitializeComponent();
-            cmbox_CategoryType.ItemsSource = tempItems;
+            _presenter = new Presenter(this, @"C:\Users\2477548\source\repos\HomeCalendarAPI\TestHomeCalendarAPI\output_test.db", false);
+            cmbox_CategoryType.ItemsSource = _presenter.LoadCategories();
 
         }
 

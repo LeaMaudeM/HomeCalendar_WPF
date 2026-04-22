@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Calendar;
+using Microsoft.Win32;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -17,6 +18,8 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class MainWindow : Window
     {
+        private HomeCalendar _model;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -50,10 +53,6 @@ namespace HomeCalendar_GUI
                     }
                 }
             }
-
-            
-
-            
         }
 
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)

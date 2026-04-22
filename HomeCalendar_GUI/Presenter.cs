@@ -10,14 +10,12 @@ namespace HomeCalendar_GUI
     internal class Presenter
     {
         private HomeCalendar _model;
-        //private View _view;
+        private CategoryWindow _view;
 
-        //TODO: Takes in the appropriate view and string containing path to file
-        public Presenter()
+        public Presenter(CategoryWindow window, string path, bool cond)
         {
-            // TODO: This takes in a string of file to initialzie and load
-            //_model = new HomeCalendar();
-            //_view = view;
+            _model = new HomeCalendar(path, cond);
+            _view = window;
         }
 
         //Do these need verification? Do we throw errors in here? i dont remember
@@ -58,9 +56,9 @@ namespace HomeCalendar_GUI
             // view.DisplaySuccess(message);
         }
 
-        private void LoadCategories()
+        public List<Category> LoadCategories()
         {
-            //TODO: Send data / list of cateogires to dropdown, connect dropdown to data INSIDE view
+            return _model.categories.List();
         }
     }
 }
