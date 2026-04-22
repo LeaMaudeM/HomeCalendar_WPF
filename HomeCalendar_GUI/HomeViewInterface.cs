@@ -6,12 +6,10 @@ using System.Threading.Tasks;
 
 namespace HomeCalendar_GUI
 {
-    interface HomeViewInterface
+    interface HomeViewInterface : BaseInterface
     {
         void loadNewFile();
         void loadLastFile();
         void updateCurrentFileName(string filename);
-        void displayErrorMessage(string message);
-        void displaySuccessMessage(string message);
     }
 }

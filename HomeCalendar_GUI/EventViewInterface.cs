@@ -7,10 +7,8 @@ using System.Threading.Tasks;
 
 namespace HomeCalendar_GUI
 {
-    interface EventViewInterface
+    interface EventViewInterface : BaseInterface
     {
         void loadCategories(List<Categories> categories);
-        void displayErrorMessage(string message);
-        void displaySuccessMessage(string message);
     }
 }
