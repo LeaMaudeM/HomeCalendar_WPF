@@ -21,11 +21,7 @@
             <TextBox x:Name="txtbox_Description"  Margin="10" Grid.Row="1">
                 Enter category description
             </TextBox>
-            <ComboBox x:Name="cmbox_CategoryType" PreviewTextInput="cmbox_CategoryType_PreviewTextInput" IsEditable="True"  Text="Hello world" Margin="20" Grid.Row="2">
-                <ComboBoxItem Content="Red"/>
-                <ComboBoxItem Content="Green"/>
-                <ComboBoxItem Content="Blue"/>
-            </ComboBox>
+            <ComboBox x:Name="cmbox_CategoryType" PreviewTextInput="cmbox_CategoryType_PreviewTextInput"  IsEditable="True" IsTextSearchEnabled="True" Text="Hello world" Margin="20" Grid.Row="2" ItemsSource="{Binding Categories}"/>
         </Grid>
 
 
