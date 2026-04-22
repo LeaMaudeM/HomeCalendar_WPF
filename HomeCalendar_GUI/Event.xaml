@@ -20,11 +20,11 @@
         <DatePicker Grid.Row="0" Grid.Column="0" SelectedDate="{Binding YourDateProperty}" />
         <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
             <TextBlock Width="200" Text="Duration" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBox>
+            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
         </StackPanel>
         <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center">
             <TextBlock Width="200" Text="Event Details" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBox>
+            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
         </StackPanel>
         <ComboBox Padding="10" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" IsReadOnly="True" IsEditable="True" Text="Category" VerticalContentAlignment="Center">
             <ComboBoxItem Content="Event" />
@@ -32,7 +32,7 @@
             <ComboBoxItem Content="Holiday" />
             <ComboBoxItem Content="Availability" />
         </ComboBox>
-        <Button Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="0" Content="Cancel Event" VerticalAlignment="Center" HorizontalAlignment="Center"></Button>
-        <Button  Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="1" Content="Add Event" VerticalAlignment="Center" HorizontalAlignment="Center"></Button>
+        <Button x:Name="cancelEventBtn" Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="0" Content="Cancel Event" VerticalAlignment="Center" HorizontalAlignment="Center" Click="cancelEventBtn_Click"></Button>
+        <Button x:Name="addEventBtn" Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="1" Content="Add Event" VerticalAlignment="Center" HorizontalAlignment="Center" Click="cancelEventBtn_Click"></Button>
     </Grid>
 </Window>

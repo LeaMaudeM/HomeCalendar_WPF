@@ -23,5 +23,15 @@ namespace HomeCalendar_GUI
         {
             InitializeComponent();
         }
+
+        private void cancelEventBtn_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void saveEventBtn_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
