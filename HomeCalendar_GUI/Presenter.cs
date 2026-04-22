@@ -60,5 +60,10 @@ namespace HomeCalendar_GUI
         {
             return _model.categories.List();
         }
+
+        public void SetupCategories()
+        {
+            _view._originalCategories = LoadCategories();
+        }
     }
 }
