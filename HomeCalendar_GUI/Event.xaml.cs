@@ -17,9 +17,9 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Window1.xaml
     /// </summary>
-    public partial class Window1 : Window
+    public partial class EventWindow : Window
     {
-        public Window1()
+        public EventWindow()
         {
             InitializeComponent();
         }
