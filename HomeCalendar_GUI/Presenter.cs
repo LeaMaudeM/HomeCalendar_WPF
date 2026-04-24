@@ -7,18 +7,18 @@ using Calendar;
 
 namespace HomeCalendar_GUI
 {
-    internal class Presenter
+    public class Presenter
     {
         private HomeCalendar _model;
-        private EventWindow _view;
+        private HomeViewInterface _viewHome;
+        private EventViewInterface _viewEvent;
+        
 
-        public Presenter(EventWindow window, string path, bool cond)
+        public Presenter(HomeViewInterface window, string path, bool cond)
         {
             _model = new HomeCalendar(path, cond);
-            _view = window;
+            _viewHome = window;
         }
-
-        //Do these need verification? Do we throw errors in here? i dont remember
 
         public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
         {
@@ -56,14 +56,19 @@ namespace HomeCalendar_GUI
             // view.DisplaySuccess(message);
         }
 
-        public List<Category> LoadCategories()
+        public void LoadCategories()
         {
-            return _model.categories.List();
+            _viewEvent.LoadCategories(_model.categories.List());
         }
 
-        public void SetupCategories()
+        public void LoadCategoryTypes()
         {
-            _view._originalCategories = LoadCategories();
+        }
+
+        public void SetEventView(EventViewInterface eventView)
+        {
+            _viewEvent = eventView;
+            LoadCategories();
         }
     }
 }
