@@ -18,11 +18,28 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Category.xaml
     /// </summary>
-    public partial class CategoryWindow : Window
+    public partial class CategoryWindow : Window, CategoryViewInterface
     {
         public CategoryWindow()
         {
             InitializeComponent();
+        }
+
+        public void displayErrorMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Red;
+            messageTextBlock.Text = message;
+        }
+
+        public void displaySuccessMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Green;
+            messageTextBlock.Text = message;
+        }
+
+        public void loadCategoryTypes()
+        {
+            // TODO.
         }
     }
 }

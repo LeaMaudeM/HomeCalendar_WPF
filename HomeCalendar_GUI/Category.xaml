@@ -11,7 +11,11 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Margin="10" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
@@ -29,7 +33,8 @@
         </Grid>
 
 
-        <Button Grid.Row="1" Margin="25" Padding="10" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold">Add category</Button>
+        <Button Grid.Row="1" Grid.Column="1" Margin="25" Padding="10" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold">Add category</Button>
+        <TextBlock x:Name="messageTextBlock" Text="" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="18" Margin="20"/>
 
     </Grid>
 </Window>

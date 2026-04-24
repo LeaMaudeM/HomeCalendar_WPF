@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,11 +18,28 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Window1.xaml
     /// </summary>
-    public partial class EventWindow : Window
+    public partial class EventWindow : Window, EventViewInterface
     {
         public EventWindow()
         {
             InitializeComponent();
+        }
+
+        public void displayErrorMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Red;
+            messageTextBlock.Text = message;
+        }
+
+        public void displaySuccessMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Green;
+            messageTextBlock.Text = message;
+        }
+
+        public void loadCategories(List<Categories> categories)
+        {
+            // TODO.
         }
     }
 }

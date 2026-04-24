@@ -15,7 +15,7 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, HomeViewInterface
     {
         private string? _folderPath;
         private string _filePath = "";
@@ -94,9 +94,36 @@ namespace HomeCalendar_GUI
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            Window1 window = new Window1();
+            EventWindow window = new EventWindow();
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        public void displayErrorMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Red;
+            messageTextBlock.Text = message;
+        }
+
+        public void displaySuccessMessage(string message)
+        {
+            messageTextBlock.Foreground = Brushes.Green;
+            messageTextBlock.Text = message;
+        }
+
+        public void loadNewFile()
+        {
+            // TODO.
+        }
+
+        public void loadLastFile()
+        {
+            // TODO.
+        }
+
+        public void updateCurrentFileName(string filename)
+        {
+            // TODO.
         }
     }
 }

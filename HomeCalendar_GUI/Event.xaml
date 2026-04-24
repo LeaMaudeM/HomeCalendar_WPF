@@ -33,6 +33,7 @@
             <ComboBoxItem Content="Availability" />
         </ComboBox>
         <Button Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="0" Content="Cancel Event" VerticalAlignment="Center" HorizontalAlignment="Center"></Button>
-        <Button  Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="1" Content="Add Event" VerticalAlignment="Center" HorizontalAlignment="Center"></Button>
+        <Button Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="1" Content="Add Event" VerticalAlignment="Center" HorizontalAlignment="Center"></Button>
+        <TextBlock x:Name="messageTextBlock" Text="" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="24" Margin="20"/>
     </Grid>
 </Window>
