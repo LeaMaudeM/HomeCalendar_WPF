@@ -94,7 +94,7 @@ namespace HomeCalendar_GUI
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            EventWindow window = new EventWindow();
+            Window1 window = new Window1();
             window.Owner = this;
             window.ShowDialog();
         }
