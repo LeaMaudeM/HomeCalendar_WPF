@@ -18,8 +18,8 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class MainWindow : Window
     {
-        private HomeCalendar _model;
-
+        private string? _folderPath;
+        private string _filePath = "";
         public MainWindow()
         {
             InitializeComponent();
@@ -33,31 +33,54 @@ namespace HomeCalendar_GUI
             dialog.Multiselect = false;
             dialog.Title = "Select a folder";
             dialog.InitialDirectory = calendarsPath;
+            _folderPath = calendarsPath;
 
             if (dialog.ShowDialog() == true)
             {
-                string folderPath = dialog.FolderName;
+                _folderPath = dialog.FolderName;
+            }
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.OverwritePrompt = false;
+            saveFileDialog.Filter = "Database Files (*.db)|*.db";
+            saveFileDialog.DefaultExt = ".db";
+            saveFileDialog.InitialDirectory = _folderPath;
 
-                SaveFileDialog saveFileDialog = new SaveFileDialog();
-                saveFileDialog.OverwritePrompt = false;
-                saveFileDialog.Filter = "Database Files (*.db)|*.db";
-                saveFileDialog.DefaultExt = ".db";
-                saveFileDialog.InitialDirectory = folderPath;
-
-                if (saveFileDialog.ShowDialog() == true)
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                _filePath = saveFileDialog.FileName;
+                _folderPath = Path.GetDirectoryName(_filePath);
+                if (!File.Exists(_filePath))
                 {
-                    string filePath = saveFileDialog.FileName;
-                    if (!File.Exists(filePath))
-                    {
-                        File.Create(filePath).Close();
-                    }
+                    File.Create(_filePath).Close();
                 }
             }
+            else
+            {
+                Application.Current.Shutdown();
+            }
+            filenameTextBlock.Text = _filePath.Split('\\').Last();
+            _folderPath ??= calendarsPath;
         }
 
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)
         {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.OverwritePrompt = true;
+            saveFileDialog.Filter = "Database Files (*.db)|*.db";
+            saveFileDialog.DefaultExt = ".db";
+            saveFileDialog.OverwritePrompt = false;
+            saveFileDialog.InitialDirectory = _folderPath;
 
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                _filePath = saveFileDialog.FileName;
+                _folderPath = Path.GetDirectoryName(_filePath);
+                if (!File.Exists(_filePath))
+                {
+                    File.Create(_filePath).Close();
+                }
+            }
+            filenameTextBlock.Text = _filePath.Split('\\').Last(); 
         }
 
         public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
@@ -72,7 +95,7 @@ namespace HomeCalendar_GUI
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            EventWindow window = new EventWindow();
+            Window1 window = new Window1();
             window.Owner = this;
             window.ShowDialog();
         }

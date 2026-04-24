@@ -22,6 +22,7 @@
         <Button x:Name="loadNewFileButton" Content="Load New File" Grid.Row="1" Grid.Column="1" Margin="50" Click="loadNewFileButton_Click"/>
         <Button x:Name="loadLastFileButton" Content="Load Last File" Grid.Row="1" Grid.Column="2" Margin="50" Click="loadLastFileButton_Click"/>
         <Button x:Name="settingsButton" Content="Settings" Grid.Row="0" Grid.Column="2" Margin="50" Click="settingsButton_Click"/>
-        <TextBlock x:Name="filenameTextBlock" Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="24" Grid.ColumnSpan="2" Margin="20"/>
+        <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
+        <TextBlock x:Name="filenameTextBlock" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
     </Grid>
 </Window>
