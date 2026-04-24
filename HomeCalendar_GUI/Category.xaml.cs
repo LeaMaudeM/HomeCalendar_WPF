@@ -25,10 +25,16 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class CategoryWindow : Window
     {
-
-        public CategoryWindow()
+        private Presenter _presenter;
+        public CategoryWindow(Presenter presenter)
         {
             InitializeComponent();
+            _presenter = presenter;
+        }
+
+        private void btn_AddCategory_Click(object sender, RoutedEventArgs e)
+        {
+            //Add an event here
         }
     }
 }
