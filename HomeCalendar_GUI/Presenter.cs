@@ -10,14 +10,14 @@ namespace HomeCalendar_GUI
     internal class Presenter
     {
         private HomeCalendar _model;
-        //private View _view;
+        private BaseInterface _view;
 
-        //TODO: Takes in the appropriate view and string containing path to file
-        public Presenter()
+        // TODO: Takes in the appropriate view and string containing path to file
+        public Presenter(BaseInterface view, string filepath, bool newDB)
         {
-            // TODO: This takes in a string of file to initialzie and load
-            //_model = new HomeCalendar();
-            //_view = view;
+            // TODO: This takes in a string of file to initialize and load.
+            _model = new HomeCalendar(filepath, newDB);
+            _view = view;
         }
 
         //Do these need verification? Do we throw errors in here? i dont remember
