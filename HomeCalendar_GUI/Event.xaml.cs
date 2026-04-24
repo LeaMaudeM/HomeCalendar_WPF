@@ -44,6 +44,7 @@ namespace HomeCalendar_GUI
             InitializeComponent();
             _presenter = presenter;
             _presenter.SetEventView(this);
+            Categories.Add(new Category(-1, "Add a new category", Category.CategoryType.Event));
         }
 
         public void LoadCategories(List<Category> categories)
@@ -60,6 +61,20 @@ namespace HomeCalendar_GUI
         public void DisplaySuccessMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbox_catDropdown.SelectedItem is Category)
+            {
+                Category selectedItem = cmbox_catDropdown.SelectedItem as Category;
+                if (selectedItem.Id == -1)
+                {
+                    // Open the category creation window
+                    CategoryWindow categoryWindow = new CategoryWindow();
+                    categoryWindow.ShowDialog();
+                }
+            }
         }
     }
 }
