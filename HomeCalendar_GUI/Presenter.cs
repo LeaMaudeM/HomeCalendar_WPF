@@ -10,9 +10,9 @@ namespace HomeCalendar_GUI
     internal class Presenter
     {
         private HomeCalendar _model;
-        private CategoryWindow _view;
+        private EventWindow _view;
 
-        public Presenter(CategoryWindow window, string path, bool cond)
+        public Presenter(EventWindow window, string path, bool cond)
         {
             _model = new HomeCalendar(path, cond);
             _view = window;
