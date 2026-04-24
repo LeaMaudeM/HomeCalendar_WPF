@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,9 +18,9 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Category.xaml
     /// </summary>
-    public partial class Category : Window
+    public partial class CategoryWindow : Window
     {
-        public Category()
+        public CategoryWindow()
         {
             InitializeComponent();
         }
