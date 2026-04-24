@@ -13,12 +13,30 @@ using System.Windows.Navigation;
 namespace HomeCalendar_GUI
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Main window for the HomeCalendar app.
+    /// Controls choosing, loading, remembering and, showing the chosen database file.
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>
+        /// Stores the selected folder path
+        /// Used to store the starting location when choosing a database file
+        /// Nullable to check if a value has been assigned to it
+        /// </summary>
         private string? _folderPath;
+        /// <summary>
+        /// Stores the absolute path of the loaded database file
+        /// </summary>
         private string _filePath = "";
+        /// <summary>
+        /// Stores the path to the settings file in the appdata roaming file
+        /// This is used to remember the last database file used
+        /// </summary>
+        private readonly string _settingsPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "Calendar",
+            "settings.ini"
+        );
         public MainWindow()
         {
             InitializeComponent();
@@ -28,37 +46,40 @@ namespace HomeCalendar_GUI
             {
                 Directory.CreateDirectory(calendarsPath);
             }
-            OpenFolderDialog dialog = new OpenFolderDialog();
-            dialog.Multiselect = false;
-            dialog.Title = "Select a folder";
-            dialog.InitialDirectory = calendarsPath;
-            _folderPath = calendarsPath;
+            string? lastFilePath = LoadLastFilePath();
 
-            if (dialog.ShowDialog() == true)
+            if (lastFilePath == null)
             {
-                _folderPath = dialog.FolderName;
-            }
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.OverwritePrompt = false;
-            saveFileDialog.Filter = "Database Files (*.db)|*.db";
-            saveFileDialog.DefaultExt = ".db";
-            saveFileDialog.InitialDirectory = _folderPath;
+                OpenFolderDialog dialog = new OpenFolderDialog();
+                dialog.Multiselect = false;
+                dialog.Title = "Select a folder";
+                dialog.InitialDirectory = calendarsPath;
+                _folderPath = calendarsPath;
 
-            if (saveFileDialog.ShowDialog() == true)
-            {
-                _filePath = saveFileDialog.FileName;
-                _folderPath = Path.GetDirectoryName(_filePath);
-                if (!File.Exists(_filePath))
+                if (dialog.ShowDialog() == true)
                 {
-                    File.Create(_filePath).Close();
+                    _folderPath = dialog.FolderName;
+                }
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.OverwritePrompt = false;
+                saveFileDialog.Filter = "Database Files (*.db)|*.db";
+                saveFileDialog.DefaultExt = ".db";
+                saveFileDialog.InitialDirectory = _folderPath;
+
+                if (saveFileDialog.ShowDialog() == true)
+                {
+                    if (!File.Exists(saveFileDialog.FileName))
+                    {
+                        File.Create(saveFileDialog.FileName).Close();
+                    }
+
+                    SetCurrentFileHelper(saveFileDialog.FileName);
+                }
+                else
+                {
+                    Application.Current.Shutdown();
                 }
             }
-            else
-            {
-                Application.Current.Shutdown();
-            }
-            filenameTextBlock.Text = _filePath.Split('\\').Last();
-            _folderPath ??= calendarsPath;
         }
 
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)
@@ -72,29 +93,61 @@ namespace HomeCalendar_GUI
 
             if (saveFileDialog.ShowDialog() == true)
             {
-                _filePath = saveFileDialog.FileName;
-                _folderPath = Path.GetDirectoryName(_filePath);
-                if (!File.Exists(_filePath))
+                if (!File.Exists(saveFileDialog.FileName))
                 {
-                    File.Create(_filePath).Close();
+                    File.Create(saveFileDialog.FileName).Close();
                 }
+
+                SetCurrentFileHelper(saveFileDialog.FileName);
             }
-            filenameTextBlock.Text = _filePath.Split('\\').Last(); 
         }
 
         public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
         {
+            string? lastFilePath = LoadLastFilePath();
 
+            if (lastFilePath == null)
+            {
+                MessageBox.Show("No database file found");
+                return;
+            }
+
+            SetCurrentFileHelper(lastFilePath);
         }
 
-        public void settingsButton_Click(Object sender, RoutedEventArgs e)
+        private string? LoadLastFilePath()
         {
-
+            if (!File.Exists(_settingsPath))
+            {
+                return null;
+            }
+            else
+            {
+                string path = File.ReadAllText(_settingsPath);
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+                return null;
+            }
         }
+
+        private void SetCurrentFileHelper(string filePath)
+        {
+            _filePath = filePath;
+            _folderPath = Path.GetDirectoryName(_filePath);
+
+            filenameTextBlock.Text = Path.GetFileName(_filePath);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
+            File.WriteAllText(_settingsPath, _filePath);
+        }
+
+        public void settingsButton_Click(Object sender, RoutedEventArgs e) { }
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            Window1 window = new Window1();
+            EventWindow window = new EventWindow();
             window.Owner = this;
             window.ShowDialog();
         }
