@@ -35,7 +35,7 @@ namespace HomeCalendar_GUI
 
         private void btn_AddCategory_Click(object sender, RoutedEventArgs e)
         {
-            //_presenter.AddCategory(txtbox_Description.Text, cmbox_CategoryType.SelectedItem as Calendar.Category.CategoryType);
+            _presenter.AddCategory(txtbox_Description.Text, (Category.CategoryType)cmbox_CategoryType.SelectedItem);
         }
 
         public void LoadCategoryTypes(List<Category.CategoryType> categoryTypes)

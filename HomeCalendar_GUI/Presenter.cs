@@ -41,6 +41,7 @@ namespace HomeCalendar_GUI
             {
                 _model.categories.Add(description, type);
                 DisplaySuccess("Category added successfully.");
+                LoadCategories();
             }
             catch (Exception e)
             {
@@ -50,12 +51,12 @@ namespace HomeCalendar_GUI
 
         private void DisplayError(string message)
         {
-            // view.DisplayError(message);
+            _viewCategory.DisplayErrorMessage(message);
         }
 
         private void DisplaySuccess(string message)
         {
-            // view.DisplaySuccess(message);
+            _viewCategory.DisplaySuccessMessage(message);
         }
 
         public void LoadCategories()
