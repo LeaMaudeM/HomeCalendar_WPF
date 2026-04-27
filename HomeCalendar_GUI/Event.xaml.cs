@@ -70,7 +70,7 @@ namespace HomeCalendar_GUI
                 Category selectedItem = cmbox_catDropdown.SelectedItem as Category;
                 if (selectedItem.Id == -1)
                 {
-                    CategoryWindow categoryWindow = new CategoryWindow();
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter);
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)

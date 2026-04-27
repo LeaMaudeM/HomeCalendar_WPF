@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using Calendar;
 
 namespace HomeCalendar_GUI
@@ -12,7 +13,8 @@ namespace HomeCalendar_GUI
         private HomeCalendar _model;
         private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
-        
+        private CategoryViewInterface _viewCategory;
+
 
         public Presenter(HomeViewInterface window, string path, bool cond)
         {
@@ -63,12 +65,19 @@ namespace HomeCalendar_GUI
 
         public void LoadCategoryTypes()
         {
+            _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
         }
 
         public void SetEventView(EventViewInterface eventView)
         {
             _viewEvent = eventView;
             LoadCategories();
+        }
+
+        public void SetCategoryView(CategoryViewInterface categoryView)
+        {
+            _viewCategory = categoryView;
+            LoadCategoryTypes();
         }
     }
 }
