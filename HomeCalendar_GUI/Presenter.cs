@@ -39,7 +39,7 @@ namespace HomeCalendar_GUI
         {
             try
             {
-                _model.categories.Add(description, type);
+                _model.categories.Add(description, type - 1);
                 DisplaySuccess("Category added successfully.");
                 LoadCategories();
             }
