@@ -39,6 +39,10 @@ namespace HomeCalendar_GUI
         {
             try
             {
+                if (string.IsNullOrEmpty(description))
+                {
+                    throw new ArgumentException("Category description cannot be empty", nameof(description));
+                }
                 _model.categories.Add(description, type - 1);
                 DisplaySuccess("Category added successfully.");
                 LoadCategories();
