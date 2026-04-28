@@ -37,6 +37,11 @@ namespace HomeCalendar_GUI
             "Calendar",
             "settings.ini"
         );
+        /// <summary>
+        /// Initializes the main window and handles startup logic
+        /// Makes sure a default Calendar folder exists in the users documents folder
+        /// Loads the last used database file if it exists
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();
@@ -81,7 +86,11 @@ namespace HomeCalendar_GUI
                 }
             }
         }
-
+        /// <summary>
+        /// Controls the load new file button click event
+        /// Allows the user to create or select a new database file
+        /// Opens a SaveFileDialog, creates the file if it does not exist, updates the file and saves it to settings
+        /// </summary>
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
@@ -101,7 +110,13 @@ namespace HomeCalendar_GUI
                 SetCurrentFileHelper(saveFileDialog.FileName);
             }
         }
-
+        /// <summary>
+        /// Handles the load last file button click event
+        /// loads the previously used database file if it exists
+        /// 
+        /// Reads the file path from settings, if no file is found it displays an error message,
+        /// otherwise it loads the file
+        /// </summary>
         public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
         {
             string? lastFilePath = LoadLastFilePath();
@@ -115,6 +130,11 @@ namespace HomeCalendar_GUI
             SetCurrentFileHelper(lastFilePath);
         }
 
+        /// <summary>
+        /// Loads the last database file used from the settings file
+        /// </summary>
+        /// <returns>The file path if it exists and is valid,
+        /// null if the settings file does not exists or the stored path isnt valid</returns>
         private string? LoadLastFilePath()
         {
             if (!File.Exists(_settingsPath))
@@ -131,7 +151,15 @@ namespace HomeCalendar_GUI
                 return null;
             }
         }
-
+        /// <summary>
+        /// Sets the current database
+        /// 
+        /// Updates the file and folder path
+        /// updates UI to show the selected file name
+        /// makes sure the settings directory exists
+        /// saves the file path to the settings file so it will be loaded on next open
+        /// </summary>
+        /// <param name="filePath">The absolute path of the database file</param>
         private void SetCurrentFileHelper(string filePath)
         {
             _filePath = filePath;
