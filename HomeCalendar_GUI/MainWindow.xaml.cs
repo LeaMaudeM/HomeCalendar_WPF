@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Calendar;
+using Microsoft.Win32;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -18,10 +19,8 @@ namespace HomeCalendar_GUI
     public partial class MainWindow : Window, HomeViewInterface
     {
         private string? _folderPath;
-        private string _filePath = "";
-        private bool newDB = false;
+        private string _filePath = ""; 
         private Presenter _presenter;
-
         public MainWindow()
         {
             InitializeComponent();
@@ -58,7 +57,11 @@ namespace HomeCalendar_GUI
                 if (!File.Exists(_filePath))
                 {
                     File.Create(_filePath).Close();
-                    newDB = true;
+                    _presenter = new Presenter(this, _filePath, true);
+                }
+                else
+                {
+                    _presenter = new Presenter(this, _filePath, false);
                 }
             }
             else
@@ -105,36 +108,19 @@ namespace HomeCalendar_GUI
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            EventWindow window = new EventWindow();
+            EventWindow window = new EventWindow(_presenter);
             window.Owner = this;
             window.ShowDialog();
         }
 
-        public void displayErrorMessage(string message)
+        public void DisplayErrorMessage(string message)
         {
-            messageTextBlock.Foreground = Brushes.Red;
-            messageTextBlock.Text = message;
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        public void displaySuccessMessage(string message)
+        public void DisplaySuccessMessage(string message)
         {
-            messageTextBlock.Foreground = Brushes.Green;
-            messageTextBlock.Text = message;
-        }
-
-        public void loadNewFile()
-        {
-            // TODO.
-        }
-
-        public void loadLastFile()
-        {
-            // TODO.
-        }
-
-        public void updateCurrentFileName(string filename)
-        {
-            // TODO.
+            MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

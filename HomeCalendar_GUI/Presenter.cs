@@ -3,25 +3,24 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using Calendar;
 
 namespace HomeCalendar_GUI
 {
-    internal class Presenter
+    public class Presenter
     {
         private HomeCalendar _model;
-        private BaseInterface _view;
+        private HomeViewInterface _viewHome;
+        private EventViewInterface _viewEvent;
+        private CategoryViewInterface _viewCategory;
 
-        // TODO: Takes in the appropriate view and string containing path to file
-        public Presenter(BaseInterface view, string filepath, bool newDB)
+
+        public Presenter(HomeViewInterface window, string path, bool cond)
         {
-            // TODO: This takes in a file path to initialize and load.
-            _model = new HomeCalendar(filepath, newDB);
-            _view = view;
-            LoadCategories();
+            _model = new HomeCalendar(path, cond);
+            _viewHome = window;
         }
-
-        // Do these need verification? Do we throw errors in here? i dont remember
 
         public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
         {
@@ -40,8 +39,13 @@ namespace HomeCalendar_GUI
         {
             try
             {
-                _model.categories.Add(description, type);
+                if (string.IsNullOrEmpty(description))
+                {
+                    throw new ArgumentException("Category description cannot be empty", nameof(description));
+                }
+                _model.categories.Add(description, type - 1);
                 DisplaySuccess("Category added successfully.");
+                LoadCategories();
             }
             catch (Exception e)
             {
@@ -51,23 +55,34 @@ namespace HomeCalendar_GUI
 
         private void DisplayError(string message)
         {
-            // view.DisplayError(message);
+            _viewCategory.DisplayErrorMessage(message);
         }
 
         private void DisplaySuccess(string message)
         {
-            // view.DisplaySuccess(message);
+            _viewCategory.DisplaySuccessMessage(message);
         }
 
-        private void LoadCategories()
+        public void LoadCategories()
         {
-            // TODO: Send data / list of categories to dropdown, connect dropdown to data INSIDE view.
-            if(_view is EventViewInterface eventView)
-            {
-                // Load the categories.
-            }
+            _viewEvent.LoadCategories(_model.categories.List());
+        }
 
-            // Else, if the view is Main Window view, load the category Types.
+        public void LoadCategoryTypes()
+        {
+            _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
+        }
+
+        public void SetEventView(EventViewInterface eventView)
+        {
+            _viewEvent = eventView;
+            LoadCategories();
+        }
+
+        public void SetCategoryView(CategoryViewInterface categoryView)
+        {
+            _viewCategory = categoryView;
+            LoadCategoryTypes();
         }
     }
 }
