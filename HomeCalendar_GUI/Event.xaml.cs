@@ -50,6 +50,7 @@ namespace HomeCalendar_GUI
         {
             _categories = categories;
             Categories.Add(new Category(-1, "Add a new category", Category.CategoryType.Event));
+            cmbox_catDropdown.ItemsSource = null;
             cmbox_catDropdown.ItemsSource = Categories;
         }
 
@@ -88,12 +89,7 @@ namespace HomeCalendar_GUI
 
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
-
-        }
-
-        public void loadCategories(List<Categories> categories)
-        {
-            // TODO.
+            
         }
     }
 }
