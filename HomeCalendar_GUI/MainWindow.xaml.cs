@@ -21,15 +21,18 @@ namespace HomeCalendar_GUI
         private string? _folderPath;
         private string _filePath = ""; 
         private Presenter _presenter;
+
         public MainWindow()
         {
             InitializeComponent();
             string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             string calendarsPath = Path.Combine(documentsPath, "Calendar");
+
             if (!Directory.Exists(calendarsPath))
             {
                 Directory.CreateDirectory(calendarsPath);
             }
+
             OpenFolderDialog dialog = new OpenFolderDialog();
             dialog.Multiselect = false;
             dialog.Title = "Select a folder";
@@ -40,6 +43,7 @@ namespace HomeCalendar_GUI
             {
                 _folderPath = dialog.FolderName;
             }
+
             SaveFileDialog saveFileDialog = new SaveFileDialog();
             saveFileDialog.OverwritePrompt = false;
             saveFileDialog.Filter = "Database Files (*.db)|*.db";
@@ -64,6 +68,7 @@ namespace HomeCalendar_GUI
             {
                 Application.Current.Shutdown();
             }
+
             filenameTextBlock.Text = _filePath.Split('\\').Last();
             _folderPath ??= calendarsPath;
         }
