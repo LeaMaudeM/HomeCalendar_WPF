@@ -1,7 +1,12 @@
-﻿using Microsoft.Win32;
+﻿using Calendar;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -18,11 +23,34 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Category.xaml
     /// </summary>
-    public partial class CategoryWindow : Window
+    public partial class CategoryWindow : Window, CategoryViewInterface
     {
-        public CategoryWindow()
+        private Presenter _presenter;
+        public CategoryWindow(Presenter presenter)
         {
             InitializeComponent();
+            _presenter = presenter;
+            _presenter.SetCategoryView(this);
+        }
+
+        private void btn_AddCategory_Click(object sender, RoutedEventArgs e)
+        {
+            _presenter.AddCategory(txtbox_Description.Text, (Category.CategoryType)cmbox_CategoryType.SelectedItem);
+        }
+
+        public void LoadCategoryTypes(List<Category.CategoryType> categoryTypes)
+        {
+            cmbox_CategoryType.ItemsSource = categoryTypes;
+        }
+
+        public void DisplayErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        public void DisplaySuccessMessage(string message)
+        {
+            MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

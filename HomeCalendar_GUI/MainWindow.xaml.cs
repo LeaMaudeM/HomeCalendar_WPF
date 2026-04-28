@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Calendar;
+using Microsoft.Win32;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -15,10 +16,11 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, HomeViewInterface
     {
         private string? _folderPath;
-        private string _filePath = "";
+        private string _filePath = ""; 
+        private Presenter _presenter;
         public MainWindow()
         {
             InitializeComponent();
@@ -51,6 +53,11 @@ namespace HomeCalendar_GUI
                 if (!File.Exists(_filePath))
                 {
                     File.Create(_filePath).Close();
+                    _presenter = new Presenter(this, _filePath, true);
+                }
+                else
+                {
+                    _presenter = new Presenter(this, _filePath, false);
                 }
             }
             else
@@ -94,9 +101,19 @@ namespace HomeCalendar_GUI
 
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
-            Window1 window = new Window1();
+            EventWindow window = new EventWindow(_presenter);
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        public void DisplayErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        public void DisplaySuccessMessage(string message)
+        {
+            MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
