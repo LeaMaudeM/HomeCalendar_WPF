@@ -21,6 +21,7 @@ namespace HomeCalendar_GUI
         private string? _folderPath;
         private string _filePath = ""; 
         private Presenter _presenter;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -30,7 +31,6 @@ namespace HomeCalendar_GUI
             if (!Directory.Exists(calendarsPath))
             {
                 Directory.CreateDirectory(calendarsPath);
-                newDB = true;
             }
 
             OpenFolderDialog dialog = new OpenFolderDialog();
@@ -71,8 +71,6 @@ namespace HomeCalendar_GUI
 
             filenameTextBlock.Text = _filePath.Split('\\').Last();
             _folderPath ??= calendarsPath;
-
-            _presenter = new Presenter(this, _filePath, newDB);
         }
 
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)

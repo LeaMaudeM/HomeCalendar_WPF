@@ -91,18 +91,6 @@ namespace HomeCalendar_GUI
 
         }
 
-        public void displayErrorMessage(string message)
-        {
-            messageTextBlock.Foreground = Brushes.Red;
-            messageTextBlock.Text = message;
-        }
-
-        public void displaySuccessMessage(string message)
-        {
-            messageTextBlock.Foreground = Brushes.Green;
-            messageTextBlock.Text = message;
-        }
-
         public void loadCategories(List<Categories> categories)
         {
             // TODO.

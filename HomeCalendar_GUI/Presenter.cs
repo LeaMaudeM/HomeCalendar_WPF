@@ -27,11 +27,11 @@ namespace HomeCalendar_GUI
             try
             {
                 _model.events.Add(startTime, categoryID, duration, description);
-                DisplaySuccess("Event added successfully.");
+                DisplaySuccess("Event added successfully.", _viewEvent);
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewEvent);
             }
         }
 
@@ -44,18 +44,22 @@ namespace HomeCalendar_GUI
                     throw new ArgumentException("Category description cannot be empty", nameof(description));
                 }
                 _model.categories.Add(description, type - 1);
-                DisplaySuccess("Category added successfully.");
+                DisplaySuccess("Category added successfully.", _viewCategory);
                 LoadCategories();
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewCategory);
             }
         }
 
-        private void DisplayError(string message)
+        private void DisplayError(string message, BaseInterface view = null)
         {
-            if (_viewCategory != null)
+            if (view != null)
+            {
+                view.DisplayErrorMessage(message);
+            }
+            else if (_viewCategory != null)
             {
                 _viewCategory.DisplayErrorMessage(message);
             }
@@ -69,9 +73,13 @@ namespace HomeCalendar_GUI
             }
         }
 
-        private void DisplaySuccess(string message)
+        private void DisplaySuccess(string message, BaseInterface view = null)
         {
-            if (_viewCategory != null)
+            if(view != null)
+            {
+                view.DisplaySuccessMessage(message);
+            }
+            else if (_viewCategory != null)
             {
                 _viewCategory.DisplaySuccessMessage(message);
             }

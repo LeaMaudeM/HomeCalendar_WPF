@@ -52,22 +52,5 @@ namespace HomeCalendar_GUI
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-
-        public void displayErrorMessage(string message)
-        {
-            messageTextBlock.Foreground = Brushes.Red;
-            messageTextBlock.Text = message;
-        }
-
-        public void displaySuccessMessage(string message)
-        {
-            messageTextBlock.Foreground = Brushes.Green;
-            messageTextBlock.Text = message;
-        }
-
-        public void loadCategoryTypes()
-        {
-            // TODO.
-        }
     }
 }
