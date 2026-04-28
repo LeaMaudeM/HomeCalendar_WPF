@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace HomeCalendar_GUI
 {
-    interface CategoryViewInterface : BaseInterface
+    public interface CategoryViewInterface : BaseInterface
     {
-        void loadCategoryTypes();
+        void LoadCategoryTypes(List<Category.CategoryType> types);
     }
 }

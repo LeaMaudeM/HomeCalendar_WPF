@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using Calendar;
 
 namespace HomeCalendar_GUI
@@ -12,7 +13,8 @@ namespace HomeCalendar_GUI
         private HomeCalendar _model;
         private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
-        
+        private CategoryViewInterface _viewCategory;
+
 
         public Presenter(HomeViewInterface window, string path, bool cond)
         {
@@ -37,8 +39,13 @@ namespace HomeCalendar_GUI
         {
             try
             {
-                _model.categories.Add(description, type);
+                if (string.IsNullOrEmpty(description))
+                {
+                    throw new ArgumentException("Category description cannot be empty", nameof(description));
+                }
+                _model.categories.Add(description, type - 1);
                 DisplaySuccess("Category added successfully.");
+                LoadCategories();
             }
             catch (Exception e)
             {
@@ -48,12 +55,12 @@ namespace HomeCalendar_GUI
 
         private void DisplayError(string message)
         {
-            // view.DisplayError(message);
+            _viewCategory.DisplayErrorMessage(message);
         }
 
         private void DisplaySuccess(string message)
         {
-            // view.DisplaySuccess(message);
+            _viewCategory.DisplaySuccessMessage(message);
         }
 
         public void LoadCategories()
@@ -63,12 +70,19 @@ namespace HomeCalendar_GUI
 
         public void LoadCategoryTypes()
         {
+            _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
         }
 
         public void SetEventView(EventViewInterface eventView)
         {
             _viewEvent = eventView;
             LoadCategories();
+        }
+
+        public void SetCategoryView(CategoryViewInterface categoryView)
+        {
+            _viewCategory = categoryView;
+            LoadCategoryTypes();
         }
     }
 }
