@@ -55,12 +55,34 @@ namespace HomeCalendar_GUI
 
         private void DisplayError(string message)
         {
-            _viewCategory.DisplayErrorMessage(message);
+            if (_viewCategory != null)
+            {
+                _viewCategory.DisplayErrorMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplayErrorMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplayErrorMessage(message);
+            }
         }
 
         private void DisplaySuccess(string message)
         {
-            _viewCategory.DisplaySuccessMessage(message);
+            if (_viewCategory != null)
+            {
+                _viewCategory.DisplaySuccessMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplaySuccessMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplaySuccessMessage(message);
+            }
         }
 
         public void LoadCategories()
