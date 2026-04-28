@@ -17,14 +17,14 @@
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
-        <DatePicker Grid.Row="0" Grid.Column="0" SelectedDate="{Binding YourDateProperty}" />
+        <DatePicker x:Name="date_picker" Grid.Row="0" Grid.Column="0" SelectedDate="{Binding YourDateProperty}" />
         <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
             <TextBlock Width="200" Text="Duration" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
+            <TextBox x:Name="event_duration" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
         </StackPanel>
         <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center">
             <TextBlock Width="200" Text="Event Details" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
+            <TextBox x:Name="event_details" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBox>
         </StackPanel>
         <ComboBox x:Name="cmbox_catDropdown" SelectionChanged="cmbox_catDropdown_SelectionChanged" Padding="10" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" IsReadOnly="True" IsEditable="True" Text="Category" VerticalContentAlignment="Center"></ComboBox>
         <Button x:Name="cancelEventBtn" Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="0" Content="Cancel Event" VerticalAlignment="Center" HorizontalAlignment="Center" Click="cancelEventBtn_Click"></Button>
