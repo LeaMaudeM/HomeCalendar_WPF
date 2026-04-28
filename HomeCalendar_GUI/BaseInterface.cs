@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace HomeCalendar_GUI
 {
-    interface BaseInterface
+    public interface BaseInterface
     {
-        void displayErrorMessage(string message);
-        void displaySuccessMessage(string message);
+        void DisplayErrorMessage(string message);
+        void DisplaySuccessMessage(string message);
     }
 }

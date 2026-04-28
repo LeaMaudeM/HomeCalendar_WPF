@@ -3,35 +3,35 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using Calendar;
 
 namespace HomeCalendar_GUI
 {
-    internal class Presenter
+    public class Presenter
     {
         private HomeCalendar _model;
-        //private View _view;
+        private HomeViewInterface _viewHome;
+        private EventViewInterface _viewEvent;
+        private CategoryViewInterface _viewCategory;
 
-        //TODO: Takes in the appropriate view and string containing path to file
-        public Presenter()
+
+        public Presenter(HomeViewInterface window, string path, bool cond)
         {
-            // TODO: This takes in a string of file to initialzie and load
-            //_model = new HomeCalendar();
-            //_view = view;
+            _model = new HomeCalendar(path, cond);
+            _viewHome = window;
         }
-
-        //Do these need verification? Do we throw errors in here? i dont remember
 
         public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
         {
             try
             {
                 _model.events.Add(startTime, categoryID, duration, description);
-                DisplaySuccess("Event added successfully.");
+                DisplaySuccess("Event added successfully.", _viewEvent);
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewEvent);
             }
         }
 
@@ -39,28 +39,80 @@ namespace HomeCalendar_GUI
         {
             try
             {
-                _model.categories.Add(description, type);
-                DisplaySuccess("Category added successfully.");
+                if (string.IsNullOrEmpty(description))
+                {
+                    throw new ArgumentException("Category description cannot be empty", nameof(description));
+                }
+                _model.categories.Add(description, type - 1);
+                DisplaySuccess("Category added successfully.", _viewCategory);
+                LoadCategories();
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewCategory);
             }
         }
 
-        private void DisplayError(string message)
+        private void DisplayError(string message, BaseInterface view = null)
         {
-            // view.DisplayError(message);
+            if (view != null)
+            {
+                view.DisplayErrorMessage(message);
+            }
+            else if (_viewCategory != null)
+            {
+                _viewCategory.DisplayErrorMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplayErrorMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplayErrorMessage(message);
+            }
         }
 
-        private void DisplaySuccess(string message)
+        private void DisplaySuccess(string message, BaseInterface view = null)
         {
-            // view.DisplaySuccess(message);
+            if(view != null)
+            {
+                view.DisplaySuccessMessage(message);
+            }
+            else if (_viewCategory != null)
+            {
+                _viewCategory.DisplaySuccessMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplaySuccessMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplaySuccessMessage(message);
+            }
         }
 
-        private void LoadCategories()
+        public void LoadCategories()
         {
-            //TODO: Send data / list of cateogires to dropdown, connect dropdown to data INSIDE view
+            _viewEvent.LoadCategories(_model.categories.List());
+        }
+
+        public void LoadCategoryTypes()
+        {
+            _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
+        }
+
+        public void SetEventView(EventViewInterface eventView)
+        {
+            _viewEvent = eventView;
+            LoadCategories();
+        }
+
+        public void SetCategoryView(CategoryViewInterface categoryView)
+        {
+            _viewCategory = categoryView;
+            LoadCategoryTypes();
         }
     }
 }

@@ -11,7 +11,11 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Margin="10" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
@@ -21,15 +25,11 @@
             <TextBox x:Name="txtbox_Description"  Margin="10" Grid.Row="1">
                 Enter category description
             </TextBox>
-            <ComboBox IsEditable="True" IsReadOnly="True" Text="Hello world" Margin="20" Grid.Row="2">
-                <ComboBoxItem Content="Red"/>
-                <ComboBoxItem Content="Green"/>
-                <ComboBoxItem Content="Blue"/>
-            </ComboBox>
+            <ComboBox x:Name="cmbox_CategoryType" IsEditable="True" IsTextSearchEnabled="False" Margin="20" Grid.Row="2" Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
         </Grid>
 
 
-        <Button Grid.Row="1" Margin="25" Padding="10" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold">Add category</Button>
+        <Button x:Name="btn_AddCategory" Grid.Row="1" Margin="25" Padding="10" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold" Click="btn_AddCategory_Click">Add category</Button>
 
     </Grid>
 </Window>
