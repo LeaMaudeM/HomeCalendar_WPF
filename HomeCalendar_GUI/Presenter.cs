@@ -15,12 +15,13 @@ namespace HomeCalendar_GUI
         // TODO: Takes in the appropriate view and string containing path to file
         public Presenter(BaseInterface view, string filepath, bool newDB)
         {
-            // TODO: This takes in a string of file to initialize and load.
+            // TODO: This takes in a file path to initialize and load.
             _model = new HomeCalendar(filepath, newDB);
             _view = view;
+            LoadCategories();
         }
 
-        //Do these need verification? Do we throw errors in here? i dont remember
+        // Do these need verification? Do we throw errors in here? i dont remember
 
         public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
         {
@@ -60,7 +61,13 @@ namespace HomeCalendar_GUI
 
         private void LoadCategories()
         {
-            //TODO: Send data / list of cateogires to dropdown, connect dropdown to data INSIDE view
+            // TODO: Send data / list of categories to dropdown, connect dropdown to data INSIDE view.
+            if(_view is EventViewInterface eventView)
+            {
+                // Load the categories.
+            }
+
+            // Else, if the view is Main Window view, load the category Types.
         }
     }
 }
