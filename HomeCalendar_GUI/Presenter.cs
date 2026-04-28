@@ -20,11 +20,16 @@ namespace HomeCalendar_GUI
             _viewHome = window;
         }
 
-        public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
+        public void AddEvent(DateTime startTime, Category category, string duration, string description)
         {
             try
             {
-                _model.events.Add(startTime, categoryID, duration, description);
+                if(category == null)
+                {
+                    throw new Exception("Select a category before creating an event");
+                }
+
+                _model.events.Add(startTime, category.Id, double.Parse(duration), description);
                 DisplaySuccess("Event added successfully.");
             }
             catch (Exception e)

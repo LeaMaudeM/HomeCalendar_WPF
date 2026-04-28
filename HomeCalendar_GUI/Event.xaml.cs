@@ -61,5 +61,15 @@ namespace HomeCalendar_GUI
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+
+        private void btn_AddEvent_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime startDate = dt_StartDate.DisplayDate;
+            string eventDetails = txtbox_Details.Text;
+            string duration = txtbox_Duration.Text;
+            Category? selectedCat = cmbox_catDropdown.SelectedItem as Category;
+
+            _presenter.AddEvent(startDate, selectedCat, duration, eventDetails);
+        }
     }
 }
