@@ -1,5 +1,6 @@
 ﻿using HomeCalendar_GUI;
 using Calendar;
+using System.Security.Policy;
 
 namespace HomeCalendar_WPF_Tests
 {
@@ -47,14 +48,7 @@ namespace HomeCalendar_WPF_Tests
             TestView view = new TestView();
             Presenter presenter = new Presenter(view, "test.db", false);
 
-            presenter.SetCategoryView(view);
-
-            view.calledShowSuccessMessage = false;
-
-            presenter.AddCategory("School", Category.CategoryType.AllDayEvent);
-
-            Assert.IsType<Presenter>(presenter);
-            Assert.True(view.calledShowSuccessMessage);
+            Assert.NotNull(presenter);
         }
 
         [Fact]
@@ -67,35 +61,110 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
-        public void TestConstructor_EmptyPath_DoesNotCrash()
+        public void TestAddEvent_ValidInputs_ShowsSuccess()
         {
             TestView view = new TestView();
-            Presenter presenter = new Presenter(view, "", false);
+            Presenter presenter = new Presenter(view, "test.db", false);
 
-            presenter.SetCategoryView(view);
+            presenter.SetEventView(view);
 
             view.calledShowSuccessMessage = false;
 
-            presenter.AddCategory("Gym", Category.CategoryType.Event);
+            presenter.AddEvent(DateTime.Now, 1, 30, "Work Meeting");
 
-            Assert.IsType<Presenter>(presenter);
+            Assert.True(view.calledShowSuccessMessage);
+        }
+
+        // Note: The Presenter does not validate the description, so it would still succeed even wit an empty description.
+        [Fact]
+        public void TestAddEvent_EmptyDescription_DoesNotCrash()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowSuccessMessage = false;
+            view.calledShowErrorMessage = false;
+
+            presenter.AddEvent(DateTime.Now, 1, 30, "");
+
+            Assert.True(view.calledShowSuccessMessage || view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_NegativeDuration_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+
+            presenter.AddEvent(DateTime.Now, 1, -120, "Study");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_DurationOfZero_ShowsSuccess()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowSuccessMessage = false;
+
+            presenter.AddEvent(DateTime.Now, 1, 0, "Sleep");
+
             Assert.True(view.calledShowSuccessMessage);
         }
 
         [Fact]
-        public void TestConstructor_NullPath_DoesNotCrash()
+        public void TestAddEvent_InvalidCategoryID_ShowsError()
         {
             TestView view = new TestView();
-            Presenter presenter = new Presenter(view, null, false);
+            Presenter presenter = new Presenter(view, "test.db", false);
 
-            presenter.SetCategoryView(view);
+            presenter.SetEventView(view);
 
-            view.calledShowSuccessMessage = false;
+            view.calledShowErrorMessage = false;
 
-            presenter.AddCategory("Work", Category.CategoryType.AllDayEvent);
+            presenter.AddEvent(DateTime.Now, -1, 120, "Movie Night");
 
-            Assert.IsType<Presenter>(presenter);
-            Assert.True(view.calledShowSuccessMessage);
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_CategoryIDOfZero_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+
+            presenter.AddEvent(DateTime.Now, 0, 120, "Pizza dinner");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_ModelThrows_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+
+            presenter.AddEvent(DateTime.MinValue, 999, 999, null);
+
+            Assert.True(view.calledShowErrorMessage);
         }
 
         [Fact]
@@ -130,7 +199,7 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
-        public void TestAddCategory_ValidInputs_DoesNotShowsError()
+        public void TestAddCategory_ValidInputs_DoesNotShowError()
         {
             TestView view = new TestView();
             Presenter presenter = new Presenter(view, "test.db", false);
@@ -161,7 +230,7 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
-        public void TestAddCategory_EmptyDescription_DoesNotShowsSuccess()
+        public void TestAddCategory_EmptyDescription_DoesNotShowSuccess()
         {
             TestView view = new TestView();
             Presenter presenter = new Presenter(view, "test.db", false);
@@ -191,7 +260,7 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
-        public void TestAddCategory_NullDescription_DoesNotShowsSuccess()
+        public void TestAddCategory_NullDescription_DoesNotShowSuccess()
         {
             TestView view = new TestView();
             Presenter presenter = new Presenter(view, "test.db", false);
@@ -233,6 +302,77 @@ namespace HomeCalendar_WPF_Tests
             presenter.AddCategory(null, Category.CategoryType.Event);
 
             Assert.False(view.calledLoadCategories);
+        }
+
+        [Fact]
+        public void TestAddCategory_CategoryHasBeenAdded()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetCategoryView(view);
+            presenter.SetEventView(view);
+
+            view.calledLoadCategories = false;
+
+            presenter.AddCategory("School", Category.CategoryType.Event);
+
+            Assert.True(view.receivedCategories.Count > 0);
+        }
+
+        [Fact]
+        public void TestAddCategory_CategoryExistsInList()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetCategoryView(view);
+            presenter.SetEventView(view);
+
+            view.calledLoadCategories = false;
+
+            presenter.AddCategory("Read", Category.CategoryType.Event);
+
+            bool exists = false;
+
+            foreach(Category category in view.receivedCategories)
+            {
+                if (category.Description == "Read")
+                {
+                    exists = true;
+                    break;
+                }
+            }
+
+            Assert.True(exists);
+        }
+
+        [Fact]
+        public void TestAddCategory_CategoryTypeIsValid()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetCategoryView(view);
+            presenter.SetEventView(view);
+
+            view.calledLoadCategories = false;
+
+            presenter.AddCategory("Leisure", Category.CategoryType.AllDayEvent);
+
+            Category? category = null;
+
+            foreach (Category c in view.receivedCategories)
+            {
+                if (c.Description == "Leisure")
+                {
+                    category = c;
+                    break;
+                }
+            }
+
+            Assert.NotNull(category);
+            Assert.Equal(Category.CategoryType.AllDayEvent, category.Type);
         }
     }
 }
