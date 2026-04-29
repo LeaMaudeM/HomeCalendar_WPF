@@ -49,6 +49,8 @@ namespace HomeCalendar_GUI
         public void LoadCategories(List<Category> categories)
         {
             _categories = categories;
+            Categories.Add(new Category(-1, "Add a new category", Category.CategoryType.Event));
+            cmbox_catDropdown.ItemsSource = null;
             cmbox_catDropdown.ItemsSource = Categories;
         }
 
@@ -70,6 +72,52 @@ namespace HomeCalendar_GUI
             Category? selectedCat = cmbox_catDropdown.SelectedItem as Category;
 
             _presenter.AddEvent(startDate, selectedCat, duration, eventDetails);
+        }
+
+        private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbox_catDropdown.SelectedItem is Category)
+            {
+                Category selectedItem = cmbox_catDropdown.SelectedItem as Category;
+                if (selectedItem.Id == -1)
+                {
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter);
+                    bool? result = categoryWindow.ShowDialog();
+
+                    if (result == false)
+                    {
+                        cmbox_catDropdown.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+
+        private void cancelEventBtn_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void saveEventBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if(date_picker.SelectedDate == null)
+            {
+                DisplayErrorMessage("Please select a date.");
+                return;
+            }
+
+            if(!double.TryParse(event_duration.Text, out double duration))
+            {
+                DisplayErrorMessage("Duration must be a valid number.");
+                return;
+            }
+
+            if(cmbox_catDropdown.SelectedItem is not Category selectedCategory || selectedCategory.Id == -1)
+            {
+                DisplayErrorMessage("Please select a valid category.");
+                return;
+            }
+
+            _presenter.AddEvent(date_picker.SelectedDate.Value, selectedCategory.Id, duration, event_details.Text);
         }
     }
 }

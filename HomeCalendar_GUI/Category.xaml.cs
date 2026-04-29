@@ -23,12 +23,35 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Category.xaml
     /// </summary>
-    public partial class CategoryWindow : Window
+    public partial class CategoryWindow : Window, CategoryViewInterface
     {
-
-        public CategoryWindow()
+        private Presenter _presenter;
+        public CategoryWindow(Presenter presenter)
         {
             InitializeComponent();
+            _presenter = presenter;
+            _presenter.SetCategoryView(this);
+        }
+
+        private void btn_AddCategory_Click(object sender, RoutedEventArgs e)
+        {
+            _presenter.AddCategory(txtbox_Description.Text, (Category.CategoryType)cmbox_CategoryType.SelectedItem);
+            this.Close();
+        }
+
+        public void LoadCategoryTypes(List<Category.CategoryType> categoryTypes)
+        {
+            cmbox_CategoryType.ItemsSource = categoryTypes;
+        }
+
+        public void DisplayErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        public void DisplaySuccessMessage(string message)
+        {
+            MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

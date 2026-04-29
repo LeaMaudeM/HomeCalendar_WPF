@@ -24,5 +24,6 @@
         <Button x:Name="settingsButton" Content="Settings" Grid.Row="0" Grid.Column="2" Margin="50" Click="settingsButton_Click"/>
         <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
         <TextBlock x:Name="filenameTextBlock" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
+        <TextBlock x:Name="messageTextBlock" Text="" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
     </Grid>
 </Window>

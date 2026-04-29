@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using Calendar;
 
 namespace HomeCalendar_GUI
@@ -12,7 +13,8 @@ namespace HomeCalendar_GUI
         private HomeCalendar _model;
         private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
-        
+        private CategoryViewInterface _viewCategory;
+
 
         public Presenter(HomeViewInterface window, string path, bool cond)
         {
@@ -34,7 +36,7 @@ namespace HomeCalendar_GUI
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewEvent);
             }
         }
 
@@ -42,23 +44,58 @@ namespace HomeCalendar_GUI
         {
             try
             {
-                _model.categories.Add(description, type);
-                DisplaySuccess("Category added successfully.");
+                if (string.IsNullOrEmpty(description))
+                {
+                    throw new ArgumentException("Category description cannot be empty", nameof(description));
+                }
+                _model.categories.Add(description, type - 1);
+                DisplaySuccess("Category added successfully.", _viewCategory);
+                LoadCategories();
             }
             catch (Exception e)
             {
-                DisplayError(e.Message);
+                DisplayError(e.Message, _viewCategory);
             }
         }
 
-        private void DisplayError(string message)
+        private void DisplayError(string message, BaseInterface view = null)
         {
-            // view.DisplayError(message);
+            if (view != null)
+            {
+                view.DisplayErrorMessage(message);
+            }
+            else if (_viewCategory != null)
+            {
+                _viewCategory.DisplayErrorMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplayErrorMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplayErrorMessage(message);
+            }
         }
 
-        private void DisplaySuccess(string message)
+        private void DisplaySuccess(string message, BaseInterface view = null)
         {
-            // view.DisplaySuccess(message);
+            if(view != null)
+            {
+                view.DisplaySuccessMessage(message);
+            }
+            else if (_viewCategory != null)
+            {
+                _viewCategory.DisplaySuccessMessage(message);
+            }
+            else if (_viewEvent != null)
+            {
+                _viewEvent.DisplaySuccessMessage(message);
+            }
+            else
+            {
+                _viewHome.DisplaySuccessMessage(message);
+            }
         }
 
         public void LoadCategories()
@@ -68,12 +105,19 @@ namespace HomeCalendar_GUI
 
         public void LoadCategoryTypes()
         {
+            _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
         }
 
         public void SetEventView(EventViewInterface eventView)
         {
             _viewEvent = eventView;
             LoadCategories();
+        }
+
+        public void SetCategoryView(CategoryViewInterface categoryView)
+        {
+            _viewCategory = categoryView;
+            LoadCategoryTypes();
         }
     }
 }
