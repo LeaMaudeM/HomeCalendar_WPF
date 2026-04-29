@@ -16,7 +16,7 @@ namespace HomeCalendar_GUI
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
 
-        public Presenter(BaseInterface window, string path, bool cond)
+        public Presenter(BaseInterface window, string path, bool newFile)
         {
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
