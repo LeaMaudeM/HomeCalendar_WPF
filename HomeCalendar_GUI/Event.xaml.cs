@@ -22,10 +22,59 @@ namespace HomeCalendar_GUI
     /// <summary>
     /// Interaction logic for Window1.xaml
     /// </summary>
-    public partial class EventWindow : Window, EventViewInterface
+    public partial class EventWindow : Window, EventViewInterface, INotifyPropertyChanged
     {
         private List<Category> _categories = null;
         private Presenter _presenter;
+
+        public ObservableCollection<Category> _filteredCategories { get; set; } = new ObservableCollection<Category>();
+        
+        private string _searchText;
+        public string SearchText
+        {
+            get
+            {
+                return _searchText;
+            }
+            set
+            {
+                if (_searchText == value) return;
+                _searchText = value;
+
+                bool isExactMatch = _categories.Any(c => c.Description == _searchText);
+
+                if (isExactMatch) return;
+
+                OnPropertyChanged();
+
+                if (string.IsNullOrEmpty(_searchText))
+                {
+                    _filteredCategories.Clear();
+                    foreach (var category in _categories)
+                    {
+                        _filteredCategories.Add(category);
+                    }
+                }
+                else
+                {
+                    List<Category> filtered = _categories.Where(c => c.Description.ToLower().Contains(_searchText.ToLower())).ToList();
+                    _filteredCategories.Clear();
+
+                    if (filtered.Count == 0)
+                    {
+                        _filteredCategories.Add(new Category(-1, "Add a new Category", Category.CategoryType.Event));
+                    }
+                    else
+                    {
+                        foreach (var category in filtered)
+                        {
+                            _filteredCategories.Add(category);
+                        }
+                    }
+                }
+            }
+        }
+
 
         public List<Category> Categories
         {
@@ -39,19 +88,28 @@ namespace HomeCalendar_GUI
             }
         }
 
+
+
         public EventWindow(Presenter presenter)
         {
             InitializeComponent();
             _presenter = presenter;
             _presenter.SetEventView(this);
+            this.DataContext = this;
         }
 
         public void LoadCategories(List<Category> categories)
         {
             _categories = categories;
             Categories.Add(new Category(-1, "Add a new category", Category.CategoryType.Event));
-            cmbox_catDropdown.ItemsSource = null;
-            cmbox_catDropdown.ItemsSource = Categories;
+
+            _filteredCategories.Clear();
+            foreach (Category cat in _categories)
+            {
+                _filteredCategories.Add(cat);
+            }
+
+
         }
 
         public void DisplayErrorMessage(string message)
@@ -79,9 +137,27 @@ namespace HomeCalendar_GUI
             if (cmbox_catDropdown.SelectedItem is Category)
             {
                 Category selectedItem = cmbox_catDropdown.SelectedItem as Category;
-                if (selectedItem.Id == -1)
+                if (selectedItem.Id == -1 && cmbox_catDropdown.IsDropDownOpen)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter);
+                    bool? result = categoryWindow.ShowDialog();
+
+                    if (result == false)
+                    {
+                        cmbox_catDropdown.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+
+
+        private void cmbox_catDropdown_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (_filteredCategories.Count() == 1 && _filteredCategories[0].Id == -1)
+                {
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter, cmbox_catDropdown.Text);
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)
@@ -100,6 +176,16 @@ namespace HomeCalendar_GUI
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
             _presenter.AddEvent(dt_StartDate.SelectedDate.Value, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
+        }
+
+        private void cmbox_CategoryType_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            cmbox_catDropdown.IsDropDownOpen = true;
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }
