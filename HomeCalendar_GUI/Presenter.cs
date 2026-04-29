@@ -60,6 +60,11 @@ namespace HomeCalendar_GUI
                 {
                     throw new ArgumentException("Category description cannot be empty", nameof(description));
                 }
+
+                if(description == "Enter category description")
+                {
+                    throw new Exception("Please add a category description");
+                }
                 if (type == null)
                 {
                     throw new Exception("Please select a category type");

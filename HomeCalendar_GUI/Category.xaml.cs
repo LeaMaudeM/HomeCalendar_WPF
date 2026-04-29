@@ -33,6 +33,36 @@ namespace HomeCalendar_GUI
             _presenter.SetCategoryView(this);
         }
 
+        public CategoryWindow(Presenter presenter, string categoryDescription)
+        {
+            InitializeComponent();
+            _presenter = presenter;
+            _presenter.SetCategoryView(this);
+            txtbox_Description.Text = categoryDescription;
+
+            txtbox_Description.Text = categoryDescription;
+            txtbox_Description.Foreground = Brushes.Black;
+
+        }
+
+        private void txtbox_Description_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if (txtbox_Description.Text == "Enter category description")
+            {
+                txtbox_Description.Text = "";
+                txtbox_Description.Foreground = Brushes.Black;
+            }
+        }
+
+        private void txtbox_Description_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtbox_Description.Text))
+            {
+                txtbox_Description.Text = "Enter category description";
+                txtbox_Description.Foreground = Brushes.Gray;
+            }
+        }
+
         private void btn_AddCategory_Click(object sender, RoutedEventArgs e)
         {
             _presenter.AddCategory(txtbox_Description.Text, (Category.CategoryType?)cmbox_CategoryType.SelectedItem);
