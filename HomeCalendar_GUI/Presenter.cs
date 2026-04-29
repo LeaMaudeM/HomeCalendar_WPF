@@ -56,18 +56,20 @@ namespace HomeCalendar_GUI
             try
             {
                 if (string.IsNullOrEmpty(description))
-                {
                     throw new ArgumentException("Category description cannot be empty", nameof(description));
-                }
+
 
                 if (description == "Enter category description")
-                {
                     throw new Exception("Please add a category description");
-                }
+
                 if (type == null)
-                {
                     throw new Exception("Please select a category type");
-                }
+
+                if (_model.categories.List().Any(c => c.Description.Equals(description, StringComparison.OrdinalIgnoreCase)))
+                    throw new Exception("A category with this description already exists. Please choose a different description.");
+
+
+
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
                 LoadCategories();
