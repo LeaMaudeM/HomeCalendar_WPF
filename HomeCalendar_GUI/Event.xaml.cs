@@ -99,25 +99,7 @@ namespace HomeCalendar_GUI
 
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
-            if(date_picker.SelectedDate == null)
-            {
-                DisplayErrorMessage("Please select a date.");
-                return;
-            }
-
-            if(!double.TryParse(event_duration.Text, out double duration))
-            {
-                DisplayErrorMessage("Duration must be a valid number.");
-                return;
-            }
-
-            if(cmbox_catDropdown.SelectedItem is not Category selectedCategory || selectedCategory.Id == -1)
-            {
-                DisplayErrorMessage("Please select a valid category.");
-                return;
-            }
-
-            _presenter.AddEvent(date_picker.SelectedDate.Value, selectedCategory.Id, duration, event_details.Text);
+            _presenter.AddEvent(dt_StartDate.SelectedDate.Value, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
         }
     }
 }
