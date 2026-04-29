@@ -22,14 +22,18 @@
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <Label  Margin="5">Description</Label>
-            <TextBox x:Name="txtbox_Description"  Margin="10" Grid.Row="1">
-                Enter category description
-            </TextBox>
+            <TextBox x:Name="txtbox_Description" 
+         Margin="10" 
+         Grid.Row="1"
+         Text="Enter category description" 
+         Foreground="Gray"
+         GotFocus="txtbox_Description_GotFocus" 
+         LostFocus="txtbox_Description_LostFocus"/>
             <ComboBox x:Name="cmbox_CategoryType" IsEditable="True" IsTextSearchEnabled="False" Margin="20" Grid.Row="2" Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
         </Grid>
 
 
-        <Button x:Name="btn_AddCategory" Grid.Row="1" Margin="25" Padding="10" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold" Click="btn_AddCategory_Click">Add category</Button>
+        <Button x:Name="btn_AddCategory" Grid.Row="1" Margin="15" Padding="8" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontWeight="Bold" Click="btn_AddCategory_Click">Add category</Button>
 
     </Grid>
 </Window>

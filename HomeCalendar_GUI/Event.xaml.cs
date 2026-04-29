@@ -150,6 +150,24 @@ namespace HomeCalendar_GUI
             }
         }
 
+
+        private void cmbox_catDropdown_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (_filteredCategories.Count() == 1 && _filteredCategories[0].Id == -1)
+                {
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter, cmbox_catDropdown.Text);
+                    bool? result = categoryWindow.ShowDialog();
+
+                    if (result == false)
+                    {
+                        cmbox_catDropdown.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+
         private void cancelEventBtn_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
