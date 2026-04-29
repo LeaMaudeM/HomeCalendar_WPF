@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Media;
 using Calendar;
 
@@ -22,12 +23,28 @@ namespace HomeCalendar_GUI
             _viewHome = window;
         }
 
-        public void AddEvent(DateTime startTime, int categoryID, double duration, string description)
+        public void AddEvent(DateTime startTime, Category category, string eventDuration, string description)
         {
             try
             {
-                _model.events.Add(startTime, categoryID, duration, description);
-                DisplaySuccess("Event added successfully.", _viewEvent);
+                if (startTime == null)
+                {
+                    throw new Exception("Please select a date.");
+                }
+
+                if (double.Parse(eventDuration) < 0)
+                {
+                    throw new Exception("Duration must be a valid number.");
+                }
+
+
+                if (category == null)
+                {
+                    throw new Exception("Select a category before creating an event");
+                }
+
+                _model.events.Add(startTime, category.Id, double.Parse(eventDuration), description);
+                DisplaySuccess("Event added successfully.");
             }
             catch (Exception e)
             {
@@ -35,7 +52,7 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void AddCategory(string description, Calendar.Category.CategoryType type)
+        public void AddCategory(string description, Calendar.Category.CategoryType? type)
         {
             try
             {
@@ -43,7 +60,11 @@ namespace HomeCalendar_GUI
                 {
                     throw new ArgumentException("Category description cannot be empty", nameof(description));
                 }
-                _model.categories.Add(description, type - 1);
+                if (type == null)
+                {
+                    throw new Exception("Please select a category type");
+                }
+                _model.categories.Add(description, type.Value  - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
                 LoadCategories();
             }

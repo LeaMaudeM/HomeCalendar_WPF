@@ -64,6 +64,16 @@ namespace HomeCalendar_GUI
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
+        private void btn_AddEvent_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime startDate = dt_StartDate.DisplayDate;
+            string eventDetails = txtbox_Details.Text;
+            string duration = txtbox_Duration.Text;
+            Category? selectedCat = cmbox_catDropdown.SelectedItem as Category;
+
+            _presenter.AddEvent(startDate, selectedCat, duration, eventDetails);
+        }
+
         private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbox_catDropdown.SelectedItem is Category)
@@ -89,25 +99,7 @@ namespace HomeCalendar_GUI
 
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
-            if(date_picker.SelectedDate == null)
-            {
-                DisplayErrorMessage("Please select a date.");
-                return;
-            }
-
-            if(!double.TryParse(event_duration.Text, out double duration))
-            {
-                DisplayErrorMessage("Duration must be a valid number.");
-                return;
-            }
-
-            if(cmbox_catDropdown.SelectedItem is not Category selectedCategory || selectedCategory.Id == -1)
-            {
-                DisplayErrorMessage("Please select a valid category.");
-                return;
-            }
-
-            _presenter.AddEvent(date_picker.SelectedDate.Value, selectedCategory.Id, duration, event_details.Text);
+            _presenter.AddEvent(dt_StartDate.SelectedDate.Value, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
         }
     }
 }
