@@ -83,5 +83,19 @@ namespace HomeCalendar_GUI
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+
+        private void Window_Closing(object sender, CancelEventArgs e)
+        {
+
+            if ((!string.IsNullOrEmpty(txtbox_Description.Text) && txtbox_Description.Text != "Enter category description") || cmbox_CategoryType.SelectedItem != null)
+            {
+                MessageBoxResult result = MessageBox.Show("You have unsaved changes. Are you sure you want to quit!", "Unsaved changes", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.No)
+                {
+                    e.Cancel = true;
+                }
+            }
+        }
+
     }
 }
