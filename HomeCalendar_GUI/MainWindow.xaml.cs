@@ -97,9 +97,11 @@ namespace HomeCalendar_GUI
                 if (!File.Exists(saveFileDialog.FileName))
                 {
                     File.Create(saveFileDialog.FileName).Close();
+                    SetCurrentFileHelper(saveFileDialog.FileName, true);
                 }
+                else
+                    SetCurrentFileHelper(saveFileDialog.FileName, false);
 
-                SetCurrentFileHelper(saveFileDialog.FileName);
 
                 filenameTextBlock.Text = Path.GetFileName(_filePath);
             }
@@ -129,9 +131,10 @@ namespace HomeCalendar_GUI
                 if (!File.Exists(saveFileDialog.FileName))
                 {
                     File.Create(saveFileDialog.FileName).Close();
+                    SetCurrentFileHelper(saveFileDialog.FileName, true);
                 }
-
-                SetCurrentFileHelper(saveFileDialog.FileName);
+                else
+                    SetCurrentFileHelper(saveFileDialog.FileName, false);
             }
         }
         /// <summary>
@@ -153,7 +156,7 @@ namespace HomeCalendar_GUI
                 return;
             }
 
-            SetCurrentFileHelper(lastFilePath);
+            SetCurrentFileHelper(lastFilePath, false);
         }
 
         /// <summary>
@@ -186,7 +189,8 @@ namespace HomeCalendar_GUI
         /// saves the file path to the settings file so it will be loaded on next open
         /// </summary>
         /// <param name="filePath">The absolute path of the database file</param>
-        private void SetCurrentFileHelper(string filePath)
+        /// <param name="newFile">If true, wipes and creates basic tables within the file. If False, loads the data from the file instead</param>
+        private void SetCurrentFileHelper(string filePath, bool newFile)
         {
             _filePath = filePath;
             _folderPath = Path.GetDirectoryName(_filePath);
@@ -196,7 +200,7 @@ namespace HomeCalendar_GUI
             Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
             File.WriteAllText(_settingsPath, _filePath);
 
-            _presenter = new Presenter(this, _filePath, false);
+            _presenter = new Presenter(this, _filePath, newFile);
         }
 
         /// <summary>
@@ -215,9 +219,19 @@ namespace HomeCalendar_GUI
                 DisplayErrorMessage("Please load a database file first.");
                 return;
             }
-            EventWindow window = new EventWindow(_presenter);
-            window.Owner = this;
-            window.ShowDialog();
+
+            try
+            {
+                EventWindow window = new EventWindow(_presenter);
+
+                window.Owner = this;
+                window.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                DisplayErrorMessage(ex.Message);
+                return;
+            }
         }
         /// <summary>
         /// Displays an error message to the user
