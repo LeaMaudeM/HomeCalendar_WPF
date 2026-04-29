@@ -25,7 +25,7 @@
             Padding="10" />
         </Border>
 
-        <Border Background="DarkOliveGreen"  Grid.Row="2" Grid.Column="2" Margin="50" CornerRadius="10" ClipToBounds="True">
+        <Border Background="#769156"  Grid.Row="2" Grid.Column="2" Margin="50" CornerRadius="10" ClipToBounds="True">
             <Button x:Name="changeTheme" Content="Change Color Scheme" Click="changeTheme_Click" BorderThickness="0"
             Foreground="White" Background="Transparent"
             Padding="10" />

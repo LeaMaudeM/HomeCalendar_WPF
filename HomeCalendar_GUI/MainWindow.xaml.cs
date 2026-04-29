@@ -239,12 +239,12 @@ namespace HomeCalendar_GUI
 
         private void changeTheme_Click(object sender, RoutedEventArgs e)
         {
-            if(mainGrid.Background == Brushes.DarkBlue)
+            if(mainGrid.Background == Brushes.DarkOliveGreen)
             {
-                mainGrid.Background = Brushes.PaleGoldenrod;
+                mainGrid.Background = Brushes.LightGray;
             } else
             {
-                mainGrid.Background = Brushes.DarkBlue;
+                mainGrid.Background = Brushes.DarkOliveGreen;
             }
         }
     }
