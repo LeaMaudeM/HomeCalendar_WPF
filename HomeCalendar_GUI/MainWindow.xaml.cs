@@ -39,6 +39,11 @@ namespace HomeCalendar_GUI
             "settings.ini"
         );
         /// <summary>
+        /// The presenter the mainwindow passes the filepath to
+        /// </summary>
+        private Presenter? _presenter;
+
+        /// <summary>
         /// Initializes the main window and handles startup logic
         /// Makes sure a default Calendar folder exists in the users documents folder
         /// Loads the last used database file if it exists
@@ -46,6 +51,7 @@ namespace HomeCalendar_GUI
         public MainWindow()
         {
             InitializeComponent();
+
             string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             string calendarsPath = Path.Combine(documentsPath, "Calendar");
 
@@ -53,61 +59,62 @@ namespace HomeCalendar_GUI
             {
                 Directory.CreateDirectory(calendarsPath);
             }
+
+            _folderPath = calendarsPath;
+
             string? lastFilePath = LoadLastFilePath();
 
-            if (lastFilePath == null)
+            if (lastFilePath != null)
             {
-                OpenFolderDialog dialog = new OpenFolderDialog();
-                dialog.Multiselect = false;
-                dialog.Title = "Select a folder";
-                dialog.InitialDirectory = calendarsPath;
-                _folderPath = calendarsPath;
-
-                if (dialog.ShowDialog() == true)
-                {
-                    _folderPath = dialog.FolderName;
-                }
-                SaveFileDialog saveFileDialog = new SaveFileDialog();
-                saveFileDialog.OverwritePrompt = false;
-                saveFileDialog.Filter = "Database Files (*.db)|*.db";
-                saveFileDialog.DefaultExt = ".db";
-                saveFileDialog.InitialDirectory = _folderPath;
-
-                if (saveFileDialog.ShowDialog() == true)
-                {
-                    if (!File.Exists(saveFileDialog.FileName))
-                    {
-                        File.Create(saveFileDialog.FileName).Close();
-                    }
-
-                    SetCurrentFileHelper(saveFileDialog.FileName);
-                }
-                else
-                {
-                    Application.Current.Shutdown();
-                }
+                _folderPath = Path.GetDirectoryName(lastFilePath) ?? calendarsPath;
+                filenameTextBlock.Text = "No file loaded";
+                return;
             }
-                    File.Create(_filePath).Close();
-                    _presenter = new Presenter(this, _filePath, true);
-                }
-                else
+
+            OpenFolderDialog dialog = new OpenFolderDialog();
+            dialog.Multiselect = false;
+            dialog.Title = "Select a folder";
+            dialog.InitialDirectory = calendarsPath;
+
+            if (dialog.ShowDialog() == true)
+            {
+                _folderPath = dialog.FolderName;
+            }
+            else
+            {
+                Application.Current.Shutdown();
+                return;
+            }
+
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.OverwritePrompt = false;
+            saveFileDialog.Filter = "Database Files (*.db)|*.db";
+            saveFileDialog.DefaultExt = ".db";
+            saveFileDialog.InitialDirectory = _folderPath;
+
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                if (!File.Exists(saveFileDialog.FileName))
                 {
-                    _presenter = new Presenter(this, _filePath, false);
+                    File.Create(saveFileDialog.FileName).Close();
                 }
+
+                SetCurrentFileHelper(saveFileDialog.FileName);
+
+                filenameTextBlock.Text = Path.GetFileName(_filePath);
             }
             else
             {
                 Application.Current.Shutdown();
             }
-
-            filenameTextBlock.Text = _filePath.Split('\\').Last();
-            _folderPath ??= calendarsPath;
         }
         /// <summary>
         /// Controls the load new file button click event
         /// Allows the user to create or select a new database file
         /// Opens a SaveFileDialog, creates the file if it does not exist, updates the file and saves it to settings
         /// </summary>
+        /// <param name="sender">The source of the event, the button</param>
+        /// <param name="e">data associated with the click</param>
         public void loadNewFileButton_Click(object sender, RoutedEventArgs e)
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
@@ -134,6 +141,8 @@ namespace HomeCalendar_GUI
         /// Reads the file path from settings, if no file is found it displays an error message,
         /// otherwise it loads the file
         /// </summary>
+        /// <param name="sender">The source of the event, the button</param>
+        /// <param name="e">data associated with the click</param>
         public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
         {
             string? lastFilePath = LoadLastFilePath();
@@ -186,22 +195,44 @@ namespace HomeCalendar_GUI
 
             Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
             File.WriteAllText(_settingsPath, _filePath);
+
+            _presenter = new Presenter(this, _filePath, false);
         }
 
         public void settingsButton_Click(Object sender, RoutedEventArgs e) { }
 
+        /// <summary>
+        /// Handles the add event button click
+        /// 
+        /// Makes sure the database file is loaded before allowing the user to add events
+        /// If no presenter is initialized and error message is shown
+        /// Otherwise it opens the event window
+        /// </summary>
+        /// <param name="sender">The source of the event, the button</param>
+        /// <param name="e">Event data associated with the click</param>
         private void addEventButton_Click(object sender, RoutedEventArgs e)
         {
+            if (_presenter == null)
+            {
+                DisplayErrorMessage("Please load a database file first.");
+                return;
+            }
             EventWindow window = new EventWindow(_presenter);
             window.Owner = this;
             window.ShowDialog();
         }
-
+        /// <summary>
+        /// Displays an error message to the user
+        /// </summary>
+        /// <param name="message">The error message to display.</param>
         public void DisplayErrorMessage(string message)
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
-
+        /// <summary>
+        /// Displays a success message to the user
+        /// </summary>
+        /// <param name="message">The success message to display.</param>
         public void DisplaySuccessMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
