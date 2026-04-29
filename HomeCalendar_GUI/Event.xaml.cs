@@ -137,7 +137,7 @@ namespace HomeCalendar_GUI
             if (cmbox_catDropdown.SelectedItem is Category)
             {
                 Category selectedItem = cmbox_catDropdown.SelectedItem as Category;
-                if (selectedItem.Id == -1)
+                if (selectedItem.Id == -1 && cmbox_catDropdown.IsDropDownOpen)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter);
                     bool? result = categoryWindow.ShowDialog();
