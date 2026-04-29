@@ -20,16 +20,69 @@ using static System.Net.Mime.MediaTypeNames;
 namespace HomeCalendar_GUI
 {
     /// <summary>
-    /// Interaction logic for Window1.xaml
+    /// Window for adding a new calendar event
+    /// 
+    /// This window acts as the Event view
+    /// Displays categories, lets users search and filter through them,
+    /// and tells the presenter when a event should be created
     /// </summary>
+    /// <example>
+    /// <code>
+    /// <![CDATA[
+    /// Presenter presenter = new Presenter(mainView, "calendar.db", false);
+    ///
+    /// EventWindow window = new EventWindow(presenter);
+    ///
+    /// window.LoadCategories(new List<Category>
+    /// {
+    ///     new Category(1, "Workout", Category.CategoryType.Event),
+    ///     new Category(2, "School", Category.CategoryType.Event),
+    ///     new Category(3, "Shopping", Category.CategoryType.Event)
+    /// });
+    ///
+    /// window.SearchText = "work";
+    /// 
+    /// window.DisplaySuccessMessage("Event created successfully");
+    /// ]]>
+    /// </code>
+    /// </example>
     public partial class EventWindow : Window, EventViewInterface, INotifyPropertyChanged
     {
         private List<Category> _categories = null;
-        private Presenter _presenter;
 
+        private Presenter _presenter;
+        /// <summary>
+        /// Observable list of categories used to display all categories in the dropdown
+        /// The list changes when users search for categories
+        /// </summary>
         public ObservableCollection<Category> _filteredCategories { get; set; } = new ObservableCollection<Category>();
-        
+
         private string _searchText;
+
+        /// <summary>
+        /// Gets or sets the category search text
+        /// 
+        /// When the text changes, 
+        /// the category dropdown is filtered for wether category descriptions contain the text
+        /// 
+        /// if no matches are found in the description an "Add new category" option is shown
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// EventWindow window = new EventWindow(presenter);
+        ///
+        /// window.LoadCategories(new List<Category>
+        /// {
+        ///     new Category(1, "Workout", Category.CategoryType.Event),
+        ///     new Category(2, "School", Category.CategoryType.Event),
+        ///     new Category(3, "Shopping", Category.CategoryType.Event)
+        /// });
+        /// 
+        /// window.SearchText = "work";
+        /// ]]>
+        /// </code>
+        /// </example>
         public string SearchText
         {
             get
@@ -75,7 +128,9 @@ namespace HomeCalendar_GUI
             }
         }
 
-
+        /// <summary>
+        /// Gets or sets the category list
+        /// </summary>
         public List<Category> Categories
         {
             get
@@ -88,8 +143,22 @@ namespace HomeCalendar_GUI
             }
         }
 
-
-
+        /// <summary>
+        /// Creates the event window
+        /// 
+        /// sets the presenter,
+        /// makes this window the event view,
+        /// sets the DataContext so the xaml binds to this class
+        /// </summary>
+        /// <param name="presenter">Presenter used for event logic</param>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// Presenter presenter = new Presenter(mainView, "calendar.db", false);
+        /// EventWindow window = new EventWindow(presenter);
+        /// ]]>
+        /// </code>
+        /// </example>
         public EventWindow(Presenter presenter)
         {
             InitializeComponent();
@@ -98,6 +167,27 @@ namespace HomeCalendar_GUI
             this.DataContext = this;
         }
 
+        /// <summary>
+        /// Loads the category list
+        /// 
+        /// adds an option that lets users create new categories,
+        /// then copies all categories into the filtered category list so they appear in the dropdown
+        /// </summary>
+        /// <param name="categories">List of categories from the presenter</param>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// List<Category> categories = new List<Category>
+        /// {
+        ///     new Category(1, "Work", Category.CategoryType.Event),
+        ///     new Category(2, "School", Category.CategoryType.Event)
+        /// };
+        ///
+        /// EventWindow window = new EventWindow(presenter);
+        /// window.LoadCategories(categories);
+        /// ]]>
+        /// </code>
+        /// </example>
         public void LoadCategories(List<Category> categories)
         {
             _categories = categories;
@@ -108,15 +198,39 @@ namespace HomeCalendar_GUI
             {
                 _filteredCategories.Add(cat);
             }
-
-
         }
 
+        /// <summary>
+        /// Displays an error message to the user
+        /// </summary>
+        /// <param name="message">The error message to display</param>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// EventWindow window = new EventWindow(presenter);
+        ///
+        /// window.DisplayErrorMessage("Invalid input provided.");
+        /// ]]>
+        /// </code>
+        /// </example>
         public void DisplayErrorMessage(string message)
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
+        /// <summary>
+        /// Displays a success message to the user.
+        /// </summary>
+        /// <param name="message">The success message to display.</param>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// EventWindow window = new EventWindow(presenter);
+        ///
+        /// window.DisplaySuccessMessage("Event created successfully");
+        /// ]]>
+        /// </code>
+        /// </example>
         public void DisplaySuccessMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -131,6 +245,7 @@ namespace HomeCalendar_GUI
 
             _presenter.AddEvent(startDate, selectedCat, duration, eventDetails);
         }
+
 
         private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
