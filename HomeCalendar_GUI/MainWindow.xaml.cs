@@ -143,7 +143,7 @@ namespace HomeCalendar_GUI
         /// </summary>
         /// <param name="sender">The source of the event, the button</param>
         /// <param name="e">data associated with the click</param>
-        public void loadLastFileButton_Click(Object sender, RoutedEventArgs e)
+        public void loadLastFileButton_Click(object sender, RoutedEventArgs e)
         {
             string? lastFilePath = LoadLastFilePath();
 
