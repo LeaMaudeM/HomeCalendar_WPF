@@ -12,23 +12,8 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <Grid Margin="10" Grid.ColumnSpan="2">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="auto"/>
-            </Grid.RowDefinitions>
-            <Label  Margin="5">Description</Label>
-            <TextBox x:Name="txtbox_Description"  Margin="10" Grid.Row="1">
-                Enter category description
-            </TextBox>
-            <ComboBox x:Name="cmbox_CategoryType" IsEditable="True" IsTextSearchEnabled="False" Margin="20" Grid.Row="2" Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
-        </Grid>
 
+        <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="20">
             <TextBlock Text="Description" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
             <TextBox x:Name="txtbox_Description" 
                      Width="250" Height="35" 
@@ -48,7 +33,7 @@
 
         <Border Grid.Row="1" 
                 Background="#769156" 
-                Margin="30" 
+                Margin="0,0,0,30" 
                 CornerRadius="10" 
                 ClipToBounds="True" 
                 Height="50" Width="200" 
