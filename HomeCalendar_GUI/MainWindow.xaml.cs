@@ -189,6 +189,7 @@ namespace HomeCalendar_GUI
         /// saves the file path to the settings file so it will be loaded on next open
         /// </summary>
         /// <param name="filePath">The absolute path of the database file</param>
+        /// <param name="newFile">If true, wipes and creates basic tables within the file. If False, loads the data from the file instead</param>
         private void SetCurrentFileHelper(string filePath, bool newFile)
         {
             _filePath = filePath;
