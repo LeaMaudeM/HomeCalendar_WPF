@@ -12,11 +12,11 @@ namespace HomeCalendar_GUI
     public class Presenter
     {
         private HomeCalendar _model;
-        private HomeViewInterface _viewHome;
+        private BaseInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
 
-        public Presenter(HomeViewInterface window, string path, bool newFile)
+        public Presenter(BaseInterface window, string path, bool cond)
         {
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;

@@ -17,7 +17,7 @@ namespace HomeCalendar_GUI
     /// Main window for the HomeCalendar app.
     /// Controls choosing, loading, remembering and, showing the chosen database file.
     /// </summary>
-    public partial class MainWindow : Window, HomeViewInterface
+    public partial class MainWindow : Window, BaseInterface
     {
         /// <summary>
         /// Stores the selected folder path

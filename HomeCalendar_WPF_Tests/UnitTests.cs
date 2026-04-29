@@ -4,7 +4,7 @@ using System.Security.Policy;
 
 namespace HomeCalendar_WPF_Tests
 {
-    public class TestView : HomeViewInterface, EventViewInterface, CategoryViewInterface
+    public class TestView : BaseInterface, EventViewInterface, CategoryViewInterface
     {
         public bool calledShowErrorMessage;
         public bool calledShowSuccessMessage;
