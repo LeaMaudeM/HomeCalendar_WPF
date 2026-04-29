@@ -70,8 +70,9 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowSuccessMessage = false;
             Category testCat = new Category(1, "teest", Category.CategoryType.Event);
+            string startTime = DateTime.Now.ToString("HH:mm");
 
-            presenter.AddEvent(DateTime.Now, testCat, "30", "Work Meeting");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "30", "Work Meeting");
 
             Assert.True(view.calledShowSuccessMessage);
         }
@@ -87,8 +88,9 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowSuccessMessage = false;
             view.calledShowErrorMessage = false;
+            string startTime = DateTime.Now.ToString("HH:mm");
             Category testCat = new Category(1, "teest", Category.CategoryType.Event);
-            presenter.AddEvent(DateTime.Now, testCat, "30", "");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "30", "");
 
             Assert.True(view.calledShowSuccessMessage || view.calledShowErrorMessage);
         }
@@ -103,8 +105,9 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowErrorMessage = false;
             Category testCat = new Category(1, "teest", Category.CategoryType.Event);
+            string startTime = DateTime.Now.ToString("HH:mm");
 
-            presenter.AddEvent(DateTime.Now, testCat, "-120", "Study");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "-120", "Study");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -119,8 +122,8 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowSuccessMessage = false;
             Category testCat = new Category(1, "teest", Category.CategoryType.Event);
-
-            presenter.AddEvent(DateTime.Now, testCat, "0", "Sleep");
+            string startTime = DateTime.Now.ToString("HH:mm");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "0", "Sleep");
 
             Assert.True(view.calledShowSuccessMessage);
         }
@@ -135,8 +138,9 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowErrorMessage = false;
             Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
+            string startTime = DateTime.Now.ToString("HH:mm");
 
-            presenter.AddEvent(DateTime.Now, testCat, "120", "Movie Night");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Movie Night");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -151,8 +155,9 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowErrorMessage = false;
             Category testCat = new Category(0, "teest", Category.CategoryType.Event);
+            string startTime = DateTime.Now.ToString("HH:mm");
 
-            presenter.AddEvent(DateTime.Now, testCat, "120", "Pizza dinner");
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Pizza dinner");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -167,11 +172,14 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowErrorMessage = false;
             Category testCat = new Category(999, "teest", Category.CategoryType.Event);
+            string startTime = DateTime.Now.ToString("HH:mm");
 
-            presenter.AddEvent(DateTime.MinValue, testCat, "999", null);
+            presenter.AddEvent(DateTime.MinValue, startTime, testCat, "999", null);
 
             Assert.True(view.calledShowErrorMessage);
         }
+
+        //Add test for: Invalid hour, invalid minute, invalid time string, empty time string
 
         [Fact]
         public void TestAddCategory_ValidInputs_ShowsSuccess()
