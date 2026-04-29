@@ -69,8 +69,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowSuccessMessage = false;
+            Category testCat = new Category(1, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.Now, 1, "30", "Work Meeting");
+            presenter.AddEvent(DateTime.Now, testCat, "30", "Work Meeting");
 
             Assert.True(view.calledShowSuccessMessage);
         }
@@ -86,8 +87,8 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledShowSuccessMessage = false;
             view.calledShowErrorMessage = false;
-
-            presenter.AddEvent(DateTime.Now, 1, "30", "");
+            Category testCat = new Category(1, "teest", Category.CategoryType.Event);
+            presenter.AddEvent(DateTime.Now, testCat, "30", "");
 
             Assert.True(view.calledShowSuccessMessage || view.calledShowErrorMessage);
         }
@@ -101,8 +102,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowErrorMessage = false;
+            Category testCat = new Category(1, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.Now, 1, "-120", "Study");
+            presenter.AddEvent(DateTime.Now, testCat, "-120", "Study");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -116,8 +118,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowSuccessMessage = false;
+            Category testCat = new Category(1, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.Now, 1, "0", "Sleep");
+            presenter.AddEvent(DateTime.Now, testCat, "0", "Sleep");
 
             Assert.True(view.calledShowSuccessMessage);
         }
@@ -131,8 +134,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowErrorMessage = false;
+            Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.Now, -1, "120", "Movie Night");
+            presenter.AddEvent(DateTime.Now, testCat, "120", "Movie Night");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -146,8 +150,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowErrorMessage = false;
+            Category testCat = new Category(0, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.Now, 0, "120", "Pizza dinner");
+            presenter.AddEvent(DateTime.Now, testCat, "120", "Pizza dinner");
 
             Assert.True(view.calledShowErrorMessage);
         }
@@ -161,8 +166,9 @@ namespace HomeCalendar_WPF_Tests
             presenter.SetEventView(view);
 
             view.calledShowErrorMessage = false;
+            Category testCat = new Category(999, "teest", Category.CategoryType.Event);
 
-            presenter.AddEvent(DateTime.MinValue, 999, "999", null);
+            presenter.AddEvent(DateTime.MinValue, testCat, "999", null);
 
             Assert.True(view.calledShowErrorMessage);
         }
