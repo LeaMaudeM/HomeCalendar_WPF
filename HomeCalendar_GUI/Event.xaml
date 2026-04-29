@@ -7,27 +7,56 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HomeCalendar_GUI"
         mc:Ignorable="d"
-        Title="Window1" Height="450" Width="800" Background="#BCFFC7">
-    <Grid>
+        Title="Add New Event" Height="450" Width="800">
+
+    <Grid Background="#d6dbcc">
         <Grid.RowDefinitions>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <DatePicker x:Name="dt_StartDate" Grid.Row="0" Grid.Column="0" SelectedDate="{Binding YourDateProperty}" />
-        <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
-            <TextBlock Width="200" Text="Duration" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox x:Name="txtbox_Duration" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBox>
+        <StackPanel Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Start Date" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+            <DatePicker x:Name="dt_StartDate" Width="200" Height="30" VerticalContentAlignment="Center" />
         </StackPanel>
-        <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center">
-            <TextBlock Width="200" Text="Event Details" Background="White" HorizontalAlignment="Center"></TextBlock>
-            <TextBox x:Name="txtbox_Details" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBox>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Duration" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+            <TextBox x:Name="txtbox_Duration" Width="200" Height="30" VerticalContentAlignment="Center" Padding="5,0"/>
         </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Event Details" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+            <TextBox x:Name="txtbox_Details" Width="200" Height="30" VerticalContentAlignment="Center" Padding="5,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Category" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+            <ComboBox x:Name="cmbox_catDropdown" 
+                      IsEditable="True"
+                      IsTextSearchEnabled="False"
+                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                      ItemsSource="{Binding _filteredCategories}"
+                      KeyDown="cmbox_catDropdown_KeyDown"
+                      SelectionChanged="cmbox_catDropdown_SelectionChanged" 
+                      DisplayMemberPath="Description" 
+                      Width="200" Height="30" VerticalContentAlignment="Center"/>
+        </StackPanel>
+
+        <Border Background="#8f432c" Grid.Row="2" Grid.Column="0" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
+            <Button x:Name="btn_CancelEvent" Content="Cancel Event" Click="cancelEventBtn_Click" 
+                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
+        </Border>
+
+        <Border Background="#769156" Grid.Row="2" Grid.Column="1" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
+            <Button x:Name="btn_AddEvent" Content="Add Event" Click="btn_AddEvent_Click" 
+                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
+        </Border>
         <ComboBox x:Name="cmbox_catDropdown" 
           IsEditable="True"
           IsTextSearchEnabled="False"

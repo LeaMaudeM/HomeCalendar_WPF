@@ -199,8 +199,6 @@ namespace HomeCalendar_GUI
             _presenter = new Presenter(this, _filePath, false);
         }
 
-        public void settingsButton_Click(Object sender, RoutedEventArgs e) { }
-
         /// <summary>
         /// Handles the add event button click
         /// 
