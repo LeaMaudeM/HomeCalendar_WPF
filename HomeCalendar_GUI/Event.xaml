@@ -43,7 +43,8 @@
                       Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                       ItemsSource="{Binding _filteredCategories}"
                       KeyDown="cmbox_catDropdown_KeyDown"
-                      SelectionChanged="cmbox_catDropdown_SelectionChanged" 
+                      SelectionChanged="cmbox_catDropdown_SelectionChanged"
+                      PreviewTextInput="cmbox_CategoryType_PreviewTextInput"
                       DisplayMemberPath="Description" 
                       Width="200" Height="30" VerticalContentAlignment="Center"/>
         </StackPanel>
