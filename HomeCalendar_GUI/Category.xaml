@@ -13,10 +13,8 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Input Section -->
         <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="20">
 
-            <!-- Description Field -->
             <TextBlock Text="Description" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
             <TextBox x:Name="txtbox_Description" 
                      Width="250" Height="35" 
@@ -25,7 +23,6 @@
                      GotFocus="txtbox_Description_GotFocus"
                      LostFocus="txtbox_Description_LostFocus"/>
 
-            <!-- Category Type Field -->
             <TextBlock Text="Category Type" FontSize="18" Margin="0,0,0,5" HorizontalAlignment="Center"/>
             <ComboBox x:Name="cmbox_CategoryType" 
                       Width="250" Height="35" 
@@ -35,7 +32,6 @@
                       Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
         </StackPanel>
 
-        <!-- Action Button Section -->
         <Border Grid.Row="1" 
                 Background="#769156" 
                 Margin="30" 
