@@ -219,9 +219,19 @@ namespace HomeCalendar_GUI
                 DisplayErrorMessage("Please load a database file first.");
                 return;
             }
-            EventWindow window = new EventWindow(_presenter);
-            window.Owner = this;
-            window.ShowDialog();
+
+            try
+            {
+                EventWindow window = new EventWindow(_presenter);
+
+                window.Owner = this;
+                window.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                DisplayErrorMessage(ex.Message);
+                return;
+            }
         }
         /// <summary>
         /// Displays an error message to the user

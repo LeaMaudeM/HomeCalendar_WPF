@@ -16,9 +16,9 @@ namespace HomeCalendar_GUI
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
 
-        public Presenter(HomeViewInterface window, string path, bool cond)
+        public Presenter(HomeViewInterface window, string path, bool newFile)
         {
-            _model = new HomeCalendar(path, cond);
+            _model = new HomeCalendar(path, newFile);
             _viewHome = window;
         }
 
@@ -60,7 +60,7 @@ namespace HomeCalendar_GUI
                     throw new ArgumentException("Category description cannot be empty", nameof(description));
                 }
 
-                if(description == "Enter category description")
+                if (description == "Enter category description")
                 {
                     throw new Exception("Please add a category description");
                 }
@@ -68,7 +68,7 @@ namespace HomeCalendar_GUI
                 {
                     throw new Exception("Please select a category type");
                 }
-                _model.categories.Add(description, type.Value  - 1);
+                _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
                 LoadCategories();
             }
@@ -100,7 +100,7 @@ namespace HomeCalendar_GUI
 
         private void DisplaySuccess(string message, BaseInterface view = null)
         {
-            if(view != null)
+            if (view != null)
             {
                 view.DisplaySuccessMessage(message);
             }
@@ -120,7 +120,14 @@ namespace HomeCalendar_GUI
 
         public void LoadCategories()
         {
-            _viewEvent.LoadCategories(_model.categories.List());
+            try
+            {
+                _viewEvent.LoadCategories(_model.categories.List());
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Error occured when loading data: \n" + e.Message);
+            }
         }
 
         public void LoadCategoryTypes()
