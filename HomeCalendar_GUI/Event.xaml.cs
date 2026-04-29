@@ -128,8 +128,8 @@ namespace HomeCalendar_GUI
             string eventDetails = txtbox_Details.Text;
             string duration = txtbox_Duration.Text;
             Category? selectedCat = cmbox_catDropdown.SelectedItem as Category;
-
-            _presenter.AddEvent(startDate, selectedCat, duration, eventDetails);
+            string time = txtbox_startTime.Text;
+            _presenter.AddEvent(startDate, time, selectedCat, duration, eventDetails);
         }
 
         private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -173,9 +173,10 @@ namespace HomeCalendar_GUI
             this.Close();
         }
 
+
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
-            _presenter.AddEvent(dt_StartDate.SelectedDate.Value, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
+            _presenter.AddEvent(dt_StartDate.SelectedDate.Value, txtbox_startTime.Text, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
         }
 
         private void cmbox_CategoryType_PreviewTextInput(object sender, TextCompositionEventArgs e)
