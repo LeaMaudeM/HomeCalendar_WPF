@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
 
-    <Grid Background="#d6dbcc">
+    <Grid x:Name="mainGrid" Background="#d6dbcc">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
@@ -19,8 +19,14 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Background="#769156"  Grid.Row="2" Grid.Column="1" Margin="50" CornerRadius="10" ClipToBounds="True">
-            <Button x:Name="addEventButton" Content="Add Event" Click="addEventButton_Click"             BorderThickness="0"
+        <Border Background="#769156" Grid.Row="2" Grid.Column="1" Margin="50" CornerRadius="10" ClipToBounds="True">
+            <Button x:Name="addEventButton" Content="Add Event" Click="addEventButton_Click" BorderThickness="0"
+            Foreground="White" Background="Transparent"
+            Padding="10" />
+        </Border>
+
+        <Border Background="DarkOliveGreen"  Grid.Row="2" Grid.Column="2" Margin="50" CornerRadius="10" ClipToBounds="True">
+            <Button x:Name="changeTheme" Content="Change Color Scheme" Click="changeTheme_Click" BorderThickness="0"
             Foreground="White" Background="Transparent"
             Padding="10" />
         </Border>
@@ -35,11 +41,14 @@
             Foreground="White"
             Padding="10"/>
             </Border>
-            <Border Background="LightSlateGray" Margin="10"   CornerRadius="10" ClipToBounds="True">
-                <Button  x:Name="loadLastFileButton" Content="Load Last File" Click="loadLastFileButton_Click"             Background="Transparent" 
-            BorderThickness="0"
-            Foreground="White"
-            Padding="10" />
+            <Border Background="LightSlateGray" Margin="10" CornerRadius="10" ClipToBounds="True">
+                <Button x:Name="loadLastFileButton" 
+                        Content="Load Last File" 
+                        Click="loadLastFileButton_Click" 
+                        Background="Transparent" 
+                        BorderThickness="0"
+                        Foreground="White"
+                        Padding="10" />
             </Border>
         </StackPanel>
         <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>

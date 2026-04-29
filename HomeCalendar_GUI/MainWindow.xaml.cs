@@ -10,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
+using System.Windows.Media;
 
 namespace HomeCalendar_GUI
 {
@@ -234,6 +235,17 @@ namespace HomeCalendar_GUI
         public void DisplaySuccessMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void changeTheme_Click(object sender, RoutedEventArgs e)
+        {
+            if(mainGrid.Background == Brushes.DarkBlue)
+            {
+                mainGrid.Background = Brushes.PaleGoldenrod;
+            } else
+            {
+                mainGrid.Background = Brushes.DarkBlue;
+            }
         }
     }
 }
