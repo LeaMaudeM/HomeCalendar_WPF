@@ -179,7 +179,73 @@ namespace HomeCalendar_WPF_Tests
             Assert.True(view.calledShowErrorMessage);
         }
 
-        //Add test for: Invalid hour, invalid minute, invalid time string, empty time string
+        [Fact]
+        public void TestAddEvent_InvalidTimeString_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+            Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
+            string startTime = "Bad time";
+
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Movie Night");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_EmptyTimeString_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+            Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
+            string startTime = "";
+
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Movie Night");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_InvalidHour_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+            Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
+            string startTime = "-1:1";
+
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Movie Night");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
+
+        [Fact]
+        public void TestAddEvent_InvalidMinute_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", false);
+
+            presenter.SetEventView(view);
+
+            view.calledShowErrorMessage = false;
+            Category testCat = new Category(-1, "teest", Category.CategoryType.Event);
+            string startTime = "1:-1";
+
+            presenter.AddEvent(DateTime.Now, startTime, testCat, "120", "Movie Night");
+
+            Assert.True(view.calledShowErrorMessage);
+        }
 
         [Fact]
         public void TestAddCategory_ValidInputs_ShowsSuccess()
