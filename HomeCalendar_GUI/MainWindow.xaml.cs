@@ -245,7 +245,7 @@ namespace HomeCalendar_GUI
         {
             if(mainGrid.Background == Brushes.DarkOliveGreen)
             {
-                mainGrid.Background = Brushes.LightGray;
+                mainGrid.Background = Brushes.Honeydew;
             } else
             {
                 mainGrid.Background = Brushes.DarkOliveGreen;
