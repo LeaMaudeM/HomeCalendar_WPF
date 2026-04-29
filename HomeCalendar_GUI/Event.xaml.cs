@@ -140,6 +140,7 @@ namespace HomeCalendar_GUI
                 if (selectedItem.Id == -1 && cmbox_catDropdown.IsDropDownOpen)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter);
+                    categoryWindow.categoryMainGrid.Background = eventMainGrid.Background;
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)
@@ -158,6 +159,7 @@ namespace HomeCalendar_GUI
                 if (_filteredCategories.Count() == 1 && _filteredCategories[0].Id == -1)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter, cmbox_catDropdown.Text);
+                    categoryWindow.categoryMainGrid.Background = eventMainGrid.Background;
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)

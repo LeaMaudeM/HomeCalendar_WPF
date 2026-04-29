@@ -10,7 +10,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Media;
 
 namespace HomeCalendar_GUI
 {
@@ -217,6 +216,7 @@ namespace HomeCalendar_GUI
                 return;
             }
             EventWindow window = new EventWindow(_presenter);
+            window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
         }

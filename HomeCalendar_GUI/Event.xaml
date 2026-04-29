@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="Add New Event" Height="450" Width="800">
 
-    <Grid Background="#d6dbcc">
+    <Grid x:Name="eventMainGrid" Background="#d6dbcc">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
