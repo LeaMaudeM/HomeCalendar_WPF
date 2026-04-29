@@ -251,7 +251,7 @@ namespace HomeCalendar_WPF_Tests
         public void TestAddCategory_ValidInputs_ShowsSuccess()
         {
             TestView view = new TestView();
-            Presenter presenter = new Presenter(view, "test.db", false);
+            Presenter presenter = new Presenter(view, "test.db", true);
 
             presenter.SetCategoryView(view);
 
@@ -266,7 +266,7 @@ namespace HomeCalendar_WPF_Tests
         public void TestAddCategory_ValidInputs_CallsLoadCategories()
         {
             TestView view = new TestView();
-            Presenter presenter = new Presenter(view, "test.db", false);
+            Presenter presenter = new Presenter(view, "test.db", true);
 
             presenter.SetCategoryView(view);
             presenter.SetEventView(view);
@@ -282,7 +282,7 @@ namespace HomeCalendar_WPF_Tests
         public void TestAddCategory_ValidInputs_DoesNotShowError()
         {
             TestView view = new TestView();
-            Presenter presenter = new Presenter(view, "test.db", false);
+            Presenter presenter = new Presenter(view, "test.db", true);
 
             presenter.SetCategoryView(view);
             presenter.SetEventView(view);
