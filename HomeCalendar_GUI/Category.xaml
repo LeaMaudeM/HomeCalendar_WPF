@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="Category" Height="400" Width="350">
 
-    <Grid Background="#d6dbcc">
+    <Grid x:Name="categoryMainGrid" Background="#d6dbcc">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>

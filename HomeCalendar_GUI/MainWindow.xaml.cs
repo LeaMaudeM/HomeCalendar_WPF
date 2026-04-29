@@ -219,19 +219,10 @@ namespace HomeCalendar_GUI
                 DisplayErrorMessage("Please load a database file first.");
                 return;
             }
-
-            try
-            {
-                EventWindow window = new EventWindow(_presenter);
-
-                window.Owner = this;
-                window.ShowDialog();
-            }
-            catch (Exception ex)
-            {
-                DisplayErrorMessage(ex.Message);
-                return;
-            }
+            EventWindow window = new EventWindow(_presenter);
+            window.eventMainGrid.Background = mainGrid.Background;
+            window.Owner = this;
+            window.ShowDialog();
         }
         /// <summary>
         /// Displays an error message to the user
@@ -248,6 +239,17 @@ namespace HomeCalendar_GUI
         public void DisplaySuccessMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void changeTheme_Click(object sender, RoutedEventArgs e)
+        {
+            if(mainGrid.Background == Brushes.DarkOliveGreen)
+            {
+                mainGrid.Background = Brushes.LightGray;
+            } else
+            {
+                mainGrid.Background = Brushes.DarkOliveGreen;
+            }
         }
     }
 }
