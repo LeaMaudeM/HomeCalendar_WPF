@@ -57,20 +57,5 @@
             <Button x:Name="btn_AddEvent" Content="Add Event" Click="btn_AddEvent_Click" 
                     BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
         </Border>
-        <ComboBox x:Name="cmbox_catDropdown" 
-          IsEditable="True"
-          IsTextSearchEnabled="False"
-          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-          ItemsSource="{Binding _filteredCategories}"
-          DisplayMemberPath="Description" 
-          PreviewTextInput="cmbox_CategoryType_PreviewTextInput"
-                  KeyDown="cmbox_catDropdown_KeyDown"
-          SelectionChanged="cmbox_catDropdown_SelectionChanged" 
-          Padding="10" Width="200" Height="50" 
-          VerticalAlignment="Center" HorizontalAlignment="Center" 
-          Grid.Row="1" Grid.Column="1" 
-          VerticalContentAlignment="Center"/>
-        <Button x:Name="btn_CancelEvent" Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="0" Content="Cancel Event" VerticalAlignment="Center" HorizontalAlignment="Center" Click="btn_CancelEvent_Click"></Button>
-        <Button x:Name="btn_AddEvent" Width="200" Height="50" FontSize="20" Grid.Row="2" Grid.Column="1" Content="Add Event" VerticalAlignment="Center" HorizontalAlignment="Center" Click="btn_AddEvent_Click"></Button>
     </Grid>
 </Window>
