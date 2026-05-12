@@ -51,6 +51,8 @@ namespace HomeCalendar_GUI
         private List<Category> _categories = null;
 
         private Presenter _presenter;
+
+        private bool _changesMade = false;
         /// <summary>
         /// Observable list of categories used to display all categories in the dropdown
         /// The list changes when users search for categories
@@ -165,6 +167,7 @@ namespace HomeCalendar_GUI
             _presenter = presenter;
             _presenter.SetEventUpdateView(this, eventId);
             this.DataContext = this;
+            _changesMade = false;
         }
 
         public EventUpdateWindow()
@@ -241,16 +244,6 @@ namespace HomeCalendar_GUI
             MessageBox.Show(message, "Success", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void btn_AddEvent_Click(object sender, RoutedEventArgs e)
-        {
-            DateTime startDate = dt_StartDate.DisplayDate;
-            string eventDetails = txtbox_Details.Text;
-            string duration = txtbox_Duration.Text;
-            Category? selectedCat = cmbox_catDropdown.SelectedItem as Category;
-            string time = txtbox_startTime.Text;
-            _presenter.AddEvent(startDate, time, selectedCat, duration, eventDetails);
-        }
-
 
         private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -262,12 +255,13 @@ namespace HomeCalendar_GUI
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter);
                     categoryWindow.categoryMainGrid.Background = eventUpdateGrid.Background;
                     bool? result = categoryWindow.ShowDialog();
-
                     if (result == false)
                     {
                         cmbox_catDropdown.SelectedIndex = 0;
                     }
                 }
+                _changesMade = true;
+
             }
         }
 
@@ -290,12 +284,6 @@ namespace HomeCalendar_GUI
             }
         }
 
-
-        private void saveEventBtn_Click(object sender, RoutedEventArgs e)
-        {
-            _presenter.AddEvent(dt_StartDate.SelectedDate.Value, txtbox_startTime.Text, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
-        }
-
         private void cmbox_CategoryType_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             cmbox_catDropdown.IsDropDownOpen = true;
@@ -308,7 +296,13 @@ namespace HomeCalendar_GUI
 
         private void Window_Closing(object sender, CancelEventArgs e)
         {
-            if(dt_StartDate.SelectedDate.HasValue || !string.IsNullOrEmpty(txtbox_Duration.Text) || !string.IsNullOrEmpty(txtbox_Details.Text) || cmbox_catDropdown.SelectedItem != null)
+            int hours = Convert.ToInt32(txtbox_startTime.Text.Split(":")[0] != "" ? txtbox_startTime.Text.Split(":")[0] : "0");
+            int minutes = Convert.ToInt32(txtbox_startTime.Text.Split(":").Length == 1 ? "0" : txtbox_startTime.Text.Split(":")[1]);
+            DateTime fullDateTime = new DateTime(dt_StartDate.SelectedDate.Value.Year, dt_StartDate.SelectedDate.Value.Month, dt_StartDate.SelectedDate.Value.Day, hours , minutes , 0);
+            if (!_presenter.ChangesMadeOnEvent(fullDateTime, Convert.ToDouble(txtbox_Duration.Text), txtbox_Details.Text, cmbox_catDropdown.SelectedItem as Category))
+                return;
+
+            if (dt_StartDate.SelectedDate.HasValue || !string.IsNullOrEmpty(txtbox_Duration.Text) || !string.IsNullOrEmpty(txtbox_Details.Text) || cmbox_catDropdown.SelectedItem != null)
             {
                 MessageBoxResult result = MessageBox.Show("You have unsaved changes. Are you sure you want to quit!", "Unsaved changes", MessageBoxButton.YesNo, MessageBoxImage.Warning);
                 if(result == MessageBoxResult.No)
@@ -344,7 +338,8 @@ namespace HomeCalendar_GUI
             txtbox_startTime.Text = startDateTime.ToString("HH:mm");
             txtbox_Duration.Text = duration.ToString();
             txtbox_Details.Text = details;
-            cmbox_catDropdown.SelectedItem = selectedCat;
+            cmbox_catDropdown.SelectedItem = _filteredCategories.FirstOrDefault(c => c.Id == selectedCat.Id);
+
         }
     }
 }

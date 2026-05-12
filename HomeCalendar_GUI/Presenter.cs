@@ -16,6 +16,7 @@ namespace HomeCalendar_GUI
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
         private EventUpdateWindow _viewUpdateEvent;
+        private int _eventID;
 
         public Presenter(BaseInterface window, string path, bool newFile)
         {
@@ -158,7 +159,15 @@ namespace HomeCalendar_GUI
             Event eventToLoad = _model.events.GetEventFromId(eventId);
             Category eventCat = _model.categories.GetCategoryFromId(eventToLoad.Category);
             _viewUpdateEvent.LoadInfo(eventToLoad.StartDateTime, eventToLoad.DurationInMinutes, eventToLoad.Details, eventCat);
+            _eventID = eventId;
+        }
 
+        public bool ChangesMadeOnEvent(DateTime startDateTime, double duration, string details, Category selectedCat)
+        {
+            Event originalEvent = _model.events.GetEventFromId(_eventID);
+            if(originalEvent.StartDateTime != startDateTime || originalEvent.DurationInMinutes != duration || originalEvent.Details != details || originalEvent.Category != selectedCat.Id)
+                return true;
+            return false;
         }
 
         public void LoadCategoryTypes()
@@ -181,6 +190,7 @@ namespace HomeCalendar_GUI
         public void SetEventUpdateView(EventUpdateWindow updateView, int eventId)
         {
             _viewUpdateEvent = updateView;
+            _viewUpdateEvent.LoadCategories(_model.categories.List());
             LoadEventInfo(eventId);
         }
     }

@@ -29,6 +29,15 @@
             </Border>
         </Viewbox>
 
+
+        <Viewbox Grid.Row="2" Grid.Column="1">
+            <Border Background="#769156"  Margin="6" CornerRadius="10" ClipToBounds="True">
+                <Button x:Name="updEventButton" Content="update Event" Click="updEventButton_Click" BorderThickness="0" FontSize="15"
+            Foreground="White" Background="Transparent"
+            Padding="15" />
+            </Border>
+        </Viewbox>
+
         <StackPanel Grid.Row="1">
             
             <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
