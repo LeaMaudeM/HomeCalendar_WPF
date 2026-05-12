@@ -50,11 +50,11 @@
                 <DatePicker Margin="5 0"/>
                 <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
             </Grid>
-            <CheckBox Margin="5">
+            <CheckBox x:Name="filter_by_category" Margin="5">
                 <TextBlock Text="Filter by category?"/>
             </CheckBox>
-            
-            <ComboBox x:Name="comboBox_categories" Margin="5"/>
+
+            <ComboBox x:Name="comboBox_categories" Margin="5" IsEnabled="{Binding ElementName=filter_by_category, Path=IsChecked}"/>
 
             <Separator Margin="5"/>
             
