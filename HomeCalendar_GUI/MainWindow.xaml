@@ -32,7 +32,7 @@
         <StackPanel Grid.Row="1">
             
             <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-            <TextBlock Text="End Date" Margin="5 0 0 5"/>
+            <TextBlock Text="Start Date" Margin="5 0 0 5"/>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="2*"/>
@@ -63,7 +63,7 @@
                 <TextBlock Text="By month"></TextBlock>
             </CheckBox>
             <CheckBox Margin="5">
-                <TextBlock Text="By month"></TextBlock>
+                <TextBlock Text="By category"></TextBlock>
             </CheckBox>
         </StackPanel>
 
