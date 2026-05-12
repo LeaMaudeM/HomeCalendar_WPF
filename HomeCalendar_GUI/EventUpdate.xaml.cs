@@ -291,11 +291,18 @@ namespace HomeCalendar_GUI
 
         private void Window_Closing(object sender, CancelEventArgs e)
         {
-            int hours = Convert.ToInt32(txtbox_startTime.Text.Split(":")[0] != "" ? txtbox_startTime.Text.Split(":")[0] : "0");
-            int minutes = Convert.ToInt32(txtbox_startTime.Text.Split(":").Length == 1 ? "0" : txtbox_startTime.Text.Split(":")[1]);
-            DateTime fullDateTime = new DateTime(dt_StartDate.SelectedDate.Value.Year, dt_StartDate.SelectedDate.Value.Month, dt_StartDate.SelectedDate.Value.Day, hours , minutes , 0);
-            if (!_presenter.ChangesMadeOnEvent(fullDateTime, Convert.ToDouble(txtbox_Duration.Text), txtbox_Details.Text, cmbox_catDropdown.SelectedItem as Category))
-                return;
+            try
+            {
+                int hours = Convert.ToInt32(txtbox_startTime.Text.Split(":")[0] != "" ? txtbox_startTime.Text.Split(":")[0] : "0");
+                int minutes = Convert.ToInt32(txtbox_startTime.Text.Split(":").Length == 1 ? "0" : txtbox_startTime.Text.Split(":")[1]);
+                DateTime fullDateTime = new DateTime(dt_StartDate.SelectedDate.Value.Year, dt_StartDate.SelectedDate.Value.Month, dt_StartDate.SelectedDate.Value.Day, hours, minutes, 0);
+
+
+                if (!_presenter.ChangesMadeOnEvent(fullDateTime, Convert.ToDouble(txtbox_Duration.Text), txtbox_Details.Text, cmbox_catDropdown.SelectedItem as Category))
+                    return;
+            }
+            catch { }
+
 
             if (dt_StartDate.SelectedDate.HasValue || !string.IsNullOrEmpty(txtbox_Duration.Text) || !string.IsNullOrEmpty(txtbox_Details.Text) || cmbox_catDropdown.SelectedItem != null)
             {
