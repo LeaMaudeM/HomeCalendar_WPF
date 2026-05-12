@@ -51,8 +51,6 @@ namespace HomeCalendar_GUI
         private List<Category> _categories = null;
 
         private Presenter _presenter;
-
-        private bool _changesMade = false;
         /// <summary>
         /// Observable list of categories used to display all categories in the dropdown
         /// The list changes when users search for categories
@@ -167,7 +165,6 @@ namespace HomeCalendar_GUI
             _presenter = presenter;
             _presenter.SetEventUpdateView(this, eventId);
             this.DataContext = this;
-            _changesMade = false;
         }
 
         public EventUpdateWindow()
@@ -260,8 +257,6 @@ namespace HomeCalendar_GUI
                         cmbox_catDropdown.SelectedIndex = 0;
                     }
                 }
-                _changesMade = true;
-
             }
         }
 
