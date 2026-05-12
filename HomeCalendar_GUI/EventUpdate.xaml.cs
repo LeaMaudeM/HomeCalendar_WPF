@@ -159,11 +159,11 @@ namespace HomeCalendar_GUI
         /// ]]>
         /// </code>
         /// </example>
-        public EventUpdateWindow(Presenter presenter)
+        public EventUpdateWindow(Presenter presenter, int eventId)
         {
             InitializeComponent();
             _presenter = presenter;
-            _presenter.SetEventView(this);
+            _presenter.SetEventUpdateView(this, eventId);
             this.DataContext = this;
         }
 
@@ -290,11 +290,6 @@ namespace HomeCalendar_GUI
             }
         }
 
-        private void cancelEventBtn_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
 
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -311,11 +306,6 @@ namespace HomeCalendar_GUI
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
 
-        private void btn_CancelEvent_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
         private void Window_Closing(object sender, CancelEventArgs e)
         {
             if(dt_StartDate.SelectedDate.HasValue || !string.IsNullOrEmpty(txtbox_Duration.Text) || !string.IsNullOrEmpty(txtbox_Details.Text) || cmbox_catDropdown.SelectedItem != null)
@@ -326,6 +316,35 @@ namespace HomeCalendar_GUI
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void btn_DeleteEvent_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Are you sure you want to delete this event?", "Confirm delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if(result == MessageBoxResult.Yes)
+            {
+                //_presenter.DeleteEvent(selectedEvent);
+                this.Close();
+            }
+        }
+
+        private void btn_UpdateEvent_Click(object sender, RoutedEventArgs e)
+        {
+            //_presenter.UpdateEvent(selectedEvent, list of changes);
+        }
+
+        private void cancelEventBtn_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        public void LoadInfo(DateTime startDateTime, double duration, string details, Category selectedCat)
+        {
+            dt_StartDate.SelectedDate = startDateTime;
+            txtbox_startTime.Text = startDateTime.ToString("HH:mm");
+            txtbox_Duration.Text = duration.ToString();
+            txtbox_Details.Text = details;
+            cmbox_catDropdown.SelectedItem = selectedCat;
         }
     }
 }

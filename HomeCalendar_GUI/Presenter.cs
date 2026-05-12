@@ -15,6 +15,7 @@ namespace HomeCalendar_GUI
         private BaseInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
+        private EventUpdateWindow _viewUpdateEvent;
 
         public Presenter(BaseInterface window, string path, bool newFile)
         {
@@ -152,6 +153,14 @@ namespace HomeCalendar_GUI
             }
         }
 
+        public void LoadEventInfo(int eventId)
+        {
+            Event eventToLoad = _model.events.GetEventFromId(eventId);
+            Category eventCat = _model.categories.GetCategoryFromId(eventToLoad.Category);
+            _viewUpdateEvent.LoadInfo(eventToLoad.StartDateTime, eventToLoad.DurationInMinutes, eventToLoad.Details, eventCat);
+
+        }
+
         public void LoadCategoryTypes()
         {
             _viewCategory.LoadCategoryTypes(Enum.GetValues<Category.CategoryType>().ToList());
@@ -167,6 +176,12 @@ namespace HomeCalendar_GUI
         {
             _viewCategory = categoryView;
             LoadCategoryTypes();
+        }
+
+        public void SetEventUpdateView(EventUpdateWindow updateView, int eventId)
+        {
+            _viewUpdateEvent = updateView;
+            LoadEventInfo(eventId);
         }
     }
 }

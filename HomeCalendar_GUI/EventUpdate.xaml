@@ -57,7 +57,7 @@
             <StackPanel Orientation="Horizontal" >
                 <Border Background="#8f432c" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
                     <Button x:Name="btn_DeleteEvent" Content="Delete Event"
-                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
+                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" Click="btn_DeleteEvent_Click" />
                 </Border>
 
                 <Border Background="#FFBC05" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
@@ -67,7 +67,7 @@
 
                 <Border Background="#769156" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
                     <Button x:Name="btn_UpdateEvent" Content="Update Event"
-                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
+                    BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" Click="btn_UpdateEvent_Click" />
                 </Border>
             </StackPanel>
         </Viewbox>
