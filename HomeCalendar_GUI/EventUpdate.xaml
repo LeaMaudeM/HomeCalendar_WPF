@@ -1,15 +1,15 @@
 ﻿<Window
     Closing="Window_Closing"
-    x:Class="HomeCalendar_GUI.EventWindow"
+    x:Class="HomeCalendar_GUI.EventUpdateWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HomeCalendar_GUI"
         mc:Ignorable="d"
-        Title="Add New Event" Height="450" Width="800">
+        Title="Update Event" Height="450" Width="800">
 
-    <Grid x:Name="eventMainGrid" Background="#d6dbcc">
+    <Grid x:Name="eventUpdateGrid" Background="#d6dbcc">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
@@ -53,22 +53,25 @@
                       Width="200" Height="30" VerticalContentAlignment="Center"/>
         </StackPanel>
 
-        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.ColumnSpan="2">
-            <Border Background="#8f432c" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
-                <Button x:Name="btn_DeleteEvent" Content="Delete Event"
+        <Viewbox Grid.Row="2" Grid.ColumnSpan="2">
+            <StackPanel Orientation="Horizontal" >
+                <Border Background="#8f432c" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
+                    <Button x:Name="btn_DeleteEvent" Content="Delete Event"
                     BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
-            </Border>
+                </Border>
 
-            <Border Background="#FFBC05" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
-                <Button x:Name="btn_CancelEvent" Content="Cancel Changes" Click="cancelEventBtn_Click" 
+                <Border Background="#FFBC05" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
+                    <Button x:Name="btn_CancelEvent" Content="Cancel Changes" Click="cancelEventBtn_Click" 
                     BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
-            </Border>
+                </Border>
 
-            <Border Background="#769156" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
-                <Button x:Name="btn_UpdateEvent" Content="Update Event"
+                <Border Background="#769156" Margin="40" CornerRadius="10" ClipToBounds="True" Height="50" Width="180">
+                    <Button x:Name="btn_UpdateEvent" Content="Update Event"
                     BorderThickness="0" Foreground="White" Background="Transparent" FontSize="16" Padding="10" />
-            </Border>
-        </StackPanel>
+                </Border>
+            </StackPanel>
+        </Viewbox>
+
 
 
     </Grid>

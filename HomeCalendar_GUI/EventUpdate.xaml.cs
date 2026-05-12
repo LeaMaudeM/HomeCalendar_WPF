@@ -46,7 +46,7 @@ namespace HomeCalendar_GUI
     /// ]]>
     /// </code>
     /// </example>
-    public partial class EventWindow : Window, EventViewInterface, INotifyPropertyChanged
+    public partial class EventUpdateWindow : Window, EventViewInterface, INotifyPropertyChanged
     {
         private List<Category> _categories = null;
 
@@ -159,12 +159,17 @@ namespace HomeCalendar_GUI
         /// ]]>
         /// </code>
         /// </example>
-        public EventWindow(Presenter presenter)
+        public EventUpdateWindow(Presenter presenter)
         {
             InitializeComponent();
             _presenter = presenter;
             _presenter.SetEventView(this);
             this.DataContext = this;
+        }
+
+        public EventUpdateWindow()
+        {
+            InitializeComponent();
         }
 
         /// <summary>
@@ -255,7 +260,7 @@ namespace HomeCalendar_GUI
                 if (selectedItem.Id == -1 && cmbox_catDropdown.IsDropDownOpen)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter);
-                    categoryWindow.categoryMainGrid.Background = eventMainGrid.Background;
+                    categoryWindow.categoryMainGrid.Background = eventUpdateGrid.Background;
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)
@@ -274,7 +279,7 @@ namespace HomeCalendar_GUI
                 if (_filteredCategories.Count() == 1 && _filteredCategories[0].Id == -1)
                 {
                     CategoryWindow categoryWindow = new CategoryWindow(_presenter, cmbox_catDropdown.Text);
-                    categoryWindow.categoryMainGrid.Background = eventMainGrid.Background;
+                    categoryWindow.categoryMainGrid.Background = eventUpdateGrid.Background;
                     bool? result = categoryWindow.ShowDialog();
 
                     if (result == false)
