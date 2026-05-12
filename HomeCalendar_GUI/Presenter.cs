@@ -20,6 +20,7 @@ namespace HomeCalendar_GUI
         {
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
+            _viewHome.LoadCategories(_model.categories.List());
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -88,8 +89,6 @@ namespace HomeCalendar_GUI
                 if (_model.categories.List().Any(c => c.Description.Equals(description, StringComparison.OrdinalIgnoreCase)))
                     throw new Exception("A category with this description already exists. Please choose a different description.");
 
-
-
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
                 LoadCategories();
@@ -145,6 +144,7 @@ namespace HomeCalendar_GUI
             try
             {
                 _viewEvent.LoadCategories(_model.categories.List());
+                _viewHome.LoadCategories(_model.categories.List());
             }
             catch (Exception e)
             {
@@ -167,6 +167,25 @@ namespace HomeCalendar_GUI
         {
             _viewCategory = categoryView;
             LoadCategoryTypes();
+        }
+
+        public void FilterByCategory(string categoryName)
+        {
+            // Load the drop down menu.
+            // Fill it with the current categories.
+            // 1. Convert categoryName to categoryID.
+            // 2. Call GetCalendarItemsByCategory and pass the start and end dates entered by the user.
+            // 3. Take the retrieved categories and put them in the datagrid.
+        }
+
+        public void FilterByMonth(string monthName)
+        {
+
+        }
+
+        public void FilterByCategoryAndMonth(string categoryNameAndMonth)
+        {
+
         }
     }
 }

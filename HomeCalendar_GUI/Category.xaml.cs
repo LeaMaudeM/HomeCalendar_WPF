@@ -150,6 +150,12 @@ namespace HomeCalendar_GUI
         {
             cmbox_CategoryType.ItemsSource = categoryTypes;
         }
+
+        public void LoadCategories(List<Category> categories)
+        {
+
+        }
+
         /// <summary>
         /// Displays an error message to the user
         /// </summary>

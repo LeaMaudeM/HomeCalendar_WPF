@@ -1,15 +1,11 @@
 ﻿using Calendar;
 using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.IO;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 
 namespace HomeCalendar_GUI
 {
@@ -19,6 +15,8 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class MainWindow : Window, BaseInterface
     {
+        private List<Category> _categories = null;
+
         /// <summary>
         /// Stores the selected folder path
         /// Used to store the starting location when choosing a database file
@@ -42,6 +40,18 @@ namespace HomeCalendar_GUI
         /// The presenter the mainwindow passes the filepath to
         /// </summary>
         private Presenter? _presenter;
+
+        public List<Category> Categories
+        {
+            get
+            {
+                return _categories;
+            }
+            set
+            {
+                _categories = value;
+            }
+        }
 
         /// <summary>
         /// Initializes the main window and handles startup logic
@@ -110,6 +120,18 @@ namespace HomeCalendar_GUI
                 Application.Current.Shutdown();
             }
         }
+
+        public void LoadCategories(List<Category> categories)
+        {
+            _categories = categories;
+
+            comboBox_categories.Items.Clear();
+            foreach (Category cat in _categories)
+            {
+                comboBox_categories.Items.Add(cat);
+            }
+        }
+
         /// <summary>
         /// Controls the load new file button click event
         /// Allows the user to create or select a new database file
@@ -249,6 +271,52 @@ namespace HomeCalendar_GUI
             } else
             {
                 mainGrid.Background = Brushes.DarkOliveGreen;
+            }
+        }
+
+        public void DisplayCategories(List<Category> categories)
+        {
+            _categories = categories;
+
+            comboBox_categories.Items.Clear();
+            foreach (Category cat in _categories)
+            {
+                comboBox_categories.Items.Add(cat);
+            }
+        }
+
+        private void comboBox_categories_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (comboBox_categories.SelectedItem is Category)
+            {
+                Category selectedItem = comboBox_categories.SelectedItem as Category;
+                if (selectedItem.Id == -1 && comboBox_categories.IsDropDownOpen)
+                {
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter);
+                    bool? result = categoryWindow.ShowDialog();
+
+                    if (result == false)
+                    {
+                        comboBox_categories.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+
+        private void comboBox_categories_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (comboBox_categories.Items.Count == 1)
+                {
+                    CategoryWindow categoryWindow = new CategoryWindow(_presenter, comboBox_categories.Text);
+                    bool? result = categoryWindow.ShowDialog();
+
+                    if (result == false)
+                    {
+                        comboBox_categories.SelectedIndex = 0;
+                    }
+                }
             }
         }
     }

@@ -17,6 +17,6 @@ namespace HomeCalendar_GUI
         /// Loads and the categories in the view
         /// </summary>
         /// <param name="types">List of categories to populate</param>
-        void LoadCategories(List<Category> categories);
+        // void LoadCategories(List<Category> categories);
     }
 }

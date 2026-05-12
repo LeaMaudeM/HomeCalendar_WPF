@@ -54,7 +54,7 @@
                 <TextBlock Text="Filter by category?"/>
             </CheckBox>
             
-            <ComboBox Margin="5"/>
+            <ComboBox x:Name="comboBox_categories" Margin="5"/>
 
             <Separator Margin="5"/>
             
@@ -97,8 +97,7 @@
         <DataGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10">
             
         </DataGrid>
-        
-
+       
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>
         </Viewbox>
