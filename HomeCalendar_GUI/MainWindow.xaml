@@ -9,7 +9,7 @@
 
     <Grid x:Name="mainGrid" Background="Honeydew">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="2*"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
@@ -18,16 +18,54 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="75"/>
             <RowDefinition Height="2*"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <Viewbox Grid.Row="2">
-            <Border Background="#769156"  Margin="25" CornerRadius="10" ClipToBounds="True">
-                <Button x:Name="addEventButton" Content="Add Event" Click="addEventButton_Click" BorderThickness="0"
+            <Border Background="#769156"  Margin="6" CornerRadius="10" ClipToBounds="True">
+                <Button x:Name="addEventButton" Content="Add Event" Click="addEventButton_Click" BorderThickness="0" FontSize="15"
             Foreground="White" Background="Transparent"
-            Padding="10" />
+            Padding="15" />
             </Border>
         </Viewbox>
+
+        <StackPanel Grid.Row="1">
+            
+            <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+            <TextBlock Text="End Date" Margin="5 0 0 5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Margin="5 0"/>
+                <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
+            </Grid>
+            <TextBlock Text="End Date" Margin="5 5 0 5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Margin="5 0"/>
+                <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
+            </Grid>
+            <CheckBox Margin="5">
+                <TextBlock Text="Filter by category?"/>
+            </CheckBox>
+            
+            <ComboBox Margin="5"/>
+
+            <Separator Margin="5"/>
+            
+            <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+            <CheckBox Margin="5">
+                <TextBlock Text="By month"></TextBlock>
+            </CheckBox>
+            <CheckBox Margin="5">
+                <TextBlock Text="By month"></TextBlock>
+            </CheckBox>
+        </StackPanel>
 
         <Border Background="#769156"  Grid.Column="4" Margin="10" CornerRadius="10" ClipToBounds="True">
             <Button x:Name="changeTheme" Content="Change Color Scheme" Click="changeTheme_Click" BorderThickness="0"
@@ -56,9 +94,13 @@
                 Padding="10" />
             </Border>
 
+        <DataGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10">
+            
+        </DataGrid>
+        
 
         <Viewbox>
-            <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
+            <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>
         </Viewbox>
         <Viewbox Grid.Row="0" Grid.Column="1">
             <TextBlock x:Name="filenameTextBlock"  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Margin="20"/>
