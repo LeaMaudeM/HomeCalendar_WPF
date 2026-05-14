@@ -285,7 +285,7 @@ namespace HomeCalendar_GUI
 
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
-            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "{dd/MM/yyyy}" };
+            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "yyyy-MM-dd" };
             events_display_datagrid.Columns.Add(columnStartDate);
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
