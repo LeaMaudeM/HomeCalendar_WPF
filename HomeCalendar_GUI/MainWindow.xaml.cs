@@ -314,23 +314,26 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Clear();
         }
 
-        private void updEventButton_Click(object sender, RoutedEventArgs e)
+        private void SummaryUpdated(object sender, RoutedEventArgs e)
+        {
+            if(_presenter != null)
+                _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
+        }
+
+        private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (_presenter == null)
             {
                 DisplayErrorMessage("Please load a database file first.");
                 return;
             }
-            EventUpdateWindow window = new EventUpdateWindow(_presenter, 1);
+
+            DataGrid cell = sender as DataGrid;
+            int EventId = (cell.CurrentCell.Item as Event).Id;
+            EventUpdateWindow window = new EventUpdateWindow(_presenter, EventId);
             //window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
-        }
-
-        private void SummaryUpdated(object sender, RoutedEventArgs e)
-        {
-            if(_presenter != null)
-                _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
         }
     }
 }

@@ -30,15 +30,6 @@
         </Viewbox>
 
 
-        <Viewbox Grid.Row="2" Grid.Column="1">
-            <Border Background="#769156"  Margin="6" CornerRadius="10" ClipToBounds="True">
-                <Button x:Name="updEventButton" Content="update Event" Click="updEventButton_Click" BorderThickness="0" FontSize="15"
-            Foreground="White" Background="Transparent"
-            Padding="15" />
-            </Border>
-        </Viewbox>
-
-
         <Viewbox  Grid.Row="1">
 
 
@@ -109,7 +100,7 @@
                 Padding="10" />
         </Border>
 
-        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False"/>
+        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" MouseDoubleClick="UpdateEvent"/>
 
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>
