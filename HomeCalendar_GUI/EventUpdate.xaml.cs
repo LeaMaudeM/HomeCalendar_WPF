@@ -59,6 +59,8 @@ namespace HomeCalendar_GUI
 
         private string _searchText;
 
+        private bool _autoClose = false;
+
         /// <summary>
         /// Gets or sets the category search text
         /// 
@@ -303,6 +305,8 @@ namespace HomeCalendar_GUI
             }
             catch { }
 
+            if (_autoClose)
+                return;
 
             if (dt_StartDate.SelectedDate.HasValue || !string.IsNullOrEmpty(txtbox_Duration.Text) || !string.IsNullOrEmpty(txtbox_Details.Text) || cmbox_catDropdown.SelectedItem != null)
             {
@@ -320,6 +324,7 @@ namespace HomeCalendar_GUI
             if(result == MessageBoxResult.Yes)
             {
                 _presenter.DeleteEvent();
+                _autoClose = true;
                 this.Close();
             }
         }
