@@ -1,11 +1,11 @@
 ﻿using Calendar;
 using Microsoft.Win32;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Data;
+using System.Windows.Controls;
 
 namespace HomeCalendar_GUI
 {
@@ -36,6 +36,7 @@ namespace HomeCalendar_GUI
             "Calendar",
             "settings.ini"
         );
+
         /// <summary>
         /// The presenter the mainwindow passes the filepath to
         /// </summary>
@@ -159,6 +160,7 @@ namespace HomeCalendar_GUI
                     SetCurrentFileHelper(saveFileDialog.FileName, false);
             }
         }
+
         /// <summary>
         /// Handles the load last file button click event
         /// loads the previously used database file if it exists
@@ -202,6 +204,7 @@ namespace HomeCalendar_GUI
                 return null;
             }
         }
+
         /// <summary>
         /// Sets the current database
         /// 
@@ -246,6 +249,7 @@ namespace HomeCalendar_GUI
             window.Owner = this;
             window.ShowDialog();
         }
+
         /// <summary>
         /// Displays an error message to the user
         /// </summary>
@@ -254,6 +258,7 @@ namespace HomeCalendar_GUI
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+
         /// <summary>
         /// Displays a success message to the user
         /// </summary>
@@ -274,50 +279,19 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void DisplayCategories(List<Category> categories)
+        public void DisplayDataGrid(List<Event> events)
         {
-            _categories = categories;
+            events_display_datagrid.ItemsSource = events;
 
-            comboBox_categories.Items.Clear();
-            foreach (Category cat in _categories)
-            {
-                comboBox_categories.Items.Add(cat);
-            }
-        }
+            DataGridTextColumn columnStartDate = new DataGridTextColumn();
+            columnStartDate.Header = "Start Date";
+            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "{dd/MM/yyyy}" };
+            events_display_datagrid.Columns.Add(columnStartDate);
 
-        private void comboBox_categories_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (comboBox_categories.SelectedItem is Category)
-            {
-                Category selectedItem = comboBox_categories.SelectedItem as Category;
-                if (selectedItem.Id == -1 && comboBox_categories.IsDropDownOpen)
-                {
-                    CategoryWindow categoryWindow = new CategoryWindow(_presenter);
-                    bool? result = categoryWindow.ShowDialog();
-
-                    if (result == false)
-                    {
-                        comboBox_categories.SelectedIndex = 0;
-                    }
-                }
-            }
-        }
-
-        private void comboBox_categories_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                if (comboBox_categories.Items.Count == 1)
-                {
-                    CategoryWindow categoryWindow = new CategoryWindow(_presenter, comboBox_categories.Text);
-                    bool? result = categoryWindow.ShowDialog();
-
-                    if (result == false)
-                    {
-                        comboBox_categories.SelectedIndex = 0;
-                    }
-                }
-            }
+            DataGridTextColumn columnStartTime = new DataGridTextColumn();
+            columnStartTime.Header = "";
+            columnStartTime.Binding = new Binding("Id");
+            events_display_datagrid.Columns.Add(columnStartTime);
         }
     }
 }

@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Media;
-using Calendar;
+﻿using Calendar;
+using System.Collections.ObjectModel;
 
 namespace HomeCalendar_GUI
 {
@@ -21,6 +15,7 @@ namespace HomeCalendar_GUI
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
             _viewHome.LoadCategories(_model.categories.List());
+            _viewHome.DisplayDataGrid(_model.events.List());
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -171,8 +166,6 @@ namespace HomeCalendar_GUI
 
         public void FilterByCategory(string categoryName)
         {
-            // Load the drop down menu.
-            // Fill it with the current categories.
             // 1. Convert categoryName to categoryID.
             // 2. Call GetCalendarItemsByCategory and pass the start and end dates entered by the user.
             // 3. Take the retrieved categories and put them in the datagrid.

@@ -94,7 +94,7 @@
                 Padding="10" />
             </Border>
 
-        <DataGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10">
+        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False">
             
         </DataGrid>
        

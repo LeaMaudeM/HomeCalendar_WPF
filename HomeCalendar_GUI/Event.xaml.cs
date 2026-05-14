@@ -1,21 +1,10 @@
 ﻿using Calendar;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace HomeCalendar_GUI
 {
@@ -246,7 +235,6 @@ namespace HomeCalendar_GUI
             _presenter.AddEvent(startDate, time, selectedCat, duration, eventDetails);
         }
 
-
         private void cmbox_catDropdown_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbox_catDropdown.SelectedItem is Category)
@@ -265,7 +253,6 @@ namespace HomeCalendar_GUI
                 }
             }
         }
-
 
         private void cmbox_catDropdown_KeyDown(object sender, KeyEventArgs e)
         {
@@ -289,7 +276,6 @@ namespace HomeCalendar_GUI
         {
             this.Close();
         }
-
 
         private void saveEventBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -321,6 +307,11 @@ namespace HomeCalendar_GUI
                     e.Cancel = true;
                 }
             }
+        }
+
+        public void DisplayDataGrid(List<Event> events)
+        {
+            // No implementation.
         }
     }
 }
