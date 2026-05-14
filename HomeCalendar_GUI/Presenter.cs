@@ -33,7 +33,7 @@ namespace HomeCalendar_GUI
                     throw new Exception("Please select a date.");
                 }
 
-                if(startTime.Split(":").Length != 2)
+                if (startTime.Split(":").Length != 2)
                 {
                     throw new Exception("Time must be provided along the following format: HH:MM");
                 }
@@ -113,7 +113,20 @@ namespace HomeCalendar_GUI
             }
         }
 
-                public void AddCategory(string description, Calendar.Category.CategoryType? type)
+        public void DeleteEvent()
+        {
+            try
+            {
+                _model.events.Delete(_eventID);
+                DisplaySuccess("Event deleted successfully.", _viewEvent);
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message, _viewEvent);
+            }
+        }
+
+        public void AddCategory(string description, Calendar.Category.CategoryType? type)
         {
             try
             {
@@ -205,7 +218,7 @@ namespace HomeCalendar_GUI
         public bool ChangesMadeOnEvent(DateTime startDateTime, double duration, string details, Category selectedCat)
         {
             Event originalEvent = _model.events.GetEventFromId(_eventID);
-            if(originalEvent.StartDateTime != startDateTime || originalEvent.DurationInMinutes != duration || originalEvent.Details != details || originalEvent.Category != selectedCat.Id)
+            if (originalEvent.StartDateTime != startDateTime || originalEvent.DurationInMinutes != duration || originalEvent.Details != details || originalEvent.Category != selectedCat.Id)
                 return true;
             return false;
         }

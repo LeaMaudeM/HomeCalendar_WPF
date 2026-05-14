@@ -319,7 +319,7 @@ namespace HomeCalendar_GUI
             MessageBoxResult result = MessageBox.Show("Are you sure you want to delete this event?", "Confirm delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if(result == MessageBoxResult.Yes)
             {
-                //_presenter.DeleteEvent(selectedEvent);
+                _presenter.DeleteEvent();
                 this.Close();
             }
         }
