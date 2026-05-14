@@ -63,11 +63,11 @@
                 <DatePicker Margin="5 0"/>
                     <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
             </Grid>
-            <CheckBox Margin="5">
+            <CheckBox x:Name="filter_by_category" Margin="5">
                 <TextBlock Text="Filter by category?"/>
             </CheckBox>
-            
-            <ComboBox Margin="5"/>
+
+            <ComboBox x:Name="comboBox_categories" Margin="5" IsEnabled="{Binding ElementName=filter_by_category, Path=IsChecked}"/>
 
             <Separator Margin="5"/>
             
@@ -109,8 +109,10 @@
                 Padding="10" />
             </Border>
 
-        <DataGrid IsReadOnly="True" x:Name="datag_Items" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" />
-
+        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False">
+            
+        </DataGrid>
+       
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>
         </Viewbox>

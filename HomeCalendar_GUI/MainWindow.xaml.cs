@@ -1,15 +1,11 @@
 ﻿using Calendar;
 using Microsoft.Win32;
 using System.IO;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
+using System.Windows.Data;
+using System.Windows.Controls;
 
 namespace HomeCalendar_GUI
 {
@@ -19,6 +15,8 @@ namespace HomeCalendar_GUI
     /// </summary>
     public partial class MainWindow : Window, BaseInterface
     {
+        private List<Category> _categories = null;
+
         /// <summary>
         /// Stores the selected folder path
         /// Used to store the starting location when choosing a database file
@@ -38,10 +36,23 @@ namespace HomeCalendar_GUI
             "Calendar",
             "settings.ini"
         );
+
         /// <summary>
         /// The presenter the mainwindow passes the filepath to
         /// </summary>
         private Presenter? _presenter;
+
+        public List<Category> Categories
+        {
+            get
+            {
+                return _categories;
+            }
+            set
+            {
+                _categories = value;
+            }
+        }
 
         /// <summary>
         /// Initializes the main window and handles startup logic
@@ -110,6 +121,18 @@ namespace HomeCalendar_GUI
                 Application.Current.Shutdown();
             }
         }
+
+        public void LoadCategories(List<Category> categories)
+        {
+            _categories = categories;
+
+            comboBox_categories.Items.Clear();
+            foreach (Category cat in _categories)
+            {
+                comboBox_categories.Items.Add(cat);
+            }
+        }
+
         /// <summary>
         /// Controls the load new file button click event
         /// Allows the user to create or select a new database file
@@ -139,6 +162,7 @@ namespace HomeCalendar_GUI
                 LoadData();
             }
         }
+
         /// <summary>
         /// Handles the load last file button click event
         /// loads the previously used database file if it exists
@@ -183,6 +207,7 @@ namespace HomeCalendar_GUI
                 return null;
             }
         }
+
         /// <summary>
         /// Sets the current database
         /// 
@@ -227,6 +252,7 @@ namespace HomeCalendar_GUI
             window.Owner = this;
             window.ShowDialog();
         }
+
         /// <summary>
         /// Displays an error message to the user
         /// </summary>
@@ -235,6 +261,7 @@ namespace HomeCalendar_GUI
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+
         /// <summary>
         /// Displays a success message to the user
         /// </summary>
@@ -253,6 +280,21 @@ namespace HomeCalendar_GUI
             {
                 mainGrid.Background = Brushes.DarkOliveGreen;
             }
+        }
+
+        public void DisplayDataGrid(List<Event> events)
+        {
+            events_display_datagrid.ItemsSource = events;
+
+            DataGridTextColumn columnStartDate = new DataGridTextColumn();
+            columnStartDate.Header = "Start Date";
+            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "{dd/MM/yyyy}" };
+            events_display_datagrid.Columns.Add(columnStartDate);
+
+            DataGridTextColumn columnStartTime = new DataGridTextColumn();
+            columnStartTime.Header = "";
+            columnStartTime.Binding = new Binding("Id");
+            events_display_datagrid.Columns.Add(columnStartTime);
         }
 
         private void updEventButton_Click(object sender, RoutedEventArgs e)
