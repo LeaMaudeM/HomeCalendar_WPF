@@ -6,13 +6,13 @@ namespace HomeCalendar_GUI
     public class Presenter
     {
         private HomeCalendar _model;
-        private BaseInterface _viewHome;
+        private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
         private EventUpdateViewInterface _viewUpdateEvent;
         private int _eventID;
 
-        public Presenter(BaseInterface window, string path, bool newFile)
+        public Presenter(HomeViewInterface window, string path, bool newFile)
         {
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;

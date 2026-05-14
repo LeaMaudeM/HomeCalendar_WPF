@@ -308,10 +308,5 @@ namespace HomeCalendar_GUI
                 }
             }
         }
-
-        public void DisplayDataGrid(List<Event> events)
-        {
-            // No implementation.
-        }
     }
 }
