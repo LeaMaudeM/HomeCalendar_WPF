@@ -309,6 +309,11 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Add(columnDuration);
         }
 
+        public void ClearDataGrid()
+        {
+            events_display_datagrid.Columns.Clear();
+        }
+
         private void updEventButton_Click(object sender, RoutedEventArgs e)
         {
             if (_presenter == null)
@@ -320,6 +325,12 @@ namespace HomeCalendar_GUI
             //window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        private void SummaryUpdated(object sender, RoutedEventArgs e)
+        {
+            if(_presenter != null)
+                _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
         }
     }
 }

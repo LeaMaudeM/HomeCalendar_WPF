@@ -141,9 +141,9 @@ namespace HomeCalendar_GUI
 
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
-                if(_viewEvent != null)
+                if (_viewEvent != null)
                     LoadCategories(_viewEvent);
-                if(_viewUpdateEvent != null)
+                if (_viewUpdateEvent != null)
                     LoadCategories(_viewUpdateEvent);
             }
             catch (Exception e)
@@ -264,6 +264,28 @@ namespace HomeCalendar_GUI
         public void FilterByCategoryAndMonth(string categoryNameAndMonth)
         {
 
+        }
+
+        public void SummaryView(bool? monthCheck, bool? catCheck)
+        {
+            if (catCheck == false && monthCheck == false)
+            {
+                _viewHome.DisplayDataGrid(_model.events.List());
+            }
+            else if (catCheck == true && monthCheck == false)
+            {
+                _viewHome.ClearDataGrid();
+            }
+            else if (catCheck == false && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
+            else if (catCheck == true && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
         }
     }
 }

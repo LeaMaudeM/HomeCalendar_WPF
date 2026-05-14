@@ -11,5 +11,7 @@ namespace HomeCalendar_GUI
     {
 
         void DisplayDataGrid(List<Event> events);
+
+        void ClearDataGrid();
     }
 }
