@@ -289,9 +289,24 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Add(columnStartDate);
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
-            columnStartTime.Header = "";
-            columnStartTime.Binding = new Binding("Id");
+            columnStartTime.Header = "Start Time";
+            columnStartTime.Binding = new Binding("StartDateTime") { StringFormat = "{HH:mm:ss}" };
             events_display_datagrid.Columns.Add(columnStartTime);
+
+            DataGridTextColumn columnCategory = new DataGridTextColumn();
+            columnCategory.Header = "Category";
+            columnCategory.Binding = new Binding("Category");
+            events_display_datagrid.Columns.Add(columnCategory);
+
+            DataGridTextColumn columnDescription = new DataGridTextColumn();
+            columnDescription.Header = "Description";
+            columnDescription.Binding = new Binding("Details");
+            events_display_datagrid.Columns.Add(columnDescription);
+
+            DataGridTextColumn columnDuration = new DataGridTextColumn();
+            columnDuration.Header = "Description";
+            columnDuration.Binding = new Binding("DurationInMinutes");
+            events_display_datagrid.Columns.Add(columnDuration);
         }
     }
 }
