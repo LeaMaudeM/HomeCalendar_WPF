@@ -46,7 +46,7 @@ namespace HomeCalendar_GUI
     /// ]]>
     /// </code>
     /// </example>
-    public partial class EventUpdateWindow : Window, EventViewInterface, INotifyPropertyChanged
+    public partial class EventUpdateWindow : Window, EventUpdateViewInterface, INotifyPropertyChanged
     {
         private List<Category> _categories = null;
 

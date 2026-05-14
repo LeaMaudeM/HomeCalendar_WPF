@@ -15,7 +15,7 @@ namespace HomeCalendar_GUI
         private BaseInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
-        private EventUpdateWindow _viewUpdateEvent;
+        private EventUpdateViewInterface _viewUpdateEvent;
         private int _eventID;
 
         public Presenter(BaseInterface window, string path, bool newFile)
@@ -147,7 +147,10 @@ namespace HomeCalendar_GUI
 
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
-                LoadCategories();
+                if(_viewEvent != null)
+                    LoadCategories(_viewEvent);
+                if(_viewUpdateEvent != null)
+                    LoadCategories(_viewUpdateEvent);
             }
             catch (Exception e)
             {
@@ -195,11 +198,11 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void LoadCategories()
+        public void LoadCategories(EventViewInterface view)
         {
             try
             {
-                _viewEvent.LoadCategories(_model.categories.List());
+                view.LoadCategories(_model.categories.List());
             }
             catch (Exception e)
             {
@@ -231,7 +234,7 @@ namespace HomeCalendar_GUI
         public void SetEventView(EventViewInterface eventView)
         {
             _viewEvent = eventView;
-            LoadCategories();
+            LoadCategories(eventView);
         }
 
         public void SetCategoryView(CategoryViewInterface categoryView)
@@ -240,10 +243,10 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
-        public void SetEventUpdateView(EventUpdateWindow updateView, int eventId)
+        public void SetEventUpdateView(EventUpdateViewInterface updateView, int eventId)
         {
             _viewUpdateEvent = updateView;
-            _viewUpdateEvent.LoadCategories(_model.categories.List());
+            LoadCategories(updateView);
             LoadEventInfo(eventId);
         }
     }
