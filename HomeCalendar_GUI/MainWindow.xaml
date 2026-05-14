@@ -109,10 +109,7 @@
                 Padding="10" />
             </Border>
 
-        <DataGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10">
-            
-        </DataGrid>
-        
+        <DataGrid IsReadOnly="True" x:Name="datag_Items" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" />
 
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>

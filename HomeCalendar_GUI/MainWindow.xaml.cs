@@ -135,6 +135,8 @@ namespace HomeCalendar_GUI
                 }
                 else
                     SetCurrentFileHelper(saveFileDialog.FileName, false);
+
+                LoadData();
             }
         }
         /// <summary>
@@ -157,6 +159,7 @@ namespace HomeCalendar_GUI
             }
 
             SetCurrentFileHelper(lastFilePath, false);
+            LoadData();
         }
 
         /// <summary>
@@ -263,6 +266,31 @@ namespace HomeCalendar_GUI
             //window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        private void LoadData()
+        {
+            datag_Items.ItemsSource = _presenter.LoadEvents();
+
+            datag_Items.Columns.Clear();
+
+            // create columns
+            var col1 = new DataGridTextColumn();
+            col1.Header = "Start date";
+            col1.Binding = new Binding("StartDateTime");
+            datag_Items.Columns.Add(col1);
+
+            var col2 = new DataGridTextColumn();
+            col2.Header = "Start Time";
+            col2.Binding = new Binding("BusyTime");
+            datag_Items.Columns.Add(col2);
+
+            // create a new style
+            Style rightAligned = new Style();
+            rightAligned.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right));
+
+            // set the population column to right aligned
+            col2.CellStyle = rightAligned;
         }
     }
 }

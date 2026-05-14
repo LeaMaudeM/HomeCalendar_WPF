@@ -249,5 +249,10 @@ namespace HomeCalendar_GUI
             LoadCategories(updateView);
             LoadEventInfo(eventId);
         }
+
+        public List<CalendarItem> LoadEvents()
+        {
+            return _model.GetCalendarItems(null, null, false, 1);
+        }
     }
 }
