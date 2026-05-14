@@ -251,5 +251,18 @@ namespace HomeCalendar_GUI
                 mainGrid.Background = Brushes.DarkOliveGreen;
             }
         }
+
+        private void updEventButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_presenter == null)
+            {
+                DisplayErrorMessage("Please load a database file first.");
+                return;
+            }
+            EventUpdateWindow window = new EventUpdateWindow(_presenter, 1);
+            //window.eventMainGrid.Background = mainGrid.Background;
+            window.Owner = this;
+            window.ShowDialog();
+        }
     }
 }
