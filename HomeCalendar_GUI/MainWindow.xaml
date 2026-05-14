@@ -52,7 +52,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <DatePicker Margin="5 0"/>
-                <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
+                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
             </Grid>
             <TextBlock Text="End Date" Margin="5 5 0 5"/>
             <Grid>
@@ -61,7 +61,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <DatePicker Margin="5 0"/>
-                <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
+                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
             </Grid>
             <CheckBox Margin="5">
                 <TextBlock Text="Filter by category?"/>
