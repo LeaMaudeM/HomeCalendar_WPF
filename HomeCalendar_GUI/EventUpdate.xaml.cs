@@ -326,7 +326,7 @@ namespace HomeCalendar_GUI
 
         private void btn_UpdateEvent_Click(object sender, RoutedEventArgs e)
         {
-            //_presenter.UpdateEvent(selectedEvent, list of changes);
+            _presenter.UpdateEvent(dt_StartDate.SelectedDate, txtbox_startTime.Text, cmbox_catDropdown.SelectedItem as Category, txtbox_Duration.Text, txtbox_Details.Text);
         }
 
         private void cancelEventBtn_Click(object sender, RoutedEventArgs e)

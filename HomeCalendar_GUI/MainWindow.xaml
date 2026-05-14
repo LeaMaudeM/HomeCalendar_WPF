@@ -38,7 +38,11 @@
             </Border>
         </Viewbox>
 
-        <StackPanel Grid.Row="1">
+
+        <Viewbox  Grid.Row="1">
+            
+            
+        <StackPanel>
             
             <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
             <TextBlock Text="Start Date" Margin="5 0 0 5"/>
@@ -75,6 +79,8 @@
                 <TextBlock Text="By category"></TextBlock>
             </CheckBox>
         </StackPanel>
+        </Viewbox>
+
 
         <Border Background="#769156"  Grid.Column="4" Margin="10" CornerRadius="10" ClipToBounds="True">
             <Button x:Name="changeTheme" Content="Change Color Scheme" Click="changeTheme_Click" BorderThickness="0"

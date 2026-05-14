@@ -65,7 +65,6 @@ namespace HomeCalendar_GUI
 
                 _model.events.Add(finalDate, category.Id, double.Parse(eventDuration), description);
                 DisplaySuccess("Event added successfully.");
-                Console.WriteLine(_model.events.List());
             }
             catch (Exception e)
             {
@@ -73,7 +72,48 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void AddCategory(string description, Calendar.Category.CategoryType? type)
+        public void UpdateEvent(DateTime? startDate, string startTime, Category category, string eventDuration, string newDetails)
+        {
+            try
+            {
+                if (startDate == null)
+                {
+                    throw new Exception("Please select a date.");
+                }
+
+                if (startTime.Split(":").Length != 2)
+                {
+                    throw new Exception("Time must be provided along the following format: HH:MM");
+                }
+                else
+                {
+                    if (int.Parse(startTime.Split(":")[0]) <= 0 || int.Parse(startTime.Split(":")[0]) > 24)
+                    {
+                        throw new Exception("Hours must be between 1 and 24.");
+                    }
+                    if (int.Parse(startTime.Split(":")[1]) < 0 || int.Parse(startTime.Split(":")[1]) > 59)
+                    {
+                        throw new Exception("Minutes must be between 0 and 59.");
+                    }
+                }
+
+                if (double.Parse(eventDuration) < 0)
+                {
+                    throw new Exception("Duration must be a valid number.");
+                }
+
+                DateTime finalDate = new DateTime(startDate.Value.Year, startDate.Value.Month, startDate.Value.Day, int.Parse(startTime.Split(":")[0]), int.Parse(startTime.Split(":")[1]), 0);
+
+                _model.events.UpdateProperties(_eventID, finalDate, category.Id, double.Parse(eventDuration), newDetails);
+                DisplaySuccess("Event added successfully.");
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message, _viewUpdateEvent);
+            }
+        }
+
+                public void AddCategory(string description, Calendar.Category.CategoryType? type)
         {
             try
             {
