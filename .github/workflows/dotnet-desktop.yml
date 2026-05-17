@@ -1,0 +1,61 @@
+name: Build, Test, and Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  Solution_Name: HomeCalendar_GUI.sln
+  Test_Project_Path: HomeCalendar_WPF_Tests/HomeCalendar_WPF_Tests.csproj
+  Wap_Project_Directory: HomeCalendar.Installer
+  Wap_Project_Path: HomeCalendar.Installer/HomeCalendar.Installer.wapproj
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    strategy:
+      matrix:
+        configuration: [Release]
+        targetPlatform: [x86, x64]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET Core
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Execute unit tests
+        run: dotnet test $env:Test_Project_Path --configuration ${{ matrix.configuration }}
+
+      - name: Restore the application
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
+
+      - name: Build solution
+        run: msbuild $env:Solution_Name /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }}
+
+      - name: Decode the pfx
+        run: |
+          $pfx_cert_byte = [System.Convert]::FromBase64String("${{ secrets.Base64_Encoded_Pfx }}")
+          $certificatePath = Join-Path -Path $env:Wap_Project_Directory -ChildPath GitHubActionsWorkflow.pfx
+          [IO.File]::WriteAllBytes("$certificatePath", $pfx_cert_byte)
+
+      - name: Build the Windows Application Packaging Project
+        run: msbuild $env:Solution_Name /p:Platform=${{ matrix.targetPlatform }} /p:Configuration=${{ matrix.configuration }} /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Never /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
+
+      - name: Remove the pfx
+        run: Remove-Item -path $env:Wap_Project_Directory\GitHubActionsWorkflow.pfx
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MSIX Package - ${{ matrix.targetPlatform }}
+          path: ${{ env.Wap_Project_Directory }}\AppPackages
