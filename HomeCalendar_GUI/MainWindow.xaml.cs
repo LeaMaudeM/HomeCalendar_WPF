@@ -13,7 +13,7 @@ namespace HomeCalendar_GUI
     /// Main window for the HomeCalendar app.
     /// Controls choosing, loading, remembering and, showing the chosen database file.
     /// </summary>
-    public partial class MainWindow : Window, BaseInterface
+    public partial class MainWindow : Window, HomeViewInterface
     {
         private List<Category> _categories = null;
 
@@ -270,10 +270,11 @@ namespace HomeCalendar_GUI
 
         private void changeTheme_Click(object sender, RoutedEventArgs e)
         {
-            if(mainGrid.Background == Brushes.DarkOliveGreen)
+            if (mainGrid.Background == Brushes.DarkOliveGreen)
             {
                 mainGrid.Background = Brushes.Honeydew;
-            } else
+            }
+            else
             {
                 mainGrid.Background = Brushes.DarkOliveGreen;
             }
@@ -281,8 +282,7 @@ namespace HomeCalendar_GUI
 
         public void DisplayDataGrid(List<Event> events, List<Category> categories)
         {
-            events_display_datagrid.ItemsSource = null;
-            events_display_datagrid.Columns.Clear();
+            ClearDataGrid();
 
             // Get the name of the category instead of displaying the id.
             var display = events.Select(e => new
@@ -295,7 +295,7 @@ namespace HomeCalendar_GUI
 
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
-            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "{dd/MM/yyyy}" };
+            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "dd/MM/yyyy" };
             events_display_datagrid.Columns.Add(columnStartDate);
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
@@ -319,6 +319,12 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Add(columnDuration);
 
             events_display_datagrid.ItemsSource = display;
+        }
+
+        public void ClearDataGrid()
+        {
+            events_display_datagrid.ItemsSource = null;
+            events_display_datagrid.Columns.Clear();
         }
     }
 }

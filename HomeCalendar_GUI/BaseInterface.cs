@@ -31,7 +31,5 @@ namespace HomeCalendar_GUI
         /// </summary>
         /// <param name="types">List of categories to populate</param>
         void LoadCategories(List<Category> categories);
-
-        void DisplayDataGrid(List<Event> events);
     }
 }
