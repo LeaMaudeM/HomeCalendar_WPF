@@ -30,55 +30,46 @@
         </Viewbox>
 
 
-        <Viewbox Grid.Row="2" Grid.Column="1">
-            <Border Background="#769156"  Margin="6" CornerRadius="10" ClipToBounds="True">
-                <Button x:Name="updEventButton" Content="update Event" Click="updEventButton_Click" BorderThickness="0" FontSize="15"
-            Foreground="White" Background="Transparent"
-            Padding="15" />
-            </Border>
-        </Viewbox>
-
-
         <Viewbox  Grid.Row="1">
-            
-            
-        <StackPanel>
-            
-            <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-            <TextBlock Text="Start Date" Margin="5 0 0 5"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <DatePicker Margin="5 0"/>
-                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
-            </Grid>
-            <TextBlock Text="End Date" Margin="5 5 0 5"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <DatePicker Margin="5 0"/>
-                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
-            </Grid>
-            <CheckBox Margin="5">
-                <TextBlock Text="Filter by category?"/>
-            </CheckBox>
-            
-            <ComboBox Margin="5"/>
 
-            <Separator Margin="5"/>
-            
-            <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-            <CheckBox Margin="5">
-                <TextBlock Text="By month"></TextBlock>
-            </CheckBox>
-            <CheckBox Margin="5">
-                <TextBlock Text="By category"></TextBlock>
-            </CheckBox>
-        </StackPanel>
+
+            <StackPanel>
+
+                <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+                <TextBlock Text="Start Date" Margin="5 0 0 5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Margin="5 0"/>
+                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
+                </Grid>
+                <TextBlock Text="End Date" Margin="5 5 0 5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Margin="5 0"/>
+                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
+                </Grid>
+                <CheckBox x:Name="filter_by_category" Margin="5">
+                    <TextBlock Text="Filter by category?"/>
+                </CheckBox>
+
+                <ComboBox x:Name="comboBox_categories" Margin="5" IsEnabled="{Binding ElementName=filter_by_category, Path=IsChecked}"/>
+
+                <Separator Margin="5"/>
+
+                <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+                <CheckBox Margin="5" x:Name="chkbox_Month" Click="SummaryUpdated">
+                    <TextBlock Text="By month"></TextBlock>
+                </CheckBox>
+                <CheckBox Margin="5" x:Name="chkbox_Cat" Click="SummaryUpdated">
+                    <TextBlock Text="By category"></TextBlock>
+                </CheckBox>
+            </StackPanel>
         </Viewbox>
 
 
@@ -90,29 +81,26 @@
 
 
 
-            <Border Background="LightSlateGray" Margin="10"  CornerRadius="10" ClipToBounds="True" Grid.Column="2">
-                <Button x:Name="loadNewFileButton" 
+        <Border Background="LightSlateGray" Margin="10"  CornerRadius="10" ClipToBounds="True" Grid.Column="2">
+            <Button x:Name="loadNewFileButton" 
     Content="Load New File" 
     Click="loadNewFileButton_Click"
     Background="Transparent" 
     BorderThickness="0"
     Foreground="White"
     Padding="10"/>
-            </Border>
-            <Border Background="LightSlateGray" Margin="10" CornerRadius="10" ClipToBounds="True" Grid.Column="3">
-                <Button x:Name="loadLastFileButton" 
+        </Border>
+        <Border Background="LightSlateGray" Margin="10" CornerRadius="10" ClipToBounds="True" Grid.Column="3">
+            <Button x:Name="loadLastFileButton" 
                 Content="Load Last File" 
                 Click="loadLastFileButton_Click" 
                 Background="Transparent" 
                 BorderThickness="0"
                 Foreground="White"
                 Padding="10" />
-            </Border>
+        </Border>
 
-        <DataGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10">
-            
-        </DataGrid>
-        
+        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" MouseDoubleClick="UpdateEvent"/>
 
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>

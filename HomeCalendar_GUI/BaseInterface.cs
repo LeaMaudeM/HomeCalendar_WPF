@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,5 +25,11 @@ namespace HomeCalendar_GUI
         /// </summary>
         /// <param name="message">The success message to display</param>
         void DisplaySuccessMessage(string message);
+
+        /// <summary>
+        /// Loads and the categories in the view
+        /// </summary>
+        /// <param name="types">List of categories to populate</param>
+        void LoadCategories(List<Category> categories);
     }
 }

@@ -1,27 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Media;
-using Calendar;
+﻿using Calendar;
+using System.Collections.ObjectModel;
 
 namespace HomeCalendar_GUI
 {
     public class Presenter
     {
         private HomeCalendar _model;
-        private BaseInterface _viewHome;
+        private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
         private EventUpdateViewInterface _viewUpdateEvent;
         private int _eventID;
 
-        public Presenter(BaseInterface window, string path, bool newFile)
+        public Presenter(HomeViewInterface window, string path, bool newFile)
         {
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
+            _viewHome.LoadCategories(_model.categories.List());
+            _viewHome.DisplayDataGrid(_model.events.List());
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -143,13 +139,11 @@ namespace HomeCalendar_GUI
                 if (_model.categories.List().Any(c => c.Description.Equals(description, StringComparison.OrdinalIgnoreCase)))
                     throw new Exception("A category with this description already exists. Please choose a different description.");
 
-
-
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
-                if(_viewEvent != null)
+                if (_viewEvent != null)
                     LoadCategories(_viewEvent);
-                if(_viewUpdateEvent != null)
+                if (_viewUpdateEvent != null)
                     LoadCategories(_viewUpdateEvent);
             }
             catch (Exception e)
@@ -248,6 +242,50 @@ namespace HomeCalendar_GUI
             _viewUpdateEvent = updateView;
             LoadCategories(updateView);
             LoadEventInfo(eventId);
+        }
+
+        public List<CalendarItem> LoadEvents()
+        {
+            return _model.GetCalendarItems(null, null, false, 1);
+        }
+
+        public void FilterByCategory(string categoryName)
+        {
+            // 1. Convert categoryName to categoryID.
+            // 2. Call GetCalendarItemsByCategory and pass the start and end dates entered by the user.
+            // 3. Take the retrieved categories and put them in the datagrid.
+        }
+
+        public void FilterByMonth(string monthName)
+        {
+
+        }
+
+        public void FilterByCategoryAndMonth(string categoryNameAndMonth)
+        {
+
+        }
+
+        public void SummaryView(bool? monthCheck, bool? catCheck)
+        {
+            if (catCheck == false && monthCheck == false)
+            {
+                _viewHome.DisplayDataGrid(_model.events.List());
+            }
+            else if (catCheck == true && monthCheck == false)
+            {
+                _viewHome.ClearDataGrid();
+            }
+            else if (catCheck == false && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
+            else if (catCheck == true && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
         }
     }
 }
