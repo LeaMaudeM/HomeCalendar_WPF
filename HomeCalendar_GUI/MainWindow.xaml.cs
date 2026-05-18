@@ -5,7 +5,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Data;
-using System.Windows.Controls;
 
 namespace HomeCalendar_GUI
 {
@@ -280,6 +279,14 @@ namespace HomeCalendar_GUI
             }
         }
 
+        private void comboBox_categories_SelectionChanged(Object sender, SelectionChangedEventArgs e)
+        {
+            if(comboBox_categories.SelectedItem != null)
+            {
+                _presenter.FilterByCategory(comboBox_categories.SelectedItem as Category);
+            }
+        }
+
         public void DisplayDataGrid(List<Event> events, List<Category> categories)
         {
             ClearDataGrid();
@@ -315,7 +322,7 @@ namespace HomeCalendar_GUI
 
             DataGridTextColumn columnDuration = new DataGridTextColumn();
             columnDuration.Header = "Duration";
-            columnDuration.Binding = new Binding("DurationInMinutes");
+            columnDuration.Binding = new Binding("DurationInMinutes") {  StringFormat = "0.00" };
             events_display_datagrid.Columns.Add(columnDuration);
 
             events_display_datagrid.ItemsSource = display;
@@ -325,6 +332,12 @@ namespace HomeCalendar_GUI
         {
             events_display_datagrid.ItemsSource = null;
             events_display_datagrid.Columns.Clear();
+        }
+
+        private void filter_by_category_Unchecked(object sender, RoutedEventArgs e)
+        {
+            _presenter.CancelFilter();
+            comboBox_categories.SelectedItem = null;
         }
     }
 }

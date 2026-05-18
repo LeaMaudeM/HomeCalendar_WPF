@@ -164,11 +164,23 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
-        public void FilterByCategory(string categoryName)
+        public void CancelFilter()
         {
-            // 1. Convert categoryName to categoryID.
-            // 2. Call GetCalendarItemsByCategory and pass the start and end dates entered by the user.
-            // 3. Take the retrieved categories and put them in the datagrid.
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
+        }
+
+        public void FilterByCategory(Category category)
+        {
+            List<Event> filteredEvents = new List<Event>();
+            foreach(Event e in _model.events.List())
+            {
+                if (e.Category == category.Id)
+                {
+                    filteredEvents.Add(e);
+                }
+            }
+
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
         }
 
         public void FilterByMonth(string monthName)
@@ -199,7 +211,6 @@ namespace HomeCalendar_GUI
             else if (catCheck == true && monthCheck == true)
             {
                 _viewHome.ClearDataGrid();
-
             }
         }
     }

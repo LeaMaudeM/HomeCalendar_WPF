@@ -30,7 +30,7 @@
         </Viewbox>
 
         <StackPanel Grid.Row="1">
-            
+
             <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
             <TextBlock Text="End Date" Margin="5 0 0 5"/>
             <Grid>
@@ -50,14 +50,13 @@
                 <DatePicker Margin="5 0"/>
                 <TextBox Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center"/>
             </Grid>
-            <CheckBox x:Name="filter_by_category" Margin="5">
+            <CheckBox x:Name="filter_by_category" Margin="5" Unchecked="filter_by_category_Unchecked">
                 <TextBlock Text="Filter by category?"/>
             </CheckBox>
 
-            <ComboBox x:Name="comboBox_categories" Margin="5" IsEnabled="{Binding ElementName=filter_by_category, Path=IsChecked}"/>
-
             <Separator Margin="5"/>
-            
+            <ComboBox x:Name="comboBox_categories" IsEnabled="{Binding IsChecked, ElementName=filter_by_category}" SelectionChanged="comboBox_categories_SelectionChanged"/>
+
             <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
             <CheckBox Margin="5">
                 <TextBlock Text="By month"></TextBlock>
@@ -75,29 +74,29 @@
 
 
 
-            <Border Background="LightSlateGray" Margin="10"  CornerRadius="10" ClipToBounds="True" Grid.Column="2">
-                <Button x:Name="loadNewFileButton" 
+        <Border Background="LightSlateGray" Margin="10"  CornerRadius="10" ClipToBounds="True" Grid.Column="2">
+            <Button x:Name="loadNewFileButton" 
     Content="Load New File" 
     Click="loadNewFileButton_Click"
     Background="Transparent" 
     BorderThickness="0"
     Foreground="White"
     Padding="10"/>
-            </Border>
-            <Border Background="LightSlateGray" Margin="10" CornerRadius="10" ClipToBounds="True" Grid.Column="3">
-                <Button x:Name="loadLastFileButton" 
+        </Border>
+        <Border Background="LightSlateGray" Margin="10" CornerRadius="10" ClipToBounds="True" Grid.Column="3">
+            <Button x:Name="loadLastFileButton" 
                 Content="Load Last File" 
                 Click="loadLastFileButton_Click" 
                 Background="Transparent" 
                 BorderThickness="0"
                 Foreground="White"
                 Padding="10" />
-            </Border>
+        </Border>
 
         <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False">
-            
+
         </DataGrid>
-       
+
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>
         </Viewbox>
