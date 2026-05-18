@@ -279,9 +279,19 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void DisplayDataGrid(List<Event> events)
+        public void DisplayDataGrid(List<Event> events, List<Category> categories)
         {
-            events_display_datagrid.ItemsSource = events;
+            events_display_datagrid.ItemsSource = null;
+            events_display_datagrid.Columns.Clear();
+
+            // Get the name of the category instead of displaying the id.
+            var display = events.Select(e => new
+            {
+                e.StartDateTime,
+                CategoryName = categories.First(c => c.Id == e.Category)?.Description,
+                e.Details,
+                e.DurationInMinutes
+            }).ToList();
 
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
@@ -290,12 +300,12 @@ namespace HomeCalendar_GUI
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
             columnStartTime.Header = "Start Time";
-            columnStartTime.Binding = new Binding("StartDateTime") { StringFormat = "{HH:mm:ss}" };
+            columnStartTime.Binding = new Binding("StartDateTime") { StringFormat = "HH:mm:ss" };
             events_display_datagrid.Columns.Add(columnStartTime);
 
             DataGridTextColumn columnCategory = new DataGridTextColumn();
             columnCategory.Header = "Category";
-            columnCategory.Binding = new Binding("Category");
+            columnCategory.Binding = new Binding("CategoryName");
             events_display_datagrid.Columns.Add(columnCategory);
 
             DataGridTextColumn columnDescription = new DataGridTextColumn();
@@ -304,9 +314,11 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Add(columnDescription);
 
             DataGridTextColumn columnDuration = new DataGridTextColumn();
-            columnDuration.Header = "Description";
+            columnDuration.Header = "Duration";
             columnDuration.Binding = new Binding("DurationInMinutes");
             events_display_datagrid.Columns.Add(columnDuration);
+
+            events_display_datagrid.ItemsSource = display;
         }
     }
 }

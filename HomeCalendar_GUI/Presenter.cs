@@ -15,7 +15,7 @@ namespace HomeCalendar_GUI
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
             _viewHome.LoadCategories(_model.categories.List());
-            _viewHome.DisplayDataGrid(_model.events.List());
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -179,6 +179,28 @@ namespace HomeCalendar_GUI
         public void FilterByCategoryAndMonth(string categoryNameAndMonth)
         {
 
+        }
+
+        public void SummaryView(bool? monthCheck, bool? catCheck)
+        {
+            if (catCheck == false && monthCheck == false)
+            {
+                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
+            }
+            else if (catCheck == true && monthCheck == false)
+            {
+                _viewHome.ClearDataGrid();
+            }
+            else if (catCheck == false && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
+            else if (catCheck == true && monthCheck == true)
+            {
+                _viewHome.ClearDataGrid();
+
+            }
         }
     }
 }
