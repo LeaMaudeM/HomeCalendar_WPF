@@ -5,7 +5,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Data;
-using System.Windows.Controls;
 
 namespace HomeCalendar_GUI
 {
@@ -270,32 +269,42 @@ namespace HomeCalendar_GUI
 
         private void changeTheme_Click(object sender, RoutedEventArgs e)
         {
-            if(mainGrid.Background == Brushes.DarkOliveGreen)
+            if (mainGrid.Background == Brushes.DarkOliveGreen)
             {
                 mainGrid.Background = Brushes.Honeydew;
-            } else
+            }
+            else
             {
                 mainGrid.Background = Brushes.DarkOliveGreen;
             }
         }
 
-        public void DisplayDataGrid(List<Event> events)
+        public void DisplayDataGrid(List<Event> events, List<Category> categories)
         {
-            events_display_datagrid.ItemsSource = events;
+            ClearDataGrid();
+
+            // Get the name of the category instead of displaying the id.
+            var display = events.Select(e => new
+            {
+                e.StartDateTime,
+                CategoryName = categories.First(c => c.Id == e.Category)?.Description,
+                e.Details,
+                e.DurationInMinutes
+            }).ToList();
 
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
-            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "yyyy-MM-dd" };
+            columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "dd/MM/yyyy" };
             events_display_datagrid.Columns.Add(columnStartDate);
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
             columnStartTime.Header = "Start Time";
-            columnStartTime.Binding = new Binding("StartDateTime") { StringFormat = "{HH:mm:ss}" };
+            columnStartTime.Binding = new Binding("StartDateTime") { StringFormat = "HH:mm:ss" };
             events_display_datagrid.Columns.Add(columnStartTime);
 
             DataGridTextColumn columnCategory = new DataGridTextColumn();
             columnCategory.Header = "Category";
-            columnCategory.Binding = new Binding("Category");
+            columnCategory.Binding = new Binding("CategoryName");
             events_display_datagrid.Columns.Add(columnCategory);
 
             DataGridTextColumn columnDescription = new DataGridTextColumn();
@@ -304,9 +313,62 @@ namespace HomeCalendar_GUI
             events_display_datagrid.Columns.Add(columnDescription);
 
             DataGridTextColumn columnDuration = new DataGridTextColumn();
-            columnDuration.Header = "Description";
-            columnDuration.Binding = new Binding("DurationInMinutes");
+            columnDuration.Header = "Duration";
+            columnDuration.Binding = new Binding("DurationInMinutes") {  StringFormat = "0.00" };
             events_display_datagrid.Columns.Add(columnDuration);
+
+            events_display_datagrid.ItemsSource = display;
+        }
+
+        public void ClearDataGrid()
+        {
+            events_display_datagrid.ItemsSource = null;
+            events_display_datagrid.Columns.Clear();
+        }
+        private void comboBox_categories_SelectionChanged(Object sender, SelectionChangedEventArgs e)
+        {
+            if (comboBox_categories.SelectedItem != null)
+            {
+                _presenter.FilterByCategory(comboBox_categories.SelectedItem as Category);
+            }
+        }
+
+        private void filter_by_category_Unchecked(object sender, RoutedEventArgs e)
+        {
+            comboBox_categories.SelectedItem = null;
+
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+            else
+            {
+                _presenter.CancelFilterByCategory();
+            }
+        }
+
+        private void DatePicker_SelectedDateChanged_Start(object sender, SelectionChangedEventArgs e)
+        {
+            if(datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+        }
+
+        private void DatePicker_SelectedDateChanged_End(object sender, SelectionChangedEventArgs e)
+        {
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+        }
+
+        private void textBox_Time_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
         }
 
         public void ClearDataGrid()

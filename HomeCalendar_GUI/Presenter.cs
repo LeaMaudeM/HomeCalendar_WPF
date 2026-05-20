@@ -17,7 +17,7 @@ namespace HomeCalendar_GUI
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
             _viewHome.LoadCategories(_model.categories.List());
-            _viewHome.DisplayDataGrid(_model.events.List());
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -237,28 +237,39 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
-        public void SetEventUpdateView(EventUpdateViewInterface updateView, int eventId)
+        public void CancelFilterByCategory()
         {
-            _viewUpdateEvent = updateView;
-            LoadCategories(updateView);
-            LoadEventInfo(eventId);
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
         }
 
-        public List<CalendarItem> LoadEvents()
+        public void FilterByCategory(Category category)
         {
-            return _model.GetCalendarItems(null, null, false, 1);
+            List<Event> filteredEvents = new List<Event>();
+            foreach(Event e in _model.events.List())
+            {
+                if (e.Category == category.Id)
+                {
+                    filteredEvents.Add(e);
+                }
+            }
+
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
         }
 
-        public void FilterByCategory(string categoryName)
+        public void FilterByDate(DateTime start, DateTime end)
         {
-            // 1. Convert categoryName to categoryID.
-            // 2. Call GetCalendarItemsByCategory and pass the start and end dates entered by the user.
-            // 3. Take the retrieved categories and put them in the datagrid.
-        }
+            DateTime endOfDay = end.Date.AddDays(1).AddTicks(-1);
+            List<Event> filteredEvents = new List<Event>();
 
-        public void FilterByMonth(string monthName)
-        {
+            foreach(Event e in _model.events.List())
+            {
+                if (e.StartDateTime >= start && e.StartDateTime <= endOfDay)
+                {
+                    filteredEvents.Add(e);
+                }
+            }
 
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
         }
 
         public void FilterByCategoryAndMonth(string categoryNameAndMonth)
@@ -270,7 +281,7 @@ namespace HomeCalendar_GUI
         {
             if (catCheck == false && monthCheck == false)
             {
-                _viewHome.DisplayDataGrid(_model.events.List());
+                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
             }
             else if (catCheck == true && monthCheck == false)
             {
@@ -284,7 +295,6 @@ namespace HomeCalendar_GUI
             else if (catCheck == true && monthCheck == true)
             {
                 _viewHome.ClearDataGrid();
-
             }
         }
     }

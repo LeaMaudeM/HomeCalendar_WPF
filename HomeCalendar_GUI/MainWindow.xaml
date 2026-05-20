@@ -29,49 +29,42 @@
             </Border>
         </Viewbox>
 
+        <StackPanel Grid.Row="1">
 
-        <Viewbox  Grid.Row="1">
+            <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+            <TextBlock Text="End Date" Margin="5 0 0 5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker x:Name="datePicker_start" Margin="5 0" SelectedDateChanged="DatePicker_SelectedDateChanged_Start"/>
+                <TextBox x:Name="textBox_startTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="textBox_Time_LostFocus"/>
+            </Grid>
+            <TextBlock Text="End Date" Margin="5 5 0 5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker x:Name="datePicker_end" Margin="5 0" SelectedDateChanged="DatePicker_SelectedDateChanged_End"/>
+                <TextBox x:Name="textBox_endTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="textBox_Time_LostFocus"/>
+            </Grid>
+            <CheckBox x:Name="filter_by_category" Margin="5" Unchecked="filter_by_category_Unchecked">
+                <TextBlock Text="Filter by category?"/>
+            </CheckBox>
 
+            <Separator Margin="5"/>
+            <ComboBox x:Name="comboBox_categories" IsEnabled="{Binding IsChecked, ElementName=filter_by_category}" SelectionChanged="comboBox_categories_SelectionChanged"/>
 
-            <StackPanel>
-
-                <TextBlock Text="Filtering options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-                <TextBlock Text="Start Date" Margin="5 0 0 5"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <DatePicker Margin="5 0"/>
-                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
-                </Grid>
-                <TextBlock Text="End Date" Margin="5 5 0 5"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <DatePicker Margin="5 0"/>
-                    <TextBox Margin="5 0" Grid.Column="1" Text="12:00" MinWidth="50" MaxWidth="50" HorizontalAlignment="Center"/>
-                </Grid>
-                <CheckBox x:Name="filter_by_category" Margin="5">
-                    <TextBlock Text="Filter by category?"/>
-                </CheckBox>
-
-                <ComboBox x:Name="comboBox_categories" Margin="5" IsEnabled="{Binding ElementName=filter_by_category, Path=IsChecked}"/>
-
-                <Separator Margin="5"/>
-
-                <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-                <CheckBox Margin="5" x:Name="chkbox_Month" Click="SummaryUpdated">
-                    <TextBlock Text="By month"></TextBlock>
-                </CheckBox>
-                <CheckBox Margin="5" x:Name="chkbox_Cat" Click="SummaryUpdated">
-                    <TextBlock Text="By category"></TextBlock>
-                </CheckBox>
-            </StackPanel>
-        </Viewbox>
-
+            <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
+            <CheckBox Margin="5" x:Name="chkbox_Month" Click="SummaryUpdated">
+    <TextBlock Text="By month"></TextBlock>
+</CheckBox>
+<CheckBox Margin="5" x:Name="chkbox_Cat" Click="SummaryUpdated">
+    <TextBlock Text="By category"></TextBlock>
+</CheckBox>
+        </StackPanel>
 
         <Border Background="#769156"  Grid.Column="4" Margin="10" CornerRadius="10" ClipToBounds="True">
             <Button x:Name="changeTheme" Content="Change Color Scheme" Click="changeTheme_Click" BorderThickness="0"
