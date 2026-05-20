@@ -279,14 +279,6 @@ namespace HomeCalendar_GUI
             }
         }
 
-        private void comboBox_categories_SelectionChanged(Object sender, SelectionChangedEventArgs e)
-        {
-            if(comboBox_categories.SelectedItem != null)
-            {
-                _presenter.FilterByCategory(comboBox_categories.SelectedItem as Category);
-            }
-        }
-
         public void DisplayDataGrid(List<Event> events, List<Category> categories)
         {
             ClearDataGrid();
@@ -333,11 +325,50 @@ namespace HomeCalendar_GUI
             events_display_datagrid.ItemsSource = null;
             events_display_datagrid.Columns.Clear();
         }
+        private void comboBox_categories_SelectionChanged(Object sender, SelectionChangedEventArgs e)
+        {
+            if (comboBox_categories.SelectedItem != null)
+            {
+                _presenter.FilterByCategory(comboBox_categories.SelectedItem as Category);
+            }
+        }
 
         private void filter_by_category_Unchecked(object sender, RoutedEventArgs e)
         {
-            _presenter.CancelFilter();
             comboBox_categories.SelectedItem = null;
+
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+            else
+            {
+                _presenter.CancelFilterByCategory();
+            }
+        }
+
+        private void DatePicker_SelectedDateChanged_Start(object sender, SelectionChangedEventArgs e)
+        {
+            if(datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+        }
+
+        private void DatePicker_SelectedDateChanged_End(object sender, SelectionChangedEventArgs e)
+        {
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
+        }
+
+        private void textBox_Time_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            {
+                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+            }
         }
     }
 }

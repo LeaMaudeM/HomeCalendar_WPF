@@ -164,7 +164,7 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
-        public void CancelFilter()
+        public void CancelFilterByCategory()
         {
             _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
         }
@@ -183,9 +183,20 @@ namespace HomeCalendar_GUI
             _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
         }
 
-        public void FilterByMonth(string monthName)
+        public void FilterByDate(DateTime start, DateTime end)
         {
+            DateTime endOfDay = end.Date.AddDays(1).AddTicks(-1);
+            List<Event> filteredEvents = new List<Event>();
 
+            foreach(Event e in _model.events.List())
+            {
+                if (e.StartDateTime >= start && e.StartDateTime <= endOfDay)
+                {
+                    filteredEvents.Add(e);
+                }
+            }
+
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
         }
 
         public void FilterByCategoryAndMonth(string categoryNameAndMonth)
