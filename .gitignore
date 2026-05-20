@@ -429,3 +429,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+HomeCalendar.Installer_TemporaryKey.pfx
+SigningCertificate_Encoded.txt

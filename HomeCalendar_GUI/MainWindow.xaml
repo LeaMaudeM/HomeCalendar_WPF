@@ -58,12 +58,12 @@
             <ComboBox x:Name="comboBox_categories" IsEnabled="{Binding IsChecked, ElementName=filter_by_category}" SelectionChanged="comboBox_categories_SelectionChanged"/>
 
             <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-            <CheckBox Margin="5">
-                <TextBlock Text="By month"></TextBlock>
-            </CheckBox>
-            <CheckBox Margin="5">
-                <TextBlock Text="By month"></TextBlock>
-            </CheckBox>
+            <CheckBox Margin="5" x:Name="chkbox_Month" Click="SummaryUpdated">
+    <TextBlock Text="By month"></TextBlock>
+</CheckBox>
+<CheckBox Margin="5" x:Name="chkbox_Cat" Click="SummaryUpdated">
+    <TextBlock Text="By category"></TextBlock>
+</CheckBox>
         </StackPanel>
 
         <Border Background="#769156"  Grid.Column="4" Margin="10" CornerRadius="10" ClipToBounds="True">
@@ -93,9 +93,7 @@
                 Padding="10" />
         </Border>
 
-        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False">
-
-        </DataGrid>
+        <DataGrid Name="events_display_datagrid" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10" AutoGenerateColumns="False" IsReadOnly="True" MouseDoubleClick="UpdateEvent"/>
 
         <Viewbox>
             <TextBlock Text="Current Filename: " Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Margin="20"/>

@@ -9,6 +9,8 @@ namespace HomeCalendar_GUI
         private HomeViewInterface _viewHome;
         private EventViewInterface _viewEvent;
         private CategoryViewInterface _viewCategory;
+        private EventUpdateViewInterface _viewUpdateEvent;
+        private int _eventID;
 
         public Presenter(HomeViewInterface window, string path, bool newFile)
         {
@@ -27,7 +29,7 @@ namespace HomeCalendar_GUI
                     throw new Exception("Please select a date.");
                 }
 
-                if(startTime.Split(":").Length != 2)
+                if (startTime.Split(":").Length != 2)
                 {
                     throw new Exception("Time must be provided along the following format: HH:MM");
                 }
@@ -59,7 +61,60 @@ namespace HomeCalendar_GUI
 
                 _model.events.Add(finalDate, category.Id, double.Parse(eventDuration), description);
                 DisplaySuccess("Event added successfully.");
-                Console.WriteLine(_model.events.List());
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message, _viewEvent);
+            }
+        }
+
+        public void UpdateEvent(DateTime? startDate, string startTime, Category category, string eventDuration, string newDetails)
+        {
+            try
+            {
+                if (startDate == null)
+                {
+                    throw new Exception("Please select a date.");
+                }
+
+                if (startTime.Split(":").Length != 2)
+                {
+                    throw new Exception("Time must be provided along the following format: HH:MM");
+                }
+                else
+                {
+                    if (int.Parse(startTime.Split(":")[0]) <= 0 || int.Parse(startTime.Split(":")[0]) > 24)
+                    {
+                        throw new Exception("Hours must be between 1 and 24.");
+                    }
+                    if (int.Parse(startTime.Split(":")[1]) < 0 || int.Parse(startTime.Split(":")[1]) > 59)
+                    {
+                        throw new Exception("Minutes must be between 0 and 59.");
+                    }
+                }
+
+                if (double.Parse(eventDuration) < 0)
+                {
+                    throw new Exception("Duration must be a valid number.");
+                }
+
+                DateTime finalDate = new DateTime(startDate.Value.Year, startDate.Value.Month, startDate.Value.Day, int.Parse(startTime.Split(":")[0]), int.Parse(startTime.Split(":")[1]), 0);
+
+                _model.events.UpdateProperties(_eventID, finalDate, category.Id, double.Parse(eventDuration), newDetails);
+                DisplaySuccess("Event added successfully.");
+            }
+            catch (Exception e)
+            {
+                DisplayError(e.Message, _viewUpdateEvent);
+            }
+        }
+
+        public void DeleteEvent()
+        {
+            try
+            {
+                _model.events.Delete(_eventID);
+                DisplaySuccess("Event deleted successfully.", _viewEvent);
             }
             catch (Exception e)
             {
@@ -86,7 +141,10 @@ namespace HomeCalendar_GUI
 
                 _model.categories.Add(description, type.Value - 1);
                 DisplaySuccess("Category added successfully.", _viewCategory);
-                LoadCategories();
+                if (_viewEvent != null)
+                    LoadCategories(_viewEvent);
+                if (_viewUpdateEvent != null)
+                    LoadCategories(_viewUpdateEvent);
             }
             catch (Exception e)
             {
@@ -134,17 +192,32 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void LoadCategories()
+        public void LoadCategories(EventViewInterface view)
         {
             try
             {
-                _viewEvent.LoadCategories(_model.categories.List());
-                _viewHome.LoadCategories(_model.categories.List());
+                view.LoadCategories(_model.categories.List());
             }
             catch (Exception e)
             {
                 throw new Exception("Error occured when loading data: \n" + e.Message);
             }
+        }
+
+        public void LoadEventInfo(int eventId)
+        {
+            Event eventToLoad = _model.events.GetEventFromId(eventId);
+            Category eventCat = _model.categories.GetCategoryFromId(eventToLoad.Category);
+            _viewUpdateEvent.LoadInfo(eventToLoad.StartDateTime, eventToLoad.DurationInMinutes, eventToLoad.Details, eventCat);
+            _eventID = eventId;
+        }
+
+        public bool ChangesMadeOnEvent(DateTime startDateTime, double duration, string details, Category selectedCat)
+        {
+            Event originalEvent = _model.events.GetEventFromId(_eventID);
+            if (originalEvent.StartDateTime != startDateTime || originalEvent.DurationInMinutes != duration || originalEvent.Details != details || originalEvent.Category != selectedCat.Id)
+                return true;
+            return false;
         }
 
         public void LoadCategoryTypes()
@@ -155,7 +228,7 @@ namespace HomeCalendar_GUI
         public void SetEventView(EventViewInterface eventView)
         {
             _viewEvent = eventView;
-            LoadCategories();
+            LoadCategories(eventView);
         }
 
         public void SetCategoryView(CategoryViewInterface categoryView)

@@ -370,5 +370,32 @@ namespace HomeCalendar_GUI
                 _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
             }
         }
+
+        public void ClearDataGrid()
+        {
+            events_display_datagrid.Columns.Clear();
+        }
+
+        private void SummaryUpdated(object sender, RoutedEventArgs e)
+        {
+            if(_presenter != null)
+                _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
+        }
+
+        private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (_presenter == null)
+            {
+                DisplayErrorMessage("Please load a database file first.");
+                return;
+            }
+
+            DataGrid cell = sender as DataGrid;
+            int EventId = (cell.CurrentCell.Item as Event).Id;
+            EventUpdateWindow window = new EventUpdateWindow(_presenter, EventId);
+            //window.eventMainGrid.Background = mainGrid.Background;
+            window.Owner = this;
+            window.ShowDialog();
+        }
     }
 }
