@@ -25,7 +25,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install .NET Core
+      - name: Install .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -33,16 +33,14 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Install .NET Runtime Packs
-        run: |
-          dotnet workload restore
-          dotnet workload install desktop --skip-manifest-update
+      - name: Check .NET info
+        run: dotnet --info
 
       - name: Execute unit tests
         run: dotnet test $env:Test_Project_Path --configuration ${{ matrix.configuration }}
 
-      - name: Restore the application
-        run: dotnet restore $env:Solution_Name /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
+      - name: Restore solution with MSBuild
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }}
 
       - name: Build solution
         run: msbuild $env:Solution_Name /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }}
@@ -54,7 +52,7 @@ jobs:
           [IO.File]::WriteAllBytes("$certificatePath", $pfx_cert_byte)
 
       - name: Build the Windows Application Packaging Project
-        run: msbuild $env:Solution_Name /p:Platform=${{ matrix.targetPlatform }} /p:Configuration=${{ matrix.configuration }} /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Never /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
+        run: msbuild $env:Wap_Project_Path /p:Platform=${{ matrix.targetPlatform }} /p:Configuration=${{ matrix.configuration }} /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Never /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
 
       - name: Remove the pfx
         run: Remove-Item -path $env:Wap_Project_Directory\GitHubActionsWorkflow.pfx
