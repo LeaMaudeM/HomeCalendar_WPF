@@ -8,6 +8,15 @@ using System.Windows.Data;
 
 namespace HomeCalendar_GUI
 {
+    public class EventDisplay
+    {
+        public int Id { get; set; }
+        public DateTime StartDateTime { get; set; }
+        public string CategoryName { get; set; }
+        public string Details { get; set; }
+        public double DurationInMinutes { get; set; }
+    }
+
     /// <summary>
     /// Main window for the HomeCalendar app.
     /// Controls choosing, loading, remembering and, showing the chosen database file.
@@ -283,14 +292,18 @@ namespace HomeCalendar_GUI
         {
             ClearDataGrid();
 
-            // Get the name of the category instead of displaying the id.
-            var display = events.Select(e => new
+            List<EventDisplay> display = new List<EventDisplay>();
+            foreach (Event ev in events)
             {
-                e.StartDateTime,
-                CategoryName = categories.First(c => c.Id == e.Category)?.Description,
-                e.Details,
-                e.DurationInMinutes
-            }).ToList();
+                display.Add(new EventDisplay
+                {
+                    Id = ev.Id,
+                    StartDateTime = ev.StartDateTime,
+                    CategoryName = categories.First(c => c.Id == ev.Category).Description,
+                    Details = ev.Details,
+                    DurationInMinutes = ev.DurationInMinutes
+                });
+            }
 
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
@@ -314,7 +327,7 @@ namespace HomeCalendar_GUI
 
             DataGridTextColumn columnDuration = new DataGridTextColumn();
             columnDuration.Header = "Duration";
-            columnDuration.Binding = new Binding("DurationInMinutes") {  StringFormat = "0.00" };
+            columnDuration.Binding = new Binding("DurationInMinutes") { StringFormat = "0.00" };
             events_display_datagrid.Columns.Add(columnDuration);
 
             events_display_datagrid.ItemsSource = display;
@@ -349,7 +362,7 @@ namespace HomeCalendar_GUI
 
         private void DatePicker_SelectedDateChanged_Start(object sender, SelectionChangedEventArgs e)
         {
-            if(datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
             {
                 _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
             }
@@ -373,7 +386,7 @@ namespace HomeCalendar_GUI
 
         private void SummaryUpdated(object sender, RoutedEventArgs e)
         {
-            if(_presenter != null)
+            if (_presenter != null)
                 _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
         }
 
@@ -385,12 +398,22 @@ namespace HomeCalendar_GUI
                 return;
             }
 
-            DataGrid cell = sender as DataGrid;
-            int EventId = (cell.CurrentCell.Item as Event).Id;
-            EventUpdateWindow window = new EventUpdateWindow(_presenter, EventId);
-            //window.eventMainGrid.Background = mainGrid.Background;
+            DataGrid grid = sender as DataGrid;
+            if (grid.CurrentCell.Item == null || grid.CurrentCell.Item == CollectionView.NewItemPlaceholder)
+            {
+                return;
+            }
+
+            int eventId = (grid.CurrentCell.Item as EventDisplay).Id;
+
+            EventUpdateWindow window = new EventUpdateWindow(_presenter, eventId);
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        public void RefreshDataGrid()
+        {
+            _presenter.CancelFilterByCategory();
         }
     }
 }

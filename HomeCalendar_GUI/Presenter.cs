@@ -101,6 +101,7 @@ namespace HomeCalendar_GUI
                 DateTime finalDate = new DateTime(startDate.Value.Year, startDate.Value.Month, startDate.Value.Day, int.Parse(startTime.Split(":")[0]), int.Parse(startTime.Split(":")[1]), 0);
 
                 _model.events.UpdateProperties(_eventID, finalDate, category.Id, double.Parse(eventDuration), newDetails);
+                _viewHome.RefreshDataGrid();
                 DisplaySuccess("Event added successfully.");
             }
             catch (Exception e)
@@ -114,6 +115,7 @@ namespace HomeCalendar_GUI
             try
             {
                 _model.events.Delete(_eventID);
+                _viewHome.RefreshDataGrid();
                 DisplaySuccess("Event deleted successfully.", _viewEvent);
             }
             catch (Exception e)
