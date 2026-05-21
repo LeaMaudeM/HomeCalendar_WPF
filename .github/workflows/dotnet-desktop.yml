@@ -40,10 +40,10 @@ jobs:
         run: dotnet test $env:Test_Project_Path --configuration ${{ matrix.configuration }}
 
       - name: Restore solution with MSBuild
-        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }}
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
 
       - name: Build solution
-        run: msbuild $env:Solution_Name /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }}
+        run: msbuild $env:Solution_Name /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
 
       - name: Decode the pfx
         run: |
@@ -52,7 +52,7 @@ jobs:
           [IO.File]::WriteAllBytes("$certificatePath", $pfx_cert_byte)
 
       - name: Build the Windows Application Packaging Project
-        run: msbuild $env:Wap_Project_Path /p:Platform=${{ matrix.targetPlatform }} /p:Configuration=${{ matrix.configuration }} /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Never /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
+        run: msbuild $env:Wap_Project_Path /p:Platform=${{ matrix.targetPlatform }} /p:Configuration=${{ matrix.configuration }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }} /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Never /p:PackageCertificateKeyFile=GitHubActionsWorkflow.pfx /p:PackageCertificatePassword=${{ secrets.Pfx_Key }}
 
       - name: Remove the pfx
         run: Remove-Item -path $env:Wap_Project_Directory\GitHubActionsWorkflow.pfx
