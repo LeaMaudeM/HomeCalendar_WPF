@@ -68,9 +68,15 @@ namespace HomeCalendar_WPF_Tests
         public void TestConstructor()
         {
             TestView view = new TestView();
+
+            Assert.False(view.calledLoadCategories);
+            Assert.False(view.calledDisplayDataGrid);
+
             Presenter presenter = new Presenter(view, "test.db", false);
 
             Assert.NotNull(presenter);
+            Assert.True(view.calledLoadCategories);
+            Assert.True(view.calledDisplayDataGrid);
         }
 
         [Fact]
@@ -90,7 +96,7 @@ namespace HomeCalendar_WPF_Tests
             Assert.True(view.calledShowSuccessMessage);
         }
 
-        // Note: The Presenter does not validate the description, so it would still succeed even wit an empty description.
+        // Note: The Presenter does not validate the description, so it would still succeed even with an empty description.
         [Fact]
         public void TestAddEvent_EmptyDescription_DoesNotCrash()
         {
@@ -466,6 +472,317 @@ namespace HomeCalendar_WPF_Tests
 
             Assert.NotNull(category);
             Assert.Equal(Category.CategoryType.AllDayEvent, category.Type);
+        }
+
+        [Fact]
+        public void TestFilterByDate_ValidDateRange_ReturnsOnlyEventsWithinRange()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(1, "School", Category.CategoryType.Event);
+
+            // Inside of given range.
+            presenter.AddEvent(new DateTime(2026, 1, 10), "10:00", category, "60", "English");
+
+            // Outside of given range.
+            presenter.AddEvent(new DateTime(2026, 6, 10), "10:00", category, "60", "Math");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.FilterByDate(new DateTime(2026, 6, 1), new DateTime(2026, 6, 30));
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.Single(view.receivedEvents);
+            Assert.Equal("Math", view.receivedEvents[0].Details);
+        }
+
+        [Fact]
+        public void TestFilterByDate_StartDateAfterEndDate_ReturnsNoEvent()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2025, 3, 15), "03:00", category, "120", "Grandma's visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.FilterByDate(new DateTime(2026, 3, 31), new DateTime(2026, 3, 1));
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.Empty(view.receivedEvents);
+        }
+
+        [Fact]
+        public void TestFilterByDate_StartDateSameAsEndDate_ReturnsOnlyEventsOnThatDay()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category1 = new Category(2, "Family", Category.CategoryType.Event);
+            Category category2 = new Category(3, "Friends", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 8, 23), "09:00", category2, "360", "Amelia's Birthday Party");
+            presenter.AddEvent(new DateTime(2026, 8, 23), "02:00", category1, "360", "Sister's pizza date at the park");
+            presenter.AddEvent(new DateTime(2026, 12, 31), "11:59", category2, "10", "New Year's Countdown");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.FilterByDate(new DateTime(2026, 8, 23), new DateTime(2026, 8, 23));
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.Equal(2, view.receivedEvents.Count);
+            Assert.Equal("Amelia's Birthday Party", view.receivedEvents[0].Details);
+            Assert.Equal("Sister's pizza date at the park", view.receivedEvents[1].Details);
+        }
+
+        [Fact]
+        public void TestFilterByCategory_ValidCategory_FiltersCorrectly()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            presenter.AddCategory("Stargazing", Category.CategoryType.Event);
+
+            Category personalCategory = view.receivedCategories.First(c => c.Description == "Personal");
+            Category stargazingCategory = view.receivedCategories.First(c => c.Description == "Stargazing");
+
+            presenter.AddEvent(new DateTime(2026, 5, 30), "10:00", personalCategory, "120", "Solo Movie Night");
+            presenter.AddEvent(new DateTime(2026, 7, 3), "09:00", stargazingCategory, "60", "Stargazing by the pool");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.FilterByCategory(personalCategory);
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.Single(view.receivedEvents);
+            Assert.Equal("Solo Movie Night", view.receivedEvents[0].Details);
+            Assert.Equal(personalCategory.Id, view.receivedEvents[0].Category);
+        }
+
+        [Fact]
+        public void TestCancelFilterByCategory_DisplayAllEvents()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            presenter.AddCategory("Stargazing", Category.CategoryType.Event);
+
+            Category personalCategory = view.receivedCategories.First(c => c.Description == "Personal");
+            Category stargazingCategory = view.receivedCategories.First(c => c.Description == "Stargazing");
+
+            presenter.AddEvent(new DateTime(2026, 5, 30), "10:00", personalCategory, "120", "Solo Movie Night");
+            presenter.AddEvent(new DateTime(2026, 7, 3), "09:00", stargazingCategory, "60", "Stargazing by the pool");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.FilterByCategory(personalCategory);
+
+            // Filter.
+            Assert.Single(view.receivedEvents);
+
+            presenter.CancelFilterByCategory();
+
+            // Make sure the filter doesn't apply anymore.
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.Equal(2, view.receivedEvents.Count);
+        }
+
+        [Fact]
+        public void TestUpdateEvent_ValidInputs_ShowsSuccess()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.UpdateEvent(new DateTime(2026, 4, 4), "01:00", category, "90", "Grandma's Recovery Ceremony");
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.True(view.calledShowSuccessMessage);
+            Assert.Equal("Grandma's Recovery Ceremony", view.receivedEvents[0].Details);
+        }
+
+        [Fact]
+        public void TestUpdateEvent_InvalidTime_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.UpdateEvent(new DateTime(2026, 4, 4), "56:00", category, "90", "Grandma's Recovery Ceremony");
+
+            Assert.True(view.calledShowErrorMessage);
+            Assert.False(view.calledDisplayDataGrid);
+        }
+
+        [Fact]
+        public void TestUpdateEvent_NegativeDuration_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.UpdateEvent(new DateTime(2026, 4, 4), "12:00", category, "-90", "Grandma's Recovery Ceremony");
+
+            Assert.True(view.calledShowErrorMessage);
+            Assert.False(view.calledDisplayDataGrid);
+        }
+
+        [Fact]
+        public void TestUpdateEvent_NullDate_ShowsError()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.UpdateEvent(null, "12:00", category, "-90", "Grandma's Recovery Ceremony");
+
+            Assert.True(view.calledShowErrorMessage);
+            Assert.False(view.calledDisplayDataGrid);
+        }
+
+        [Fact]
+        public void TestUpdateEvent_CallsRefreshDataGrid_AfterSuccess()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            view.calledDisplayDataGrid = false;
+
+            presenter.UpdateEvent(new DateTime(2026, 4, 4), "01:00", category, "90", "Grandma's Recovery Ceremony");
+
+            Assert.True(view.calledDisplayDataGrid);
+            Assert.True(view.calledShowSuccessMessage);
+            Assert.True(view.calledRefreshDataGrid);
+            Assert.Equal("Grandma's Recovery Ceremony", view.receivedEvents[0].Details);
+        }
+
+        [Fact]
+        public void TestDeleteEvent_CallsRefreshDataGrid_AfterSuccess()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            int eventId = view.receivedEvents[0].Id;
+
+            presenter.LoadEventInfo(eventId);
+
+            view.calledRefreshDataGrid = false;
+            view.calledShowSuccessMessage = false;
+
+            presenter.DeleteEvent();
+
+            Assert.True(view.calledRefreshDataGrid);
+            Assert.True(view.calledShowSuccessMessage);
+        }
+
+        [Fact]
+        public void TestChangesMadeOnEvent_SomethingChanged_ReturnsTrue()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            int eventId = view.receivedEvents[0].Id;
+
+            presenter.SetEventUpdateView((EventUpdateViewInterface)view, eventId);
+
+            bool result = presenter.ChangesMadeOnEvent(new DateTime(2026, 3, 4), 60, "Hospital Visit", category);
+
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void TestChangesMadeOnEvent_NothingChanged_ReturnsFalse()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            presenter.SetEventView(view);
+
+            Category category = new Category(2, "Family", Category.CategoryType.Event);
+
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+
+            int eventId = view.receivedEvents[0].Id;
+
+            presenter.SetEventUpdateView((EventUpdateViewInterface)view, eventId);
+
+            bool result = presenter.ChangesMadeOnEvent(new DateTime(2026, 3, 4), 90, "Hospital Visit", category);
+
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void TestLoadCategories_CallsViewLoadCategories()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+
+            view.calledLoadCategories = false;
+
+            presenter.LoadCategories(view);
+
+            Assert.True(view.calledLoadCategories);
         }
     }
 }
