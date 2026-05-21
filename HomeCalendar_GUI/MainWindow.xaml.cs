@@ -15,6 +15,7 @@ namespace HomeCalendar_GUI
         public string CategoryName { get; set; }
         public string Details { get; set; }
         public double DurationInMinutes { get; set; }
+        public double BusyTimeInMinutes { get; set; }
     }
 
     /// <summary>
@@ -288,20 +289,32 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void DisplayDataGrid(List<Event> events, List<Category> categories)
+        public void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems)
         {
             ClearDataGrid();
 
             List<EventDisplay> display = new List<EventDisplay>();
+
             foreach (Event ev in events)
             {
+                CalendarItem item = null;
+                foreach(CalendarItem cItem in calendarItems)
+                {
+                    if(cItem.EventID == ev.Id)
+                    {
+                        item = cItem;
+                        break;
+                    }
+                }
+
                 display.Add(new EventDisplay
                 {
                     Id = ev.Id,
                     StartDateTime = ev.StartDateTime,
                     CategoryName = categories.First(c => c.Id == ev.Category).Description,
                     Details = ev.Details,
-                    DurationInMinutes = ev.DurationInMinutes
+                    DurationInMinutes = ev.DurationInMinutes,
+                    BusyTimeInMinutes = item != null ? item.BusyTime : 0
                 });
             }
 
@@ -337,6 +350,15 @@ namespace HomeCalendar_GUI
             TextAlignment.Right));
             columnDuration.CellStyle = styleD;
             events_display_datagrid.Columns.Add(columnDuration);
+
+            DataGridTextColumn columnBusyTime = new DataGridTextColumn();
+            columnBusyTime.Header = "Busy Time";
+            columnBusyTime.Binding = new Binding("BusyTimeInMinutes") { StringFormat = "0.00" };
+            Style styleB = new Style();
+            styleB.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnBusyTime.CellStyle = styleB;
+            events_display_datagrid.Columns.Add(columnBusyTime);
 
             events_display_datagrid.ItemsSource = display;
         }
