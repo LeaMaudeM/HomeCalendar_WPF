@@ -8,7 +8,6 @@ on:
 
 env:
   Solution_Name: HomeCalendar_GUI.sln
-  App_Project_Path: HomeCalendar_GUI/HomeCalendar_GUI.csproj
   Test_Project_Path: HomeCalendar_WPF_Tests/HomeCalendar_WPF_Tests.csproj
   Wap_Project_Directory: HomeCalendar.Installer
   Wap_Project_Path: HomeCalendar.Installer/HomeCalendar.Installer.wapproj
@@ -39,9 +38,6 @@ jobs:
 
       - name: Execute unit tests
         run: dotnet test $env:Test_Project_Path --configuration ${{ matrix.configuration }}
-
-      - name: Restore WPF app with runtime identifier
-        run: dotnet restore $env:App_Project_Path --configuration ${{ matrix.configuration }} -r win-${{ matrix.targetPlatform }}
 
       - name: Restore solution with MSBuild
         run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
