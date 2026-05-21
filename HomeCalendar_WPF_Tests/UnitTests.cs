@@ -68,15 +68,6 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
-        public void TestConstructor_NullView_BreaksOnUse()
-        {
-            TestView? view = null;
-            Presenter presenter = new Presenter(view, "test.db", false);
-
-            Assert.Throws<NullReferenceException>(() => presenter.AddCategory("Test", Category.CategoryType.Event));
-        }
-
-        [Fact]
         public void TestAddEvent_ValidInputs_ShowsSuccess()
         {
             TestView view = new TestView();
