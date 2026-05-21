@@ -4,15 +4,18 @@ using System.Security.Policy;
 
 namespace HomeCalendar_WPF_Tests
 {
-    public class TestView : BaseInterface, EventViewInterface, CategoryViewInterface
+    public class TestView : BaseInterface, EventViewInterface, CategoryViewInterface, HomeViewInterface
     {
         public bool calledShowErrorMessage;
         public bool calledShowSuccessMessage;
         public bool calledLoadCategories;
         public bool calledLoadCategoryTypes;
+        public bool calledDisplayDataGrid;
+        public bool calledClearDataGrid;
 
         public string message = "";
 
+        public List<Event> receivedEvents = new List<Event>();
         public List<Category> receivedCategories = new List<Category>();
         public List<Category.CategoryType> receivedCategoryTypes = new List<Category.CategoryType>();
 
@@ -38,6 +41,19 @@ namespace HomeCalendar_WPF_Tests
         {
             calledLoadCategoryTypes = true;
             receivedCategoryTypes = categoryTypes;
+        }
+
+        public void DisplayDataGrid(List<Event> events, List<Category> categories)
+        {
+            calledDisplayDataGrid = true;
+            receivedEvents = events;
+            receivedCategories = categories;
+        }
+
+        public void ClearDataGrid()
+        {
+            calledClearDataGrid = true;
+            receivedEvents.Clear();
         }
     }
     public class UnitTests

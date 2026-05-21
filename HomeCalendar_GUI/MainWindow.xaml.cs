@@ -371,11 +371,6 @@ namespace HomeCalendar_GUI
             }
         }
 
-        public void ClearDataGrid()
-        {
-            events_display_datagrid.Columns.Clear();
-        }
-
         private void SummaryUpdated(object sender, RoutedEventArgs e)
         {
             if(_presenter != null)
