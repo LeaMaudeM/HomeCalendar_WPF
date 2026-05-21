@@ -36,11 +36,13 @@ jobs:
       - name: Check .NET info
         run: dotnet --info
 
+      - name: Restore solution with MSBuild
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
+
+
       - name: Execute unit tests
         run: dotnet test $env:Test_Project_Path --configuration ${{ matrix.configuration }}
 
-      - name: Restore solution with MSBuild
-        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
 
       - name: Build solution
         run: msbuild $env:Solution_Name /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.targetPlatform }} /p:RuntimeIdentifier=win-${{ matrix.targetPlatform }}
