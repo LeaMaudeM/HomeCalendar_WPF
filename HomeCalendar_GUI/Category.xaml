@@ -7,7 +7,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HomeCalendar_GUI"
         mc:Ignorable="d"
-        Title="Category" Height="400" Width="350">
+        Title="Category" Height="400" Width="350"
+        Icon="Images/Icon.ico">
 
     <Grid x:Name="categoryMainGrid" Background="#d6dbcc">
         <Grid.RowDefinitions>

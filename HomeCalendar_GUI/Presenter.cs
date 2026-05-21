@@ -231,6 +231,13 @@ namespace HomeCalendar_GUI
             LoadCategories(eventView);
         }
 
+        public void SetEventUpdateView(EventUpdateViewInterface eventUpdateView, int eventId)
+        {
+            _viewUpdateEvent = eventUpdateView;
+            LoadCategories(eventUpdateView);
+            LoadEventInfo(eventId);
+        }
+
         public void SetCategoryView(CategoryViewInterface categoryView)
         {
             _viewCategory = categoryView;

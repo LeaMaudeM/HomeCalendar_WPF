@@ -7,7 +7,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HomeCalendar_GUI"
         mc:Ignorable="d"
-        Title="Add New Event" Height="450" Width="800">
+        Title="Add New Event" Height="450" Width="800"
+        Icon="Images/Icon.ico">
 
     <Grid x:Name="eventMainGrid" Background="#d6dbcc">
         <Grid.RowDefinitions>
