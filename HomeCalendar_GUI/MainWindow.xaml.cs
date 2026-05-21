@@ -308,6 +308,10 @@ namespace HomeCalendar_GUI
             DataGridTextColumn columnStartDate = new DataGridTextColumn();
             columnStartDate.Header = "Start Date";
             columnStartDate.Binding = new Binding("StartDateTime") { StringFormat = "dd/MM/yyyy" };
+            Style styleSDT = new Style();
+            styleSDT.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnStartDate.CellStyle = styleSDT;
             events_display_datagrid.Columns.Add(columnStartDate);
 
             DataGridTextColumn columnStartTime = new DataGridTextColumn();
@@ -328,6 +332,10 @@ namespace HomeCalendar_GUI
             DataGridTextColumn columnDuration = new DataGridTextColumn();
             columnDuration.Header = "Duration";
             columnDuration.Binding = new Binding("DurationInMinutes") { StringFormat = "0.00" };
+            Style styleD = new Style();
+            styleD.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnDuration.CellStyle = styleD;
             events_display_datagrid.Columns.Add(columnDuration);
 
             events_display_datagrid.ItemsSource = display;
