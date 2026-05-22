@@ -12,6 +12,7 @@ namespace HomeCalendar_WPF_Tests
         public bool calledLoadCategoryTypes;
         public bool calledDisplayDataGrid;
         public bool calledClearDataGrid;
+        public bool calledRefreshDataGrid;
 
         public string message = "";
 
@@ -43,7 +44,7 @@ namespace HomeCalendar_WPF_Tests
             receivedCategoryTypes = categoryTypes;
         }
 
-        public void DisplayDataGrid(List<Event> events, List<Category> categories)
+        public void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems)
         {
             calledDisplayDataGrid = true;
             receivedEvents = events;
@@ -54,6 +55,11 @@ namespace HomeCalendar_WPF_Tests
         {
             calledClearDataGrid = true;
             receivedEvents.Clear();
+        }
+
+        public void RefreshDataGrid()
+        {
+            calledRefreshDataGrid = true;
         }
     }
     public class UnitTests

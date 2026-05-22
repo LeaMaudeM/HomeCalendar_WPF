@@ -17,7 +17,7 @@ namespace HomeCalendar_GUI
             _model = new HomeCalendar(path, newFile);
             _viewHome = window;
             _viewHome.LoadCategories(_model.categories.List());
-            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
         }
 
         public void AddEvent(DateTime startDate, string startTime, Category category, string eventDuration, string description)
@@ -101,6 +101,7 @@ namespace HomeCalendar_GUI
                 DateTime finalDate = new DateTime(startDate.Value.Year, startDate.Value.Month, startDate.Value.Day, int.Parse(startTime.Split(":")[0]), int.Parse(startTime.Split(":")[1]), 0);
 
                 _model.events.UpdateProperties(_eventID, finalDate, category.Id, double.Parse(eventDuration), newDetails);
+                _viewHome.RefreshDataGrid();
                 DisplaySuccess("Event added successfully.");
             }
             catch (Exception e)
@@ -114,6 +115,7 @@ namespace HomeCalendar_GUI
             try
             {
                 _model.events.Delete(_eventID);
+                _viewHome.RefreshDataGrid();
                 DisplaySuccess("Event deleted successfully.", _viewEvent);
             }
             catch (Exception e)
@@ -246,7 +248,7 @@ namespace HomeCalendar_GUI
 
         public void CancelFilterByCategory()
         {
-            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
+            _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
         }
 
         public void FilterByCategory(Category category)
@@ -260,7 +262,9 @@ namespace HomeCalendar_GUI
                 }
             }
 
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
+            List<CalendarItem> filteredItems = _model.GetCalendarItems(null, null, true, category.Id);
+
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
         }
 
         public void FilterByDate(DateTime start, DateTime end)
@@ -276,19 +280,16 @@ namespace HomeCalendar_GUI
                 }
             }
 
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List());
-        }
+            List<CalendarItem> filteredItems = _model.GetCalendarItems(start, end, false, 1);
 
-        public void FilterByCategoryAndMonth(string categoryNameAndMonth)
-        {
-
+            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
         }
 
         public void SummaryView(bool? monthCheck, bool? catCheck)
         {
             if (catCheck == false && monthCheck == false)
             {
-                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List());
+                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
             }
             else if (catCheck == true && monthCheck == false)
             {

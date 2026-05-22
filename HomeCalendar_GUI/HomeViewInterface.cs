@@ -9,8 +9,8 @@ namespace HomeCalendar_GUI
 {
     public interface HomeViewInterface : BaseInterface
     {
-        void DisplayDataGrid(List<Event> events, List<Category> categories);
-
+        void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems);
         void ClearDataGrid();
+        void RefreshDataGrid();
     }
 }
