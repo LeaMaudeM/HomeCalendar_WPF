@@ -257,6 +257,12 @@ namespace HomeCalendar_GUI
             window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
+
+            DateTime? startDate = datePicker_start.SelectedDate == null ? null : (DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text);
+            DateTime? endDate = datePicker_end.SelectedDate == null ? null : (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text);
+            Category? selectedCat = comboBox_categories.SelectedItem == null ? null : comboBox_categories.SelectedItem as Category;
+
+            _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
         }
 
         /// <summary>
@@ -299,9 +305,9 @@ namespace HomeCalendar_GUI
             foreach (Event ev in events)
             {
                 CalendarItem item = null;
-                foreach(CalendarItem cItem in calendarItems)
+                foreach (CalendarItem cItem in calendarItems)
                 {
-                    if(cItem.EventID == ev.Id)
+                    if (cItem.EventID == ev.Id)
                     {
                         item = cItem;
                         break;
@@ -387,7 +393,7 @@ namespace HomeCalendar_GUI
             {
                 _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
             }
-            catch(NullReferenceException ex)
+            catch (NullReferenceException ex)
             {
                 DisplayErrorMessage("Please load a calendar before filtering or summarizing!");
             }
@@ -412,6 +418,16 @@ namespace HomeCalendar_GUI
             EventUpdateWindow window = new EventUpdateWindow(_presenter, eventId);
             window.Owner = this;
             window.ShowDialog();
+
+
+
+            DateTime? startDate = datePicker_start.SelectedDate == null ? null : (DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text);
+            DateTime? endDate = datePicker_end.SelectedDate == null ? null : (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text);
+            Category? selectedCat = comboBox_categories.SelectedItem == null ? null : comboBox_categories.SelectedItem as Category;
+
+            _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
+
+
         }
 
         public void RefreshDataGrid()
