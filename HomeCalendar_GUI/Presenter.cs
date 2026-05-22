@@ -313,6 +313,15 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
+        /// <summary>
+        /// Handles getting the necessary data for filtering or summarizing calendar information from the end-user's inputs. Also handles calling the appropriate method in the home view via the home view interface
+        /// </summary>
+        /// <param name="filterStartTime">The start time and date to filter from. If no time or date is provided, the start filter will be null and thus ignored</param>
+        /// <param name="filterEndTime">The end time and date to filter till. If no time or date is provided, the end filter will be null and thus ignored</param>
+        /// <param name="filterCat">The category to filter with. If no category is provided, the filter category will be null and thus ignored</param>
+        /// <param name="summaryCat">If true, summarizes the information by category instead of displaying/filtering it. If false, proceeds with the other options</param>
+        /// <param name="summaryMonth">If true, summarizes the information by month instead of displaying/filtering it. If false, proceeds with the other options</param>
+        /// <remarks>If both summaryCat and summaryMonth are true, then the summary will be by both month and categories</remarks>
         public void FilterAndSummarize(DateTime? filterStartTime, DateTime? filterEndTime, Category? filterCat, bool summaryCat, bool summaryMonth)
         {
             if (summaryCat == true || summaryMonth)
@@ -438,6 +447,9 @@ namespace HomeCalendar_GUI
             }
         }
 
+        /// <summary>
+        /// Clears the display of the datagrid when removing the filter by category checkbox
+        /// </summary>
         public void CancelFilterByCategory()
         {
             _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
