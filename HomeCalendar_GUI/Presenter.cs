@@ -248,15 +248,27 @@ namespace HomeCalendar_GUI
 
         public void FilterAndSummarize(DateTime? filterStartTime, DateTime? filterEndTime, Category? filterCat, bool summaryCat, bool summaryMonth)
         {
-            if (summaryCat == true)
+            if (summaryCat == true || summaryMonth)
             {
                 if (summaryMonth == true)
                 {
-
+                    //cat and month summary
+                    if(summaryCat == true)
+                    {
+                        DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                        List<Dictionary<string, object>> catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, true, filterCat.Id);
+                    }
+                    //Month summary
+                    else
+                    {
+                        DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                        List<CalendarItemsByMonth> monthSummary = _model.GetCalendarItemsByMonth(filterStartTime, endOfDay, false, 0);
+                    }
                 }
+                //Cat summary
                 else
                 {
-
+                    List<CalendarItemsByCategory> categorySummary= _model.GetCalendarItemsByCategory(null, null, true, filterCat.Id);
                 }
             }
             else
