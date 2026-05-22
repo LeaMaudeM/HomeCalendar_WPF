@@ -13,7 +13,7 @@ namespace HomeCalendar_GUI
 
         void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary);
 
-        //void DisplayCategorySummary();
+        void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary);
 
         //void DisplayCategoryAndMonthSummary();
 

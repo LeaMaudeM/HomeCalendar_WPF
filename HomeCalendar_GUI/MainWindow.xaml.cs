@@ -420,6 +420,26 @@ namespace HomeCalendar_GUI
             events_display_datagrid.ItemsSource = monthSummary;
         }
 
+        public void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary)
+        {
+            ClearDataGrid();
+
+            DataGridTextColumn columnCategories = new DataGridTextColumn();
+            columnCategories.Header = "Category";
+            columnCategories.Binding = new Binding("Category");
+            Style styleSDT = new Style();
+            columnCategories.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnCategories);
+
+            DataGridTextColumn columnBusyTime = new DataGridTextColumn();
+            columnBusyTime.Header = "Busy Time";
+            columnBusyTime.Binding = new Binding("TotalBusyTime") { StringFormat = "0.00" };
+            events_display_datagrid.Columns.Add(columnBusyTime);
+
+            events_display_datagrid.ItemsSource = categorySummary;
+        }
+
+
 
         private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {

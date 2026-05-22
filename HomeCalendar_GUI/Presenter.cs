@@ -257,10 +257,7 @@ namespace HomeCalendar_GUI
                     {
                         DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
                         List<Dictionary<string, object>> catAndMonthSummary;
-                        if (filterCat != null)
-                            catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, true, filterCat.Id);
-                        else
-                            catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, false, 0);
+                        catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, false, 0);
 
                     }
                     //Month summary
@@ -275,10 +272,16 @@ namespace HomeCalendar_GUI
                 else
                 {
                     List<CalendarItemsByCategory> categorySummary;
-                    if (filterCat != null)
-                        categorySummary = _model.GetCalendarItemsByCategory(null, null, true, filterCat.Id);
-                    else
-                        categorySummary = _model.GetCalendarItemsByCategory(null, null, false, 0);
+                    categorySummary = _model.GetCalendarItemsByCategory(null, null, false, 0);
+                    foreach (Category cats in _model.categories.List())
+                    {
+                        if (!categorySummary.Any(item => item.Category == cats.Description))
+                        {
+                            categorySummary.Add(new CalendarItemsByCategory { Items=null, Category=cats.Description, TotalBusyTime=0 });
+                        }
+                    }
+
+                    _viewHome.DisplayCategorySummary(categorySummary);
 
                 }
             }
