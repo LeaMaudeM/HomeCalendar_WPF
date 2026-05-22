@@ -246,64 +246,206 @@ namespace HomeCalendar_GUI
             LoadCategoryTypes();
         }
 
+        public void FilterAndSummarize(DateTime? filterStartTime, DateTime? filterEndTime, Category? filterCat, bool summaryCat, bool summaryMonth)
+        {
+            if (summaryCat == true)
+            {
+                if (summaryMonth == true)
+                {
+
+                }
+                else
+                {
+
+                }
+            }
+            else
+            {
+                if (filterEndTime == null && filterStartTime == null && filterCat == null)
+                {
+                    List<CalendarItem> allItems = _model.GetCalendarItems(null, null, false, 0);
+                    _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), allItems);
+                    return;
+                }
+
+                DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                List<Event> filteredEvents = new List<Event>();
+                List<CalendarItem> filteredItems = null;
+
+                foreach (Event e in _model.events.List())
+                {
+                    if (filterCat != null)
+                    {
+                        if (filterStartTime == null && endOfDay == null)
+                        {
+                            if (e.Category == filterCat.Id)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else
+                        {
+                            if (endOfDay == null)
+                            {
+                                if (e.StartDateTime >= filterStartTime && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                            else if (filterStartTime == null)
+                            {
+                                if (e.StartDateTime <= endOfDay && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                            else
+                            {
+                                if (e.StartDateTime >= filterStartTime && e.StartDateTime <= endOfDay && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                        }
+
+                        filteredItems = _model.GetCalendarItems(filterStartTime, filterEndTime, true, filterCat.Id);
+                    }
+                    else
+                    {
+
+                        if (endOfDay == null)
+                        {
+                            if (e.StartDateTime >= filterStartTime.Value)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else if (filterStartTime == null)
+                        {
+                            if (e.StartDateTime <= endOfDay)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else
+                        {
+                            if (e.StartDateTime >= filterStartTime.Value && e.StartDateTime <= endOfDay)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+
+                        filteredItems = _model.GetCalendarItems(filterStartTime, filterEndTime, false, 0);
+
+                    }
+
+                }
+                _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            }
+
+            //if(filterCat != null)
+            //{
+            //    //get data from month and category
+            //    if(filterStartTime != null || filterEndTime != null)
+            //    {
+            //        _viewHome.ClearDataGrid();
+            //    }
+            //    //get data from only category
+            //    else
+            //    {
+            //        List<Event> filteredEvents = new List<Event>();
+            //        foreach (Event e in _model.events.List())
+            //        {
+            //            if (e.Category == filterCat.Id)
+            //            {
+            //                filteredEvents.Add(e);
+            //            }
+            //        }
+
+            //        List<CalendarItem> filteredItems = _model.GetCalendarItems(null, null, true, filterCat.Id);
+
+            //        _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            //    }
+            //}
+
+            //else
+            //{
+            //    //Display all
+            //    if (filterStartTime == null && filterEndTime == null)
+            //    {
+            //        List<CalendarItem> allItems = _model.GetCalendarItems(null, null, false, 0);
+
+            //        _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), allItems);
+            //    }
+            //    //Get data from only date
+            //    else
+            //    {
+            //        if(filterStartTime != null)
+            //        {
+            //            if(filterEndTime != null)
+            //            {
+            //                DateTime endOfDay = filterEndTime.Value.Date.AddDays(1).AddTicks(-1);
+
+            //                foreach (Event e in _model.events.List())
+            //                {
+
+            //                    if (e.StartDateTime >= filterStartTime.Value && e.StartDateTime <= endOfDay)
+            //                    {
+            //                        filteredEvents.Add(e);
+            //                    }
+            //                }
+
+            //                List<CalendarItem> filteredItems = _model.GetCalendarItems(filterStartTime.Value, filterEndTime.Value, false, 1);
+
+            //                _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            //            }
+            //            else
+            //            {
+            //                List<Event> filteredEvents = new List<Event>();
+
+            //                foreach (Event e in _model.events.List())
+            //                {
+
+            //                    if (e.StartDateTime >= filterStartTime.Value)
+            //                    {
+            //                        filteredEvents.Add(e);
+            //                    }
+            //                }
+
+            //                List<CalendarItem> filteredItems = _model.GetCalendarItems(filterStartTime.Value, filterEndTime, false, 1);
+
+            //                _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            //            }
+            //        }
+            //        else
+            //        {
+            //            if (filterEndTime != null)
+            //            {
+            //                DateTime endOfDay = filterEndTime.Value.Date.AddDays(1).AddTicks(-1);
+            //                List<Event> filteredEvents = new List<Event>();
+
+            //                foreach (Event e in _model.events.List())
+            //                {
+
+            //                    if (e.StartDateTime <= endOfDay)
+            //                    {
+            //                        filteredEvents.Add(e);
+            //                    }
+            //                }
+
+            //                List<CalendarItem> filteredItems = _model.GetCalendarItems(filterStartTime, filterEndTime.Value, false, 1);
+
+            //                _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            //            }
+            //        }
+            //    }
+
+            //}
+        }
+
         public void CancelFilterByCategory()
         {
             _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
-        }
-
-        public void FilterByCategory(Category category)
-        {
-            List<Event> filteredEvents = new List<Event>();
-            foreach(Event e in _model.events.List())
-            {
-                if (e.Category == category.Id)
-                {
-                    filteredEvents.Add(e);
-                }
-            }
-
-            List<CalendarItem> filteredItems = _model.GetCalendarItems(null, null, true, category.Id);
-
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
-        }
-
-        public void FilterByDate(DateTime start, DateTime end)
-        {
-            DateTime endOfDay = end.Date.AddDays(1).AddTicks(-1);
-            List<Event> filteredEvents = new List<Event>();
-
-            foreach(Event e in _model.events.List())
-            {
-                if (e.StartDateTime >= start && e.StartDateTime <= endOfDay)
-                {
-                    filteredEvents.Add(e);
-                }
-            }
-
-            List<CalendarItem> filteredItems = _model.GetCalendarItems(start, end, false, 1);
-
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
-        }
-
-        public void SummaryView(bool? monthCheck, bool? catCheck)
-        {
-            if (catCheck == false && monthCheck == false)
-            {
-                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
-            }
-            else if (catCheck == true && monthCheck == false)
-            {
-                _viewHome.ClearDataGrid();
-            }
-            else if (catCheck == false && monthCheck == true)
-            {
-                _viewHome.ClearDataGrid();
-
-            }
-            else if (catCheck == true && monthCheck == true)
-            {
-                _viewHome.ClearDataGrid();
-            }
         }
     }
 }
