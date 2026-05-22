@@ -399,6 +399,28 @@ namespace HomeCalendar_GUI
             }
         }
 
+        public void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary)
+        {
+            ClearDataGrid();
+
+            DataGridTextColumn columnDates = new DataGridTextColumn();
+            columnDates.Header = "Month";
+            columnDates.Binding = new Binding("Month") { StringFormat = "dd/MM/yyyy" };
+            Style styleSDT = new Style();
+            styleSDT.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnDates.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnDates);
+
+            DataGridTextColumn columnBusyTime = new DataGridTextColumn();
+            columnBusyTime.Header = "Busy Time";
+            columnBusyTime.Binding = new Binding("TotalBusyTime") { StringFormat = "0.00" };
+            events_display_datagrid.Columns.Add(columnBusyTime);
+
+            events_display_datagrid.ItemsSource = monthSummary;
+        }
+
+
         private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (_presenter == null)

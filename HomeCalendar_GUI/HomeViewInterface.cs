@@ -11,7 +11,7 @@ namespace HomeCalendar_GUI
     {
         void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems);
 
-        //void DisplayMonthSummary();
+        void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary);
 
         //void DisplayCategorySummary();
 

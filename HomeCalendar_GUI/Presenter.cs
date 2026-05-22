@@ -253,22 +253,33 @@ namespace HomeCalendar_GUI
                 if (summaryMonth == true)
                 {
                     //cat and month summary
-                    if(summaryCat == true)
+                    if (summaryCat == true)
                     {
                         DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
-                        List<Dictionary<string, object>> catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, true, filterCat.Id);
+                        List<Dictionary<string, object>> catAndMonthSummary;
+                        if (filterCat != null)
+                            catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, true, filterCat.Id);
+                        else
+                            catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, false, 0);
+
                     }
                     //Month summary
                     else
                     {
                         DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
                         List<CalendarItemsByMonth> monthSummary = _model.GetCalendarItemsByMonth(filterStartTime, endOfDay, false, 0);
+                        _viewHome.DisplayMonthSummary(monthSummary);
                     }
                 }
                 //Cat summary
                 else
                 {
-                    List<CalendarItemsByCategory> categorySummary= _model.GetCalendarItemsByCategory(null, null, true, filterCat.Id);
+                    List<CalendarItemsByCategory> categorySummary;
+                    if (filterCat != null)
+                        categorySummary = _model.GetCalendarItemsByCategory(null, null, true, filterCat.Id);
+                    else
+                        categorySummary = _model.GetCalendarItemsByCategory(null, null, false, 0);
+
                 }
             }
             else
