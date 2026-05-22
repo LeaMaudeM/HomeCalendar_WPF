@@ -39,8 +39,8 @@
                     <ColumnDefinition Width="2*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <DatePicker x:Name="datePicker_start" Margin="5 0" SelectedDateChanged="DatePicker_SelectedDateChanged_Start"/>
-                <TextBox x:Name="textBox_startTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="textBox_Time_LostFocus"/>
+                <DatePicker x:Name="datePicker_start" Margin="5 0" SelectedDateChanged="FilterDataChanged"/>
+                <TextBox x:Name="textBox_startTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="FilterDataChanged"/>
             </Grid>
             <TextBlock Text="End Date" Margin="5 5 0 5"/>
             <Grid>
@@ -48,21 +48,21 @@
                     <ColumnDefinition Width="2*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <DatePicker x:Name="datePicker_end" Margin="5 0" SelectedDateChanged="DatePicker_SelectedDateChanged_End"/>
-                <TextBox x:Name="textBox_endTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="textBox_Time_LostFocus"/>
+                <DatePicker x:Name="datePicker_end" Margin="5 0" SelectedDateChanged="FilterDataChanged"/>
+                <TextBox x:Name="textBox_endTime" Margin="5 0" Grid.Column="1" Text="12:00" HorizontalAlignment="Center" LostFocus="FilterDataChanged"/>
             </Grid>
             <CheckBox x:Name="filter_by_category" Margin="5" Unchecked="filter_by_category_Unchecked">
                 <TextBlock Text="Filter by category?"/>
             </CheckBox>
 
             <Separator Margin="5"/>
-            <ComboBox x:Name="comboBox_categories" IsEnabled="{Binding IsChecked, ElementName=filter_by_category}" SelectionChanged="comboBox_categories_SelectionChanged"/>
+            <ComboBox x:Name="comboBox_categories" IsEnabled="{Binding IsChecked, ElementName=filter_by_category}" SelectionChanged="FilterDataChanged"/>
 
             <TextBlock Text="Summary options" HorizontalAlignment="Center" Margin="5" FontSize="12"/>
-            <CheckBox Margin="5" x:Name="chkbox_Month" Click="SummaryUpdated">
+            <CheckBox Margin="5" x:Name="chkbox_Month" Click="FilterDataChanged">
     <TextBlock Text="By month"></TextBlock>
 </CheckBox>
-<CheckBox Margin="5" x:Name="chkbox_Cat" Click="SummaryUpdated">
+            <CheckBox Margin="5" x:Name="chkbox_Cat" Click="FilterDataChanged">
     <TextBlock Text="By category"></TextBlock>
 </CheckBox>
         </StackPanel>

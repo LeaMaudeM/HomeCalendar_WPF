@@ -314,75 +314,145 @@ namespace HomeCalendar_GUI
         }
 
         /// <summary>
-        /// Cancels the category filter and restores the full list of events in the data grid.
+        /// Handles getting the necessary data for filtering or summarizing calendar information from the end-user's inputs. Also handles calling the appropriate method in the home view via the home view interface
+        /// </summary>
+        /// <param name="filterStartTime">The start time and date to filter from. If no time or date is provided, the start filter will be null and thus ignored</param>
+        /// <param name="filterEndTime">The end time and date to filter till. If no time or date is provided, the end filter will be null and thus ignored</param>
+        /// <param name="filterCat">The category to filter with. If no category is provided, the filter category will be null and thus ignored</param>
+        /// <param name="summaryCat">If true, summarizes the information by category instead of displaying/filtering it. If false, proceeds with the other options</param>
+        /// <param name="summaryMonth">If true, summarizes the information by month instead of displaying/filtering it. If false, proceeds with the other options</param>
+        /// <remarks>If both summaryCat and summaryMonth are true, then the summary will be by both month and categories</remarks>
+        public void FilterAndSummarize(DateTime? filterStartTime, DateTime? filterEndTime, Category? filterCat, bool summaryCat, bool summaryMonth)
+        {
+            if (summaryCat == true || summaryMonth)
+            {
+                if (summaryMonth == true)
+                {
+                    //cat and month summary
+                    if (summaryCat == true)
+                    {
+                        DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                        List<Dictionary<string, object>> catAndMonthSummary;
+                        catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, false, 0);
+                        _viewHome.DisplayCategoryAndMonthSummary(catAndMonthSummary, _model.categories.List());
+
+                    }
+                    //Month summary
+                    else
+                    {
+                        DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                        List<CalendarItemsByMonth> monthSummary = _model.GetCalendarItemsByMonth(filterStartTime, endOfDay, false, 0);
+                        _viewHome.DisplayMonthSummary(monthSummary);
+                    }
+                }
+                //Cat summary
+                else
+                {
+                    List<CalendarItemsByCategory> categorySummary;
+                    categorySummary = _model.GetCalendarItemsByCategory(null, null, false, 0);
+                    foreach (Category cats in _model.categories.List())
+                    {
+                        if (!categorySummary.Any(item => item.Category == cats.Description))
+                        {
+                            categorySummary.Add(new CalendarItemsByCategory { Items=null, Category=cats.Description, TotalBusyTime=0 });
+                        }
+                    }
+
+                    _viewHome.DisplayCategorySummary(categorySummary);
+
+                }
+            }
+            else
+            {
+                if (filterEndTime == null && filterStartTime == null && filterCat == null)
+                {
+                    List<CalendarItem> allItems = _model.GetCalendarItems(null, null, false, 0);
+                    _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), allItems);
+                    return;
+                }
+
+                DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
+                List<Event> filteredEvents = new List<Event>();
+                List<CalendarItem> filteredItems = null;
+
+                foreach (Event e in _model.events.List())
+                {
+                    if (filterCat != null)
+                    {
+                        if (filterStartTime == null && endOfDay == null)
+                        {
+                            if (e.Category == filterCat.Id)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else
+                        {
+                            if (endOfDay == null)
+                            {
+                                if (e.StartDateTime >= filterStartTime && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                            else if (filterStartTime == null)
+                            {
+                                if (e.StartDateTime <= endOfDay && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                            else
+                            {
+                                if (e.StartDateTime >= filterStartTime && e.StartDateTime <= endOfDay && e.Category == filterCat.Id)
+                                {
+                                    filteredEvents.Add(e);
+                                }
+                            }
+                        }
+
+                        filteredItems = _model.GetCalendarItems(filterStartTime, filterEndTime, true, filterCat.Id);
+                    }
+                    else
+                    {
+
+                        if (endOfDay == null)
+                        {
+                            if (e.StartDateTime >= filterStartTime.Value)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else if (filterStartTime == null)
+                        {
+                            if (e.StartDateTime <= endOfDay)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+                        else
+                        {
+                            if (e.StartDateTime >= filterStartTime.Value && e.StartDateTime <= endOfDay)
+                            {
+                                filteredEvents.Add(e);
+                            }
+                        }
+
+                        filteredItems = _model.GetCalendarItems(filterStartTime, filterEndTime, false, 0);
+
+                    }
+
+                }
+                _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
+            }
+        }
+
+        /// <summary>
+        /// Clears the display of the datagrid when removing the filter by category checkbox
         /// </summary>
         public void CancelFilterByCategory()
         {
             _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
-        }
-
-        /// <summary>
-        /// Filters events based on a selected category and updates the data grid based on the filtered events.
-        /// </summary>
-        /// <param name="category">The category used to filter events.</param>
-        public void FilterByCategory(Category category)
-        {
-            List<Event> filteredEvents = new List<Event>();
-            foreach(Event e in _model.events.List())
-            {
-                if (e.Category == category.Id)
-                {
-                    filteredEvents.Add(e);
-                }
-            }
-
-            List<CalendarItem> filteredItems = _model.GetCalendarItems(null, null, true, category.Id);
-
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
-        }
-
-        /// <summary>
-        /// Filters events between a start and end date and updates the data grid based on the filtered events.
-        /// </summary>
-        /// <param name="start">The start date of the filter range.</param>
-        /// <param name="end">The end date of the filter range.</param>
-        public void FilterByDate(DateTime start, DateTime end)
-        {
-            DateTime endOfDay = end.Date.AddDays(1).AddSeconds(-1);
-            List<Event> filteredEvents = new List<Event>();
-
-            foreach(Event e in _model.events.List())
-            {
-                if (e.StartDateTime >= start && e.StartDateTime <= endOfDay)
-                {
-                    filteredEvents.Add(e);
-                }
-            }
-
-            List<CalendarItem> filteredItems = _model.GetCalendarItems(start, end, false, 1);
-
-            _viewHome.DisplayDataGrid(filteredEvents, _model.categories.List(), filteredItems);
-        }
-
-        public void SummaryView(bool? monthCheck, bool? catCheck)
-        {
-            if (catCheck == false && monthCheck == false)
-            {
-                _viewHome.DisplayDataGrid(_model.events.List(), _model.categories.List(), _model.GetCalendarItems(null, null, false, 1));
-            }
-            else if (catCheck == true && monthCheck == false)
-            {
-                _viewHome.ClearDataGrid();
-            }
-            else if (catCheck == false && monthCheck == true)
-            {
-                _viewHome.ClearDataGrid();
-
-            }
-            else if (catCheck == true && monthCheck == true)
-            {
-                _viewHome.ClearDataGrid();
-            }
         }
     }
 }

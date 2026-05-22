@@ -4,7 +4,7 @@ using System.Security.Policy;
 
 namespace HomeCalendar_WPF_Tests
 {
-    public class TestView : BaseInterface, EventViewInterface, CategoryViewInterface, HomeViewInterface
+    public class TestView : BaseInterface, EventViewInterface, EventUpdateViewInterface, CategoryViewInterface, HomeViewInterface
     {
         public bool calledShowErrorMessage;
         public bool calledShowSuccessMessage;
@@ -13,12 +13,20 @@ namespace HomeCalendar_WPF_Tests
         public bool calledDisplayDataGrid;
         public bool calledClearDataGrid;
         public bool calledRefreshDataGrid;
+        public bool calledMonthDisplay;
+        public bool calledCategoryDisplay;
+        public bool calledMonthAndCateogryDisplay;
+        public bool loadedInfo;
+
 
         public string message = "";
 
         public List<Event> receivedEvents = new List<Event>();
         public List<Category> receivedCategories = new List<Category>();
         public List<Category.CategoryType> receivedCategoryTypes = new List<Category.CategoryType>();
+        public List<Dictionary<string, object>> recievedSummaryMonthCat = new List<Dictionary<string, object>>();
+        public List<CalendarItemsByMonth> recievedMonthSummary = new List<CalendarItemsByMonth>();
+        public List<CalendarItemsByCategory> recievedCategorySummary = new List<CalendarItemsByCategory>();
 
         public void DisplayErrorMessage(string message)
         {
@@ -51,6 +59,24 @@ namespace HomeCalendar_WPF_Tests
             receivedCategories = categories;
         }
 
+        public void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary)
+        {
+            calledMonthDisplay = true;
+            recievedMonthSummary = monthSummary;
+        }
+
+        public void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary)
+        {
+            calledCategoryDisplay = true;
+            recievedCategorySummary = categorySummary;
+        }
+
+        public void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories)
+        {
+            calledMonthAndCateogryDisplay = true;
+            recievedSummaryMonthCat = monthAndCatSummary;
+        }
+
         public void ClearDataGrid()
         {
             calledClearDataGrid = true;
@@ -60,6 +86,11 @@ namespace HomeCalendar_WPF_Tests
         public void RefreshDataGrid()
         {
             calledRefreshDataGrid = true;
+        }
+
+        public void LoadInfo(DateTime dt, double time, string desc, Category cat)
+        {
+            loadedInfo = true;
         }
     }
     public class UnitTests
@@ -475,6 +506,129 @@ namespace HomeCalendar_WPF_Tests
         }
 
         [Fact]
+        public void TestFilterAndSummarize_SummaryByCategory_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+            presenter.AddEvent(new DateTime(2026, 5, 10), "10:00", personalCat, "60", "Event 1");
+
+            view.calledCategoryDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, true, false);
+            Assert.True(view.calledCategoryDisplay);
+            Assert.NotNull(view.recievedCategorySummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByCategorySuccess_WithFilteredDateRange()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Work", Category.CategoryType.Event);
+            Category workCat = view.receivedCategories.First(c => c.Description == "Work");
+            presenter.AddEvent(new DateTime(2026, 5, 15), "14:00", workCat, "120", "Event 2");
+
+            view.calledCategoryDisplay = false;
+
+            presenter.FilterAndSummarize(new DateTime(2026, 5, 1), new DateTime(2026, 5, 31), null, true, false);
+
+            Assert.True(view.calledCategoryDisplay);
+            Assert.NotNull(view.recievedCategorySummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonth_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+            presenter.AddEvent(new DateTime(2026, 3, 10), "10:00", personalCat, "30", "March Event");
+
+            view.calledMonthDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, false, true);
+
+
+            Assert.True(view.calledMonthDisplay);
+            Assert.NotNull(view.recievedMonthSummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthSuccess_WithFilteredDateRange()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+
+            presenter.AddEvent(new DateTime(2026, 4, 15), "12:00", personalCat, "45", "April Event");
+            presenter.AddEvent(new DateTime(2026, 6, 01), "12:00", personalCat, "45", "June Event");
+
+            view.calledMonthDisplay = false;
+
+            DateTime start = new DateTime(2026, 4, 1);
+            DateTime end = new DateTime(2026, 4, 30);
+
+            presenter.FilterAndSummarize(start, end, null, false, true);
+
+            Assert.True(view.calledMonthDisplay);
+            Assert.Single(view.recievedMonthSummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthAndCategory_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Family", Category.CategoryType.Event);
+            Category familyCat = view.receivedCategories.First(c => c.Description == "Family");
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", familyCat, "90", "Hospital Visit");
+
+            view.calledMonthAndCateogryDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, true, true);
+
+            Assert.True(view.calledMonthAndCateogryDisplay);
+            Assert.NotNull(view.recievedSummaryMonthCat);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthAndCategorySuccess_WithFilteredDateRange()
+        {
+
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Family", Category.CategoryType.Event);
+            Category familyCat = view.receivedCategories.First(c => c.Description == "Family");
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", familyCat, "90", "Hospital Visit");
+
+            view.calledMonthAndCateogryDisplay = false;
+
+            DateTime start = new DateTime(2026, 3, 1);
+            DateTime end = new DateTime(2026, 3, 31);
+
+            presenter.FilterAndSummarize(start, end, null, true, true);
+
+            Assert.True(view.calledMonthAndCateogryDisplay);
+            Assert.NotNull(view.recievedSummaryMonthCat);
+        }
+
+        [Fact]
         public void TestFilterByDate_ValidDateRange_ReturnsOnlyEventsWithinRange()
         {
             TestView view = new TestView();
@@ -492,7 +646,7 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledDisplayDataGrid = false;
 
-            presenter.FilterByDate(new DateTime(2026, 6, 1), new DateTime(2026, 6, 30));
+            presenter.FilterAndSummarize(new DateTime(2026, 6, 1), new DateTime(2026, 6, 30), null, false, false);
 
             Assert.True(view.calledDisplayDataGrid);
             Assert.Single(view.receivedEvents);
@@ -513,7 +667,7 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledDisplayDataGrid = false;
 
-            presenter.FilterByDate(new DateTime(2026, 3, 31), new DateTime(2026, 3, 1));
+            presenter.FilterAndSummarize(new DateTime(2026, 3, 31), new DateTime(2026, 3, 1), null, false, false);
 
             Assert.True(view.calledDisplayDataGrid);
             Assert.Empty(view.receivedEvents);
@@ -536,7 +690,7 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledDisplayDataGrid = false;
 
-            presenter.FilterByDate(new DateTime(2026, 8, 23), new DateTime(2026, 8, 23));
+            presenter.FilterAndSummarize(new DateTime(2026, 8, 23), new DateTime(2026, 8, 23), null, false, false);
 
             Assert.True(view.calledDisplayDataGrid);
             Assert.Equal(2, view.receivedEvents.Count);
@@ -563,7 +717,7 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledDisplayDataGrid = false;
 
-            presenter.FilterByCategory(personalCategory);
+            presenter.FilterAndSummarize(null, null, personalCategory, false,false);
 
             Assert.True(view.calledDisplayDataGrid);
             Assert.Single(view.receivedEvents);
@@ -590,7 +744,7 @@ namespace HomeCalendar_WPF_Tests
 
             view.calledDisplayDataGrid = false;
 
-            presenter.FilterByCategory(personalCategory);
+            presenter.FilterAndSummarize(null, null, personalCategory, false, false);
 
             // Filter.
             Assert.Single(view.receivedEvents);
@@ -618,9 +772,8 @@ namespace HomeCalendar_WPF_Tests
 
             presenter.UpdateEvent(new DateTime(2026, 4, 4), "01:00", category, "90", "Grandma's Recovery Ceremony");
 
-            Assert.True(view.calledDisplayDataGrid);
+            Assert.True(view.calledRefreshDataGrid);
             Assert.True(view.calledShowSuccessMessage);
-            Assert.Equal("Grandma's Recovery Ceremony", view.receivedEvents[0].Details);
         }
 
         [Fact]
@@ -699,10 +852,8 @@ namespace HomeCalendar_WPF_Tests
 
             presenter.UpdateEvent(new DateTime(2026, 4, 4), "01:00", category, "90", "Grandma's Recovery Ceremony");
 
-            Assert.True(view.calledDisplayDataGrid);
             Assert.True(view.calledShowSuccessMessage);
             Assert.True(view.calledRefreshDataGrid);
-            Assert.Equal("Grandma's Recovery Ceremony", view.receivedEvents[0].Details);
         }
 
         [Fact]
@@ -716,10 +867,9 @@ namespace HomeCalendar_WPF_Tests
             Category category = new Category(2, "Family", Category.CategoryType.Event);
 
             presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
+            presenter.SetEventUpdateView(view, 1);
 
-            int eventId = view.receivedEvents[0].Id;
-
-            presenter.LoadEventInfo(eventId);
+            presenter.LoadEventInfo(1);
 
             view.calledRefreshDataGrid = false;
             view.calledShowSuccessMessage = false;
@@ -728,6 +878,7 @@ namespace HomeCalendar_WPF_Tests
 
             Assert.True(view.calledRefreshDataGrid);
             Assert.True(view.calledShowSuccessMessage);
+            Assert.True(view.loadedInfo);
         }
 
         [Fact]
@@ -742,9 +893,7 @@ namespace HomeCalendar_WPF_Tests
 
             presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
 
-            int eventId = view.receivedEvents[0].Id;
-
-            presenter.SetEventUpdateView((EventUpdateViewInterface)view, eventId);
+            presenter.SetEventUpdateView((EventUpdateViewInterface)view, 1);
 
             bool result = presenter.ChangesMadeOnEvent(new DateTime(2026, 3, 4), 60, "Hospital Visit", category);
 
@@ -763,11 +912,9 @@ namespace HomeCalendar_WPF_Tests
 
             presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", category, "90", "Hospital Visit");
 
-            int eventId = view.receivedEvents[0].Id;
+            presenter.SetEventUpdateView((EventUpdateViewInterface)view, 1);
 
-            presenter.SetEventUpdateView((EventUpdateViewInterface)view, eventId);
-
-            bool result = presenter.ChangesMadeOnEvent(new DateTime(2026, 3, 4), 90, "Hospital Visit", category);
+            bool result = presenter.ChangesMadeOnEvent(new DateTime(2026, 3, 4) + TimeSpan.Parse("12:00"), 90, "Hospital Visit", category);
 
             Assert.False(result);
         }

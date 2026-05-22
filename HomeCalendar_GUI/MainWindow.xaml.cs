@@ -257,6 +257,12 @@ namespace HomeCalendar_GUI
             window.eventMainGrid.Background = mainGrid.Background;
             window.Owner = this;
             window.ShowDialog();
+
+            DateTime? startDate = datePicker_start.SelectedDate == null ? null : (DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text);
+            DateTime? endDate = datePicker_end.SelectedDate == null ? null : (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text);
+            Category? selectedCat = comboBox_categories.SelectedItem == null ? null : comboBox_categories.SelectedItem as Category;
+
+            _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
         }
 
         /// <summary>
@@ -289,6 +295,7 @@ namespace HomeCalendar_GUI
             }
         }
 
+
         public void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems)
         {
             ClearDataGrid();
@@ -298,9 +305,9 @@ namespace HomeCalendar_GUI
             foreach (Event ev in events)
             {
                 CalendarItem item = null;
-                foreach(CalendarItem cItem in calendarItems)
+                foreach (CalendarItem cItem in calendarItems)
                 {
-                    if(cItem.EventID == ev.Id)
+                    if (cItem.EventID == ev.Id)
                     {
                         item = cItem;
                         break;
@@ -368,57 +375,105 @@ namespace HomeCalendar_GUI
             events_display_datagrid.ItemsSource = null;
             events_display_datagrid.Columns.Clear();
         }
-        private void comboBox_categories_SelectionChanged(Object sender, SelectionChangedEventArgs e)
-        {
-            if (comboBox_categories.SelectedItem != null)
-            {
-                _presenter.FilterByCategory(comboBox_categories.SelectedItem as Category);
-            }
-        }
 
         private void filter_by_category_Unchecked(object sender, RoutedEventArgs e)
         {
             comboBox_categories.SelectedItem = null;
 
-            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            FilterDataChanged(sender, e);
+        }
+
+        private void FilterDataChanged(object sender, RoutedEventArgs e)
+        {
+            DateTime? startDate = datePicker_start.SelectedDate == null ? null : (DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text);
+            DateTime? endDate = datePicker_end.SelectedDate == null ? null : (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text);
+            Category? selectedCat = comboBox_categories.SelectedItem == null ? null : comboBox_categories.SelectedItem as Category;
+
+            try
             {
-                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+                _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
             }
-            else
+            catch (NullReferenceException ex)
             {
-                _presenter.CancelFilterByCategory();
+                DisplayErrorMessage("Please load a calendar before filtering or summarizing!");
             }
         }
 
-        private void DatePicker_SelectedDateChanged_Start(object sender, SelectionChangedEventArgs e)
+        public void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary)
         {
-            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
-            {
-                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
-            }
+            ClearDataGrid();
+
+            DataGridTextColumn columnDates = new DataGridTextColumn();
+            columnDates.Header = "Month";
+            columnDates.Binding = new Binding("Month") { StringFormat = "dd/MM/yyyy" };
+            Style styleSDT = new Style();
+            styleSDT.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnDates.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnDates);
+
+            DataGridTextColumn columnBusyTime = new DataGridTextColumn();
+            columnBusyTime.Header = "Busy Time";
+            columnBusyTime.Binding = new Binding("TotalBusyTime") { StringFormat = "0.00" };
+            events_display_datagrid.Columns.Add(columnBusyTime);
+
+            events_display_datagrid.ItemsSource = monthSummary;
         }
 
-        private void DatePicker_SelectedDateChanged_End(object sender, SelectionChangedEventArgs e)
+        public void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary)
         {
-            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
-            {
-                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
-            }
+            ClearDataGrid();
+
+            DataGridTextColumn columnCategories = new DataGridTextColumn();
+            columnCategories.Header = "Category";
+            columnCategories.Binding = new Binding("Category");
+            Style styleSDT = new Style();
+            columnCategories.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnCategories);
+
+            DataGridTextColumn columnBusyTime = new DataGridTextColumn();
+            columnBusyTime.Header = "Busy Time";
+            columnBusyTime.Binding = new Binding("TotalBusyTime") { StringFormat = "0.00" };
+            events_display_datagrid.Columns.Add(columnBusyTime);
+
+            events_display_datagrid.ItemsSource = categorySummary;
         }
 
-        private void textBox_Time_LostFocus(object sender, RoutedEventArgs e)
+        public void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories)
         {
-            if (datePicker_start.SelectedDate != null && datePicker_end.SelectedDate != null)
+            ClearDataGrid();
+
+            DataGridTextColumn columnDates = new DataGridTextColumn();
+            columnDates.Header = "Month";
+            columnDates.Binding = new Binding("[Month]") { StringFormat = "dd/MM/yyyy" };
+            Style styleSDT = new Style();
+            styleSDT.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnDates.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnDates);
+
+            foreach (Category cat in categories)
             {
-                _presenter.FilterByDate((DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text), (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text));
+                DataGridTextColumn categoryColumn = new DataGridTextColumn();
+                categoryColumn.Header = cat.Description;
+
+                categoryColumn.Binding = new Binding($"[{cat.Description}]") { StringFormat = "0.00" };
+
+                categoryColumn.CellStyle = styleSDT;
+                events_display_datagrid.Columns.Add(categoryColumn);
             }
+
+            DataGridTextColumn columnTotalTime = new DataGridTextColumn();
+            columnTotalTime.Header = "Total Busy Time";
+            columnTotalTime.Binding = new Binding("[TotalBusyTime]") { StringFormat = "0.00" };
+            columnTotalTime.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnTotalTime);
+
+            events_display_datagrid.ItemsSource = monthAndCatSummary;
         }
 
-        private void SummaryUpdated(object sender, RoutedEventArgs e)
-        {
-            if (_presenter != null)
-                _presenter.SummaryView(chkbox_Month.IsChecked, chkbox_Cat.IsChecked);
-        }
+
+
 
         private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
@@ -439,6 +494,16 @@ namespace HomeCalendar_GUI
             EventUpdateWindow window = new EventUpdateWindow(_presenter, eventId);
             window.Owner = this;
             window.ShowDialog();
+
+
+
+            DateTime? startDate = datePicker_start.SelectedDate == null ? null : (DateTime)datePicker_start.SelectedDate.Value.Date + TimeSpan.Parse(textBox_startTime.Text);
+            DateTime? endDate = datePicker_end.SelectedDate == null ? null : (DateTime)datePicker_end.SelectedDate.Value.Date + TimeSpan.Parse(textBox_endTime.Text);
+            Category? selectedCat = comboBox_categories.SelectedItem == null ? null : comboBox_categories.SelectedItem as Category;
+
+            _presenter.FilterAndSummarize(startDate, endDate, selectedCat, chkbox_Cat.IsChecked.Value, chkbox_Month.IsChecked.Value);
+
+
         }
 
         public void RefreshDataGrid()
