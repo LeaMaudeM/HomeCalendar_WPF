@@ -439,6 +439,40 @@ namespace HomeCalendar_GUI
             events_display_datagrid.ItemsSource = categorySummary;
         }
 
+        public void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories)
+        {
+            ClearDataGrid();
+
+            DataGridTextColumn columnDates = new DataGridTextColumn();
+            columnDates.Header = "Month";
+            columnDates.Binding = new Binding("[Month]") { StringFormat = "dd/MM/yyyy" };
+            Style styleSDT = new Style();
+            styleSDT.Setters.Add(new Setter(TextBlock.TextAlignmentProperty,
+            TextAlignment.Right));
+            columnDates.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnDates);
+
+            foreach (Category cat in categories)
+            {
+                DataGridTextColumn categoryColumn = new DataGridTextColumn();
+                categoryColumn.Header = cat.Description;
+
+                categoryColumn.Binding = new Binding($"[{cat.Description}]") { StringFormat = "0.00" };
+
+                categoryColumn.CellStyle = styleSDT;
+                events_display_datagrid.Columns.Add(categoryColumn);
+            }
+
+            DataGridTextColumn columnTotalTime = new DataGridTextColumn();
+            columnTotalTime.Header = "Total Busy Time";
+            columnTotalTime.Binding = new Binding("[TotalBusyTime]") { StringFormat = "0.00" };
+            columnTotalTime.CellStyle = styleSDT;
+            events_display_datagrid.Columns.Add(columnTotalTime);
+
+            events_display_datagrid.ItemsSource = monthAndCatSummary;
+        }
+
+
 
 
         private void UpdateEvent(object sender, System.Windows.Input.MouseButtonEventArgs e)

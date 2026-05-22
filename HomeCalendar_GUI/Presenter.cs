@@ -258,6 +258,7 @@ namespace HomeCalendar_GUI
                         DateTime? endOfDay = filterEndTime != null ? filterEndTime.Value.Date.AddDays(1).AddTicks(-1) : null;
                         List<Dictionary<string, object>> catAndMonthSummary;
                         catAndMonthSummary = _model.GetCalendarDictionaryByCategoryAndMonth(filterStartTime, endOfDay, false, 0);
+                        _viewHome.DisplayCategoryAndMonthSummary(catAndMonthSummary, _model.categories.List());
 
                     }
                     //Month summary

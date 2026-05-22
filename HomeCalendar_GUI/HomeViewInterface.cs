@@ -15,7 +15,7 @@ namespace HomeCalendar_GUI
 
         void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary);
 
-        //void DisplayCategoryAndMonthSummary();
+        void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories);
 
         void ClearDataGrid();
         void RefreshDataGrid();
