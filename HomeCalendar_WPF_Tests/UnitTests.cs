@@ -13,12 +13,19 @@ namespace HomeCalendar_WPF_Tests
         public bool calledDisplayDataGrid;
         public bool calledClearDataGrid;
         public bool calledRefreshDataGrid;
+        public bool calledMonthDisplay;
+        public bool calledCategoryDisplay;
+        public bool calledMonthAndCateogryDisplay;
+
 
         public string message = "";
 
         public List<Event> receivedEvents = new List<Event>();
         public List<Category> receivedCategories = new List<Category>();
         public List<Category.CategoryType> receivedCategoryTypes = new List<Category.CategoryType>();
+        public List<Dictionary<string, object>> recievedSummaryMonthCat = new List<Dictionary<string, object>>();
+        public List<CalendarItemsByMonth> recievedMonthSummary = new List<CalendarItemsByMonth>();
+        public List<CalendarItemsByCategory> recievedCategorySummary = new List<CalendarItemsByCategory>();
 
         public void DisplayErrorMessage(string message)
         {
@@ -49,6 +56,24 @@ namespace HomeCalendar_WPF_Tests
             calledDisplayDataGrid = true;
             receivedEvents = events;
             receivedCategories = categories;
+        }
+
+        public void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary)
+        {
+            calledMonthDisplay = true;
+            recievedMonthSummary = monthSummary;
+        }
+
+        public void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary)
+        {
+            calledCategoryDisplay = true;
+            recievedCategorySummary = categorySummary;
+        }
+
+        public void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories)
+        {
+            calledMonthAndCateogryDisplay = true;
+            recievedSummaryMonthCat = monthAndCatSummary;
         }
 
         public void ClearDataGrid()
@@ -466,6 +491,129 @@ namespace HomeCalendar_WPF_Tests
 
             Assert.NotNull(category);
             Assert.Equal(Category.CategoryType.AllDayEvent, category.Type);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByCategory_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+            presenter.AddEvent(new DateTime(2026, 5, 10), "10:00", personalCat, "60", "Event 1");
+
+            view.calledCategoryDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, true, false);
+            Assert.True(view.calledCategoryDisplay);
+            Assert.NotNull(view.recievedCategorySummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByCategorySuccess_WithFilteredDateRange()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Work", Category.CategoryType.Event);
+            Category workCat = view.receivedCategories.First(c => c.Description == "Work");
+            presenter.AddEvent(new DateTime(2026, 5, 15), "14:00", workCat, "120", "Event 2");
+
+            view.calledCategoryDisplay = false;
+
+            presenter.FilterAndSummarize(new DateTime(2026, 5, 1), new DateTime(2026, 5, 31), null, true, false);
+
+            Assert.True(view.calledCategoryDisplay);
+            Assert.NotNull(view.recievedCategorySummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonth_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+            presenter.AddEvent(new DateTime(2026, 3, 10), "10:00", personalCat, "30", "March Event");
+
+            view.calledMonthDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, false, true);
+
+
+            Assert.True(view.calledMonthDisplay);
+            Assert.NotNull(view.recievedMonthSummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthSuccess_WithFilteredDateRange()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Personal", Category.CategoryType.Event);
+            Category personalCat = view.receivedCategories.First(c => c.Description == "Personal");
+
+            presenter.AddEvent(new DateTime(2026, 4, 15), "12:00", personalCat, "45", "April Event");
+            presenter.AddEvent(new DateTime(2026, 6, 01), "12:00", personalCat, "45", "June Event");
+
+            view.calledMonthDisplay = false;
+
+            DateTime start = new DateTime(2026, 4, 1);
+            DateTime end = new DateTime(2026, 4, 30);
+
+            presenter.FilterAndSummarize(start, end, null, false, true);
+
+            Assert.True(view.calledMonthDisplay);
+            Assert.Single(view.recievedMonthSummary);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthAndCategory_Success()
+        {
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Family", Category.CategoryType.Event);
+            Category familyCat = view.receivedCategories.First(c => c.Description == "Family");
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", familyCat, "90", "Hospital Visit");
+
+            view.calledMonthAndCateogryDisplay = false;
+
+            presenter.FilterAndSummarize(null, null, null, true, true);
+
+            Assert.True(view.calledMonthAndCateogryDisplay);
+            Assert.NotNull(view.recievedSummaryMonthCat);
+        }
+
+        [Fact]
+        public void TestFilterAndSummarize_SummaryByMonthAndCategorySuccess_WithFilteredDateRange()
+        {
+
+            TestView view = new TestView();
+            Presenter presenter = new Presenter(view, "test.db", true);
+            presenter.SetEventView(view);
+
+            presenter.AddCategory("Family", Category.CategoryType.Event);
+            Category familyCat = view.receivedCategories.First(c => c.Description == "Family");
+            presenter.AddEvent(new DateTime(2026, 3, 4), "12:00", familyCat, "90", "Hospital Visit");
+
+            view.calledMonthAndCateogryDisplay = false;
+
+            DateTime start = new DateTime(2026, 3, 1);
+            DateTime end = new DateTime(2026, 3, 31);
+
+            presenter.FilterAndSummarize(start, end, null, true, true);
+
+            Assert.True(view.calledMonthAndCateogryDisplay);
+            Assert.NotNull(view.recievedSummaryMonthCat);
         }
     }
 }
