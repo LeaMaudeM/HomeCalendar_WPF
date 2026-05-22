@@ -17,16 +17,31 @@ namespace HomeCalendar_GUI
         /// <param name="calendarItems">The list of calendar items used to provide additional data to each event, enriching the datagrid display.</param>
         void DisplayDataGrid(List<Event> events, List<Category> categories, List<CalendarItem> calendarItems);
 
-        /// <summary>
-        /// Clears all items and content from the datagrid, leaving it empty.
-        /// </summary>
 
+        /// <summary>
+        /// Displays the summary of the months and their corresponding busy times into the datagrid
+        /// </summary>
+        /// <param name="monthSummary">The list of CalendarItemsByMonth to use to populate the datagrid</param>
         void DisplayMonthSummary(List<CalendarItemsByMonth> monthSummary);
+
+        /// <summary>
+        /// Displays the summary of the categories and their corresponding busy times into the datagrid
+        /// </summary>
+        /// <param name="categorySummary">The list of CalendarItemsByCategory to use to populate the datagrid</param>
 
         void DisplayCategorySummary(List<CalendarItemsByCategory> categorySummary);
 
+        /// <summary>
+        /// Displays the summary of the each month's categories and their corresponding busy times into the datagrid, as well as the total busy time per category
+        /// </summary>
+        /// <param name="monthAndCatSummary">The summary of months and categories to load</param>
+        /// <param name="categories">List of all available categories to display</param>
+
         void DisplayCategoryAndMonthSummary(List<Dictionary<string, object>> monthAndCatSummary, List<Category> categories);
 
+        /// <summary>
+        /// Clears all items and content from the datagrid, leaving it empty.
+        /// </summary>
         void ClearDataGrid();
 
         /// <summary>
